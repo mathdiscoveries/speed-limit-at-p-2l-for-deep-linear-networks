@@ -1,4 +1,4 @@
-# The exponent p = 2L at which Schatten-p descent on deep linear networks attains its speed limit (`SchattenPDeepLinearCriticalExponents`)
+# Speed limit at p = 2L for deep linear networks
 
 Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization of an exact criterion: for which finite exponents `p > 1` does layerwise steepest descent in the Schatten-`p` norm reach the target of a deep linear network as fast as any path of the same speed can?
 

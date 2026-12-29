@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The exponent p = 2L at which Schatten-p descent on deep linear networks attains its speed limit"
+  name: "Speed limit at p = 2L for deep linear networks"
   description: "Train a product W_L...W_1 of L >= 2 real matrices to match a nonzero target M by steepest descent in continuous time, each layer moving with speed at most one in the Schatten-p norm (the l^p norm of the singular values). All widths are at least the rank of M, and the starts tend to zero. This Lean 4 package proves a time limit that no path of this speed can beat, for 1 < p <= infinity. For 1 < p < infinity, descent attains the limit from suitable starts exactly when p = 2L or all nonzero singular values of M are equal. At p = 2L the product follows the straight line to M from almost every start if L = 2 or M has rank one, and from a nonempty open set of starts in general. For L >= 3 and rank at least 2, the case of almost every start is not settled here. No cited result is assumed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/speed-limit-at-p-2l-for-deep-linear-networks"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["68T07", "15A18", "34A60"]
 
 sources:
-  - title: "The exponent p = 2L at which Schatten-p descent on deep linear networks attains its speed limit"
+  - title: "Speed limit at p = 2L for deep linear networks"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25744762"
