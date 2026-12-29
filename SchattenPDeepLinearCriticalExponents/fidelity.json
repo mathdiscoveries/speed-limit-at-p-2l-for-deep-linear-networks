@@ -1,0 +1,1034 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "56e53c6020eb8aab9edc61e4aa03febe1965534b6643ec551e85fa49c485cdd3",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "scope": {
+    "axiom_reports": 1044,
+    "compared_theorems": 28,
+    "supporting": 1016,
+    "note": "SchattenPDeepLinearCriticalExponents/Verify.lean runs #print axioms on 1,044 declarations: the 28 library theorems that prove the statements compared in Challenge.lean and 1,016 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "informal_statement": "\"Among finite `p>1`, the universal speed limit for training a deep linear network by layerwise Schatten-`p` steepest descent from vanishing starts is attained exactly at `p=2L`, unless all nonzero singular values of the target `M` are equal (Theorem A).\" and \"every solution follows the straight line `min(1,t^L/||M||_F)M` in the limit `eps->0+` [at `p=2L`], for almost every start [in the unit ball `||Wbar_l||_p<=1`] if `L=2` or `rank M=1`, and for a nonempty open set of starts [in the unit ball] (explicit sufficient condition [stated by the theorem of C9, not by this one]) for every `L` [`>=2`] and every rank (Theorem B).\"",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.schatten_time_optimal",
+      "lean_statement_sha256": "cb7421fcd70fd367ef69a3a691d17e4cba61698dd45385b3715fffe633742dad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.schatten_time_optimal_nonvacuous",
+      "justification": "Exact match under L >= 2, M != 0, and widths >= rank M: proves all four parts—finite p > 1 speed-limit lower bound for locally AC unit-speed paths, attainmentRatio = 1 iff p = 2L or equal nonzero singular values, a.e. FollowsLine on UnitStart at p = 2L for L = 2 or rank M = 1, and a nonempty open subset of UnitStart satisfying FollowsLine at p = 2L for all L >= 2 and all ranks. The explicit sufficient condition is stated in straight_line_on_basin (C9) as noted in the source."
+    },
+    {
+      "id": "C2",
+      "informal_statement": "For `1<p<infty` and `G != 0` with compact SVD `G=A diag(g)B^T` (`A` and `B` have `k>=1` orthonormal columns each, and all `g_i>0`) the maximiser is unique: `Phi_p(G) = A diag(g^{1/(p-1)})B^T / ||g^{1/(p-1)}||_p`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+      "lean_statement_sha256": "99695743db4a09ff3186a4ac6749febf48d236528af9eac0384bc1bf9263e03f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.steepest_direction_unique_nonvacuous",
+      "justification": "Exact match: for 1 < p < infty, k > 0, orthonormal-column A and B, and strictly positive g_i, proves the full biconditional characterizing the unique maximiser of <A diag(g) B^T, X> over ||X||_{S_p} <= 1 as (sum_i g_i^{p/(p-1)})^{-1/p} A diag(g_i^{1/(p-1)}) B^T."
+    },
+    {
+      "id": "C3",
+      "informal_statement": "(For `1<p<infty` it describes `W(eps t)/eps` as `eps->0+`: for every sequence `eps_n>0` with `eps_n->0` and every choice of solutions, a subsequence of `W^{eps_n}(eps_n t)/eps_n` converges locally uniformly, and every locally uniform subsequential limit is a solution of the early flow from `Wbar`. If the early-flow solution from `Wbar` is unique, `W(eps t)/eps` converges to it.)",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.early_flow_is_limit",
+      "lean_statement_sha256": "7188ffd786a8a0764aae1270f5981d195e9b8299f5ff1d6732ac7935340facd5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.early_flow_is_limit_nonvacuous",
+      "justification": "Exact match: for L >= 2, finite p > 1, arbitrary widths and M, and any fixed Wbar, sequence eps_n > 0 tending to 0, and Flow solutions W_n from eps_n * Wbar, proves existence of a locally uniformly convergent subsequence of W_n(eps_n u)/eps_n to an EarlyFlow from Wbar, that every such locally uniform subsequential limit solves EarlyFlow from Wbar, and full-sequence locally uniform convergence under uniqueness on [0, infty)."
+    },
+    {
+      "id": "C4",
+      "informal_statement": "For `1<p<=infty`, the flow and the early flow have a solution on `[0,infty)` from every start.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.solutions_exist",
+      "lean_statement_sha256": "a77207a299505a3a350d0350a2f0f9fbb1004b5b0b953cefdaf70f6097a7919e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.solutions_exist_nonvacuous",
+      "justification": "Exact match: for L >= 2, 1 < p <= infty (including p = infty), arbitrary widths and M, and any initial W_0, proves global existence on [0, infty) of both a Flow solution and an EarlyFlow solution starting at W_0."
+    },
+    {
+      "id": "C5",
+      "informal_statement": "If `1<p<infty`, then from `eps` times an aligned balanced start, `eps>0` small, there is exactly one solution of this form until `P=M` [it exists for all `t>=0`, and any two agree up to the first time with `P=M`].",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.aligned_solution",
+      "lean_statement_sha256": "329cab56015d31e188f13830bda807c2f4de28f14ff3c799c045c42264f86239",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.aligned_solution_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD M = U diag(s) V^T, aligned frame Q, finite p > 1, w_i > 0, and eps > 0 with (eps w_i)^L < s_i for all i, proves existence of an aligned balanced Flow solution, uniqueness on [0, T] while the product != M on [0, T), bounds 0 < c_i <= 1, and the product identity P = U diag(s_i c_i^L) V^T."
+    },
+    {
+      "id": "C6",
+      "informal_statement": "For `1<p<=infty`, every locally absolutely continuous path with `||dW_l/dt||_p<=1` almost everywhere and `||W_l(0)||_p<=eps` [for all `l`] has `||P(t)||_{p/L} <= (eps+t)^L` [for `t>=0`], so `P(T)=M` [`T>=0`] forces `T >= T_p^*-eps`. At `p=2L`, `F(W(t)) >= (1/2)(max(0,||M||_F-(eps+t)^L))^2`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.speed_limit",
+      "lean_statement_sha256": "e0b6fda08de89c062b8939ea0e27477fc9cb0a3b11e6fc834dda35a7ef096a59",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.speed_limit_nonvacuous",
+      "justification": "Exact match: for L >= 2, 1 < p <= infty, arbitrary widths and M, and any IsPath with HasUnitSpeed p W and ||W_l(0)||_p <= eps, proves ||P(t)||_{p/L} <= (eps + t)^L for t >= 0, speedLimit L p M - eps <= T whenever P(T) = M with T >= 0, and max(0, ||M||_F - (eps + t)^L)^2 / 2 <= loss M (W t) at p = 2L."
+    },
+    {
+      "id": "C7",
+      "informal_statement": "Then `R(p,L,M) = 1` [for `1<p<infty`] if and only if `p=2L` or `s_1=...=s_r`. In particular, if `M` has two distinct positive singular values and `p != 2L`, there is `c(p,L,M)>1` with `R >= c(p,L,M)`. For `p=infty` the corresponding quantity equals 1 for every `M` [`!= 0`].",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_iff",
+      "lean_statement_sha256": "8d7b6b841cba716f09f7c3d2c70154071d5c5e18f77af819c136cc0c26b728e1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.speed_limit_attained_iff_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, and widths >= rank M, proves attainmentRatio >= 1 for 1 < p <= infty, attainmentRatio = 1 iff p = 2L or all nonzero singular values of M are equal for 1 < p < infty, a single real c > 1 bounding attainmentRatio from below uniformly over all hidden width profiles matching endpoints when neither holds, and attainmentRatio infty M = 1."
+    },
+    {
+      "id": "C26",
+      "informal_statement": "For `1<=p<=infty` every such start [`Wbar` with `||Wbar_l||_p<=1` for all `l`] has `R(p,L,M;Wbar) >= 1`. For `1<p<infty` the infimum of `R(p,L,M;Wbar)` over these starts is 1 if and only if `p=2L` or `s_1=...=s_r`. If one of the two holds, some start has `R(p,L,M;Wbar) = 1`. If neither holds, some number `c>1`, which may depend on `p`, `M` and the widths, is at most `R(p,L,M;Wbar)` for every such start.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start",
+      "lean_statement_sha256": "2f57f986c67fbcd16ac9fafa70e688d63b12434e34909f0df59de32828148c63",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.speed_limit_attained_from_fixed_start_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, and widths >= rank M, proves startRatio >= 1 for 1 <= p <= infty and every UnitStart, the infimum-outside-limits biconditional for 1 < p < infty, existence of a fixed UnitStart attaining startRatio = 1 when p = 2L or singular values are equal, and a uniform lower bound c > 1 across all UnitStart initializations when neither holds."
+    },
+    {
+      "id": "C27",
+      "informal_statement": "For `p=1` every locally absolutely continuous path with `||dW_l/dt||_1<=1` almost everywhere and `||W_l(0)||_1<=eps` [for all `l`] has `T >= T_1^*-eps` if `P(T)=M` [`T>=0`]. The limit is attained for every `M` [`!= 0`]: `R(1,L,M) = 1`, and some start `Wbar` with `||Wbar_l||_1<=1` for all `l` has `R(1,L,M;Wbar) = 1`. So the condition `p>1` in Theorem A is needed: at `p=1` its equivalence is false if `M` has two distinct positive singular values.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit",
+      "lean_statement_sha256": "06d8af86cb11da1bcb9035306a7429b0753a06ad665cf79ff52205554ddf9d4c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.trace_norm_attains_speed_limit_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, and widths >= rank M at p = 1, proves the trace-norm speed limit speedLimit L 1 M - eps <= T for all unit-speed paths reaching M at T >= 0, attainmentRatio 1 M = 1, and existence of a fixed UnitStart 1 Wbar with startRatio 1 M Wbar = 1."
+    },
+    {
+      "id": "C28",
+      "informal_statement": "Let `1<=p<=infty`. Along every solution of the flow, at almost every `t>=0`, each layer with `G_l != 0` has `||dW_l/dt||_p = 1`. If `p=1`, `p=infty`, `p=2L` or `s_1=...=s_r`, there is one start `Wbar` with `||Wbar_l||_p<=1` for all `l` such that for every small `eps>0` some solution from `eps*Wbar` has `P(T_p^*-eps) = M` with `T_p^*-eps > 0`, and `||dW_l/dt||_p = 1` for all `l` at almost every `t` in `[0,T_p^*-eps)`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed",
+      "lean_statement_sha256": "07aa5d472f8a1be8b297ca7dfbaf940c924a95096760ffc5f10229128cabaf24",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.attained_at_exact_unit_speed_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, widths >= rank M, and 1 <= p <= infty, proves that along every Flow trajectory, a.e. t >= 0 and every layer with nonzero gradient pairing has ||W_l'(t)||_p = 1, and when p in {1, infty, 2L} or all nonzero singular values are equal, exhibits one UnitStart Wbar and eps_0 > 0 such that every eps in (0, eps_0) has T_p^* - eps > 0 and a Flow from eps * Wbar hitting M at T_p^* - eps with exact unit speed a.e. on [0, T_p^* - eps)."
+    },
+    {
+      "id": "C8",
+      "informal_statement": "[For `p=2L`, `M != 0`, any solution `W` of the flow and a time `t_0>=0` at which all layers are nonzero, with `rho(t)=prod_l(t-t_0+||W_l(t_0)||_{2L})`:] `Psi(t) = (<M,P>-||P||_F^2/2)/rho + rho/2` is nondecreasing on `[t_0,infty)`, and whenever `t>=t_0`, `rho(t)<=||M||_F`, `||P(t) - rho(t)M/||M||_F||_F^2 <= 2 rho(t)^2 (1 - J_{2L}(W(t_0))/||M||_F)`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.certificate",
+      "lean_statement_sha256": "ddd8ef02004af952948928632db8bf85ab754286a098ec0bdc55c996c74a8646",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.certificate_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, p = 2L, any Flow trajectory W, and t_0 >= 0 with all layers W t_0 l != 0, proves monotonicity of Psi on [t_0, infty) and the squared Frobenius bound ||P(t) - (rho(t)/||M||_F) M||_F^2 <= 2 rho(t)^2 (1 - J_{2L}(W(t_0))/||M||_F) for all t >= t_0 with rho(t) <= ||M||_F."
+    },
+    {
+      "id": "C9",
+      "informal_statement": "[For `p=2L`:] `B_{2L}` is open and contains every `Wbar` with `J_{2L}(Wbar) > (||M||_F^2-s_r^2)^{1/2}`. For every `Wbar` in `B_{2L}` and every choice of solutions [of the flow from `eps*Wbar`], `sup_{t>=0} ||P^eps(t) - min(1,t^L/||M||_F)M||_F -> 0` as `eps->0+`, and in the same limit `F(W^eps(t)) -> (1/2)(max(0,||M||_F-t^L))^2` uniformly on `[0,infty)`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+      "lean_statement_sha256": "2182c45bae7f77267b933a511832e78f105ded3fb86cfaaf64e0c6fa1ecea2c4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.straight_line_on_basin_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD M = U diag(s) V^T, widths >= r, and p = 2L, proves basin p M is open and nonempty, contains every Wbar with sqrt(||M||_F^2 - s_r^2) < align p M Wbar, and implies both FollowsLine and LossFollowsLine (uniform on [0, infty) over all Flow solutions from eps * Wbar as eps -> 0+)."
+    },
+    {
+      "id": "C10",
+      "informal_statement": "[For `p=2L`:] If `r=1` (any `L>=2`), or if `L=2` (any `r>=1`), then `B_{2L}` has full Lebesgue measure. So the convergence in B2 [of the product and of the loss as `eps->0+`, see C9] holds for almost every `Wbar` and every choice of solutions; no set of positive measure is exceptional [which restates that the exceptional starts have measure zero], including starts with `h_0=...=h_L=r` and `det(Wbar_L...Wbar_1)det(M)<0`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.straight_line_almost_every",
+      "lean_statement_sha256": "aaf7231aa28846552c8d69769ca7d072b4b5177cb189eb78d39270b51dc128b5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.straight_line_almost_every_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, widths >= rank M, rank M = 1 or L = 2, and p = 2L, proves that Lebesgue-almost every Wbar in Layers h belongs to basin p M and satisfies both FollowsLine and LossFollowsLine, leaving no positive-measure exceptional set (including negative-determinant starts when all widths equal rank M)."
+    },
+    {
+      "id": "C11",
+      "informal_statement": "\"[For `p=2L`, `r>=2` and an aligned balanced start `Wbar_l = Q_l diag(w_1,...,w_r) Q_{l-1}^T` with all `w_i>0`:] If `w_i^L/s_i` is not the same for all `i`, there are `0<c<C`, `eps_0>0`, independent of the chosen solutions, with `c eps^{L/(2L-1)} <= e(eps) <= C eps^{L/(2L-1)}` for `0<eps<eps_0`.\" and \"[For `p=2L`, `r>=2` and an aligned balanced start `Wbar_l = Q_l diag(w_1,...,w_r) Q_{l-1}^T` with all `w_i>0`:] If `w_i^L/s_i` is constant in `i`, then `e(eps)=O(eps)` as `eps->0+`.\"",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.exact_rate",
+      "lean_statement_sha256": "451e55fee633fe52d22396036da41b649046921e05ef1545c6438b831536e32e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.exact_rate_nonvacuous",
+      "justification": "Exact match: for L >= 2, r >= 2, compact SVD M = U diag(s) V^T, aligned frame Q, p = 2L, and w_i > 0, proves both branches uniformly over all Flow trajectories from eps * diagLayers Q (const w): two-sided c eps^{L/(2L-1)} <= sup_{t>=0} lineDist <= C eps^{L/(2L-1)} (with 0 < c < C and lower bound attained at some t >= 0) when w_i^L/s_i is not constant, and lineDist <= C eps for all t >= 0 when w_i^L/s_i is constant."
+    },
+    {
+      "id": "C12",
+      "informal_statement": "Let L >= 2, p = 2L, all w_i > 0, and let eps > 0 satisfy (eps w_i)^L < s_i for all i. Every solution of the flow, of any form, that starts at the weights eps Q_l diag(w) Q_(l-1)^T coincides with the aligned balanced solution from eps w on [0,T], for every T such that no mode is complete on [0,T). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. Q_0, ..., Q_L have r orthonormal columns, Q_0 = V and Q_L = U. An aligned balanced solution from eps w, with all w_i > 0, is a solution of the flow of the form W_l = Q_l diag(u(t)) Q_(l-1)^T, with the same u(t) in all layers and u(0) = eps w. The fraction of mode i is c_i = u_i/s_i^(1/L), and mode i is complete when c_i = 1.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.unique_before_completion",
+      "lean_statement_sha256": "873fbb44051ef246e7f3f1c8813ee900825d6eaed95f3ccb44bfdebd5c19063e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.unique_before_completion_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, aligned frame Q, p = 2L, w_i > 0, and eps > 0 with (eps w_i)^L < s_i, proves that every Flow trajectory W starting at eps * diagLayers Q (const w) equals the aligned balanced solution diagLayers Q (const u) on [0, T] whenever all mode fractions u_i/s_i^{1/L} < 1 on [0, T)."
+    },
+    {
+      "id": "C13",
+      "informal_statement": "For Lebesgue-almost every start every early-flow solution [for `1<p<infty`] satisfies `<M,P>>0` from some finite time on.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.early_alignment_positive",
+      "lean_statement_sha256": "1c0f9f5ad793d41c6ab12246b8542980335634b671b446d04cc6227f9b5e2d50",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.early_alignment_positive_nonvacuous",
+      "justification": "Exact match: for L >= 2, M != 0, widths >= rank M, and finite p > 1, proves that for Lebesgue-almost every start Wbar and every EarlyFlow solution W from Wbar, there exists T >= 0 with <M, P(W(t))> > 0 for all t >= T."
+    },
+    {
+      "id": "C14",
+      "informal_statement": "If `<M,P(0)><0`, every early-flow solution [for `1<p<infty`] reaches `<M,P>=0` within time `C(r,p,L)(|<M,P(0)>|/s_r)^{1/L}`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+      "lean_statement_sha256": "2b7aa9cd4d9f9b5a77d1323aaad006ef1d54c9a5d8b92804ae68e8f496ba8d61",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.early_negative_alignment_ends_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, and finite p > 1, produces a constant C > 0 quantified before widths h, target M, SVD, and EarlyFlow W (so depending only on r, p, L) such that <M, P(W(0))> < 0 implies <M, P(W(t))> = 0 at some 0 <= t <= C (|<M, P(W(0))>| / s_r)^{1/L}."
+    },
+    {
+      "id": "C15",
+      "informal_statement": "Along every early-flow solution, once `<M,P>>0` [at some time `t_1>=0`], `J_p` is nondecreasing [from `t_1` on] and `W(t)/t` approaches the compact set `K` of `V` with `V_l=Phi_p(G_l^0(V))`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.early_alignment_monotone",
+      "lean_statement_sha256": "63e9bb50037222b801686b3fa3e4478a2fdec1b27d4f6aecff0f5b625ea47670",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.early_alignment_monotone_nonvacuous",
+      "justification": "Exact match: for L >= 2, finite p > 1, and arbitrary widths and M, proves criticalSet p M is compact, and along every EarlyFlow with <M, P(W(t_1))> > 0 at t_1 >= 0, proves <M, P> stays positive, align p M (W t) is nondecreasing on [t_1, infty), and t^{-1} W(t) approaches criticalSet p M."
+    },
+    {
+      "id": "C16",
+      "informal_statement": "The elements of `K` are exactly `V_l = U_l Sigma U_{l-1}^T` with `U_l` having `k` orthonormal columns, `1<=k<=r`, `||Sigma||_p=1`, where for `p != L` [the only case stated here, with `1<p<infty`] the columns of `U_0,U_L` are matching right/left singular vectors of `M` for an index set `I` of size `k` and `Sigma_i = s_i^{1/(p-L)}/(sum_I s_j^{p/(p-L)})^{1/p}`, with `J_p = (sum_I s_i^{p/(p-L)})^{(p-L)/p}`",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.critical_set_description",
+      "lean_statement_sha256": "f11486e831d5a323c1aebf554a134be8b5fd5596f754b2a2de4250a73bdd65e9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.critical_set_description_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, widths >= r, and finite p > 1 with p != L, proves the exact iff description of criticalSet p M via 1 <= k <= r, injection e : Fin k -> Fin r, singular frame Q for s o e, and weights s_{e(i)}^{1/(p-L)} / (sum_j s_{e(j)}^{p/(p-L)})^{1/p}, together with the exact alignment formula (sum_i s_{e(i)}^{p/(p-L)})^{(p-L)/p}."
+    },
+    {
+      "id": "C17",
+      "informal_statement": "[The elements of `K` are exactly the `V_l = U_l Sigma U_{l-1}^T` with `U_l` having `k` orthonormal columns, `1<=k<=r`, where] for `p=L`, `M U_0 = s U_L` and `M^T U_L = s U_0` for one positive singular value `s` in `{s_1,...,s_r}` of `M` (so the columns of `U_0,U_L` are matching right/left singular vectors of `M` for this `s`; the value 0 is excluded), `J_p=s`, and `Sigma` is an arbitrary diagonal matrix with positive entries and `||Sigma||_p=1`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.critical_set_description_at_depth",
+      "lean_statement_sha256": "513d9dc3c1f3488af0b29d6c4d1f66370b2cb6332e0e2b74986574c56ec25898",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.critical_set_description_at_depth_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, widths >= r, and p = L, proves the exact iff description of criticalSet L M via 1 <= k <= r, one positive singular value s_i, singular frame Q for constant s_i (M Q_0 = s_i Q_L and M^T Q_L = s_i Q_0), and positive sigma with sum_j sigma_j^p = 1, together with align = s_i."
+    },
+    {
+      "id": "C18",
+      "informal_statement": "`sup J_p = s_1` [over all weights with nonzero layers] for `p<=L` [`p>1`] and `= J_p^max` for `p>L`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+      "lean_statement_sha256": "12e60a867c20525b52212b71a26307e49f25e40b194411d0fda656ce2ab45309",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.alignment_maximum_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, widths >= r, and finite p > 1, proves that over all nonzero-layer tuples the greatest value of align is s_1 for p <= L and alignMax L p M = (sum_i s_i^{p/(p-L)})^{(p-L)/p} for p > L, and that maxCriticalSet is nonempty and consists of the members of criticalSet attaining this maximum."
+    },
+    {
+      "id": "C19",
+      "informal_statement": "The maximising part of `K` is asymptotically stable for the direction `W/t` [stability is written for `W(t)/(1+t)`, which starts at `W(0)`, and the approach for `W(t)/t`]; every other element of `K` has, in each of its neighbourhoods, points with strictly larger `J_p`; no early-flow solution from such a point converges in direction to that element.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.critical_set_stability",
+      "lean_statement_sha256": "6b9bc03e62f5b676db96cf1954998811ae09076e8e3ecb8e81d994436346ae77",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.critical_set_stability_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, widths >= r, and finite p > 1, proves IsAsymptoticallyStableDirection for maxCriticalSet (stability in (1+t)^{-1} W(t) and local approach in t^{-1} W(t)), existence of nearby nonzero-layer tuples with strictly larger align around every non-maximal V_0 in criticalSet, and non-convergence of t^{-1} W(t) to V_0 from any start with strictly larger align."
+    },
+    {
+      "id": "C20",
+      "informal_statement": "For `p>L` the maximisers have rank `r`, and along every early-flow solution whose direction `W(t)/t` approaches the maximising part of `K` (equivalently, along which `J_p` tends to `J_p^max`), `P/||P||_F -> U diag(s_i^{L/(p-L)})V^T/norm`. For `p<L` the maximisers in `K` have rank one: `k=1`, `Sigma=(1)`, the single columns of `U_0,U_L` are a matching pair of right/left singular vectors of `M` for the singular value `s_1`, and `J_p=s_1`. Here `s_1` is the singular value of `M` that the pair uses; the only positive singular value of each layer and of the product is 1. The same holds for `p=L` if `s_1` is a simple singular value of `M`, that is, if `r=1`, or if `r>=2` and `s_1>s_2`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.maximiser_products",
+      "lean_statement_sha256": "10a8d4a7167f86a63cc8c9d2b439aa112106462b07136e3beb0f57afd1ef1180",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.maximiser_products_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, widths >= r, and finite p > 1, proves for p > L that maximisers have rank r and normalized product N/||N||_F with N = U diag(s_i^{L/(p-L)}) V^T, and along EarlyFlow approach to maxCriticalSet is equivalent to align -> alignMax and implies P/||P||_F -> N/||N||_F; and for p < L or p = L with simple top singular value proves rank 1, align = s_1, single-column frame diagLayers Q (const 1), and net W = u v^T for matching unit singular vectors of s_1."
+    },
+    {
+      "id": "C21",
+      "informal_statement": "If `p>L` and (`r=1` or `L=2`), for almost every start every early-flow solution has the full-rank limit of C2 [Theorem C2, here entry C20: `W(t)/t` approaches the maximising part of `K`, and `P/||P||_F` tends to `U diag(s_i^{L/(p-L)})V^T/norm`].",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+      "lean_statement_sha256": "d58f385d69c7ee50cb79dd0092e90a9b4ef35cf4e1f73604388df9c0a6a023b2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.early_full_rank_almost_every_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, widths >= r, finite p > L, and r = 1 or L = 2, proves rank N = r for N = U diag(s_i^{L/(p-L)}) V^T and that for Lebesgue-almost every start Wbar, every EarlyFlow trajectory satisfies both Approaches (t^{-1} W(t)) (maxCriticalSet p M) and P(W(t))/||P(W(t))||_F -> N/||N||_F."
+    },
+    {
+      "id": "C22",
+      "informal_statement": "Parts (i), (ii) concern the aligned balanced solution from `eps*Wbar`, where `Wbar` is an aligned balanced start and `eps>0` is sufficiently small; [...] (i) [For `kappa=(2L-p)/(L(p-1))`:] `p>L`: there is an increasing clock `S(t)` with `K_p(c_i) = s_i^kappa S + o(1)` as `eps->0+` until mode `i` completes, `K_p(c)=int_0^c (x^{L-1}(1-x^L))^{-1/(p-1)}dx`, and `K_p(1)<infty`. Hence, in the limit, modes with distinct `s_i` complete at finite times, which are distinct if `p != 2L`: larger first for `L<p<2L`, smaller first for `p>2L`. At `p=2L` all modes complete together in the limit.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.modes_complete_in_order",
+      "lean_statement_sha256": "54f7a10b793c2f8ba4b363286b81a8715253b648f31561400e602b3e0ed4a35e",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.modes_complete_in_order_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, aligned frame Q, finite p > L, and w_i > 0, proves IntervalIntegrable (clockRate L p) volume 0 1, existence of strictly increasing clock S with S(0) = 0 and uniform o(1) error |K_p(c_i(t)) - s_i^kappa S(t)| <= eta before completion as eps -> 0+, finite positive limit completion times tau_i, equality for equal s_i, and strict ordering larger-first for L < p < 2L, simultaneous for p = 2L, and smaller-first for p > 2L."
+    },
+    {
+      "id": "C23",
+      "informal_statement": "Parts (i), (ii) concern the aligned balanced solution from `eps*Wbar`, where `Wbar` is an aligned balanced start and `eps>0` is sufficiently small; [...] (ii) `1<p<L`: if `tau_i = s_i^{-1/(p-1)}w_i^{-(L-p)/(p-1)}` has a unique minimiser `j`, then for each `0<theta<1`, when `c_j=theta` all other `c_i` are `o(1)` as `eps->0+`. For `p=L`, if `s_1` is a simple singular value of `M` (`r=1`, or `r>=2` and `s_1>s_2`), the same holds, again for each `0<theta<1`, with `j=1` for all `w`. If `r=1`, there are no other `c_i`, and the claim about them is empty.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+      "lean_statement_sha256": "821853a840bbbcbe0f6d0d2ab5c3831d0c973c5e056d10b453accb7cf227bda4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.modes_one_at_a_time_nonvacuous",
+      "justification": "Exact match: for L >= 2, compact SVD, aligned frame Q, finite p > 1, w_i > 0, and index j : Fin r that is either the unique minimiser of s_i^{-1/(p-1)} w_i^{-(L-p)/(p-1)} (when p < L) or the unique maximiser of s_i (when p = L), proves that for every theta in (0, 1) and eta > 0, for all sufficiently small eps > 0 and every aligned solution, c_j hits theta and all other |c_i| <= eta whenever c_j = theta."
+    },
+    {
+      "id": "C24",
+      "informal_statement": "`1<p<L`: for every `j` there is a nonempty open set of diagonal starts `Wbar_l=Q_l diag(w_{l,i})Q_{l-1}^T` (not nec. balanced) such that some early-flow solution stays diagonal, and along every early-flow solution that stays diagonal the direction converges to the rank-one direction of mode `j`; in the full matrix space that direction is not stable if `s_j<s_1`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts",
+      "lean_statement_sha256": "de1e6b8f771f5175ab0da9de2360e9f62b64ebac1d2ca32360894d561266acf3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.modes_diagonal_starts_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 0, compact SVD, aligned frame Q, 1 < p < L, and any mode j, exhibits a nonempty open set D in Fin L -> Fin r -> R whose diagonal starts have all layer norms < 1, admit a diagonal EarlyFlow solution, and have t^{-1} W(t) -> diagLayers Q (const (Pi.single j 1)) along every diagonal EarlyFlow solution; and proves ¬ IsStableDirection in full weight space whenever s_j < s_1."
+    },
+    {
+      "id": "C25",
+      "informal_statement": "Let `r>=2`, `s_1>s_2` and `1<p<infty`. Consider `W_1=e_1(xi v_2+eta v_1)^T`, `W_L=(xi u_2+eta u_1)e_{L-1}^T`, `W_l=beta e_le_{l-1}^T` for `1<l<L`, with unit vectors `e_l` and `xi,eta,beta>0` (`u_i,v_i` the columns of `U,V`). From each such start there is an early-flow solution that keeps this form, and on it `eta = C xi^{s_1/s_2}` with `C` constant; with `a=s_1/s_2`, the tangent `eta/xi` of the angle to mode 2 satisfies `C(xi(0)+t/(1+a^2lam^2)^{1/2})^{a-1} <= eta(t)/xi(t) <= C(xi(0)+t)^{a-1}` for every `lam>0` and every `t>=0` with `eta(t)/xi(t)<=lam`; so while the angle is small it grows like `(xi(0)+t)^{a-1}`, and for `t>=xi(0)` like `t^{a-1}`. For `p>L` and `r>=3` it is not the only one: on the solution above `rank P(t)=1`, while another early-flow solution from the same start has `rank P(t)=2` for all `t>0`.",
+      "lean_theorem": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "lean_statement_sha256": "28fdbb6d8962d96cf44c72c78da234f7b5ab78345f55dc9148c2cf432f4128d4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SchattenPDeepLinearCriticalExponents.Sanity.modes_rank_one_family_nonvacuous",
+      "justification": "Exact match: for L >= 2, r > 1, compact SVD with s_2 < s_1, finite p > 1, unit interior vectors e_k, and xi_0, eta_0, beta_0 > 0, proves existence of a positive-parameter EarlyFlow keeping the twoModeLayers form with eta = C xi^a, eta/xi = C xi^{a-1}, two-sided tangent bounds C(xi_0 + t/sqrt(1 + (kappa a)^2))^{a-1} <= eta/xi <= C(xi_0 + t)^{a-1} whenever eta/xi <= kappa, and rank 1 product; and for p > L, r >= 3, widths >= r exhibits a second EarlyFlow from the same start with rank P(t) = 2 for all t > 0."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.Flow",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): M - net (W t) is subtraction on Matrix (Fin _) (Fin _) Real, not Nat."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection",
+      "kind": "division_operator",
+      "justification": "Uses t⁻¹ under Filter.atTop in Approaches (fun t => t⁻¹ • W t) S; atTop ignores t = 0, so the Lean convention 0⁻¹ = 0 does not affect asymptotic containment."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.IsStableDirection",
+      "kind": "division_operator",
+      "justification": "Uses (1 + t)⁻¹ exclusively under the explicit guard 0 ≤ t, so 1 + t ≥ 1 > 0 and division by zero never occurs."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.LossFollowsLine",
+      "kind": "division_operator",
+      "justification": "Divides by the nonzero literal constant 2 in max 0 (schatten 2 M - t ^ L) ^ 2 / 2."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.LossFollowsLine",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): both subtractions are on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.align",
+      "kind": "division_operator",
+      "justification": "Divides frob M (net W) by ∏ l, schatten p (Matrix.of (W l)); every theorem applying align guards nonzero layers via ∀ l, W l ≠ 0, positive inner product, criticalSet membership, or strict inequality above a nonnegative threshold."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.alignMax",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - L and (p : ℝ); every theorem evaluating alignMax assumes 2 ≤ L and L < p (or p = 2 * L), ensuring p - L > 0 and p > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.alignMax",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - L is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - L and (p : ℝ) strictly inside the branch L < p with 2 ≤ L, guaranteeing both denominators are strictly positive."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - L is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): M - net (W t) is Matrix subtraction and speedLimit L p M - ε is Real subtraction."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+      "kind": "division_operator",
+      "justification": "Divides in ENNReal by ENNReal.ofReal (speedLimit L p M); every theorem evaluating attainmentRatio assumes 2 ≤ L, M ≠ 0, and 1 ≤ p, guaranteeing 0 < speedLimit L p M < ∞."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+      "kind": "junk_value_api",
+      "justification": "Uses iInf (⨅) in ENNReal over UnitStart p Wbar; in ENNReal the infimum of an empty set is ⊤ (∞), matching the standard extended-real infimum rather than junk 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.certificate",
+      "kind": "division_operator",
+      "justification": "Divides by literal 2, growthBound p W t₀ t (strictly positive for t ≥ t₀ because ∀ l, W t₀ l ≠ 0 and p = 2 * L ≥ 4), and schatten 2 M (strictly positive because M ≠ 0)."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.certificate",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): all subtractions are on Real or Matrix."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.clockRate",
+      "kind": "division_operator",
+      "justification": "Divides by p - 1; modes_complete_in_order assumes 2 ≤ L and L < p, guaranteeing p - 1 > 1 > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.clockRate",
+      "kind": "nat_truncating_sub",
+      "justification": "Kernel-confirmed Nat subtraction L - 1 in x ^ (L - 1); guarded by hL : 2 ≤ L in modes_complete_in_order, preventing underflow."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_description",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - L, (p : ℝ), and (∑ j, s (e j) ^ (p / (p - L))) ^ (1 / p); guarded by 2 ≤ L, 1 < p, p ≠ L, 1 ≤ k, and IsCompactSVD (s > 0), so all denominators are nonzero."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_description",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - L is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_stability",
+      "kind": "division_operator",
+      "justification": "Uses t⁻¹ under Filter.atTop in Tendsto (fun t => t⁻¹ • W t) atTop (𝓝 V₀); the atTop filter ignores t = 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_alignment_monotone",
+      "kind": "division_operator",
+      "justification": "Uses t⁻¹ under Filter.atTop in Approaches (fun t => t⁻¹ • W t) (criticalSet p M); the atTop filter ignores t = 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_flow_is_limit",
+      "kind": "division_operator",
+      "justification": "Uses (ε n)⁻¹ and (ε (φ n))⁻¹ under the explicit hypothesis ∀ n, 0 < ε n, so the divisor is strictly positive."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - L under 2 ≤ L and L < p, and uses t⁻¹ and (schatten 2 (net (W t)))⁻¹ under Filter.atTop (where net (W t) → c N ≠ 0), plus (schatten 2 N)⁻¹ with N.rank = r > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - L is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+      "kind": "division_operator",
+      "justification": "Divides by s ⟨r - 1, _⟩ (strictly positive from IsCompactSVD) and (L : ℝ) (at least 2 from hL : 2 ≤ L)."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+      "kind": "nat_truncating_sub",
+      "justification": "Kernel-confirmed Nat subtraction r - 1 in Fin index ⟨r - 1, Nat.sub_lt hr Nat.one_pos⟩; explicitly guarded by hr : 0 < r."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.exact_rate",
+      "kind": "division_operator",
+      "justification": "Divides by s i (strictly positive from IsCompactSVD) and 2 * (L : ℝ) - 1 (at least 3 from hL : 2 ≤ L)."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.exact_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): 2 * (L : ℝ) - 1 is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.growthBound",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): t - t₀ is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.hittingTime",
+      "kind": "junk_value_api",
+      "justification": "Uses iInf (⨅) in ENNReal; when no solution attains the tolerance δ, the empty infimum in ENNReal is ⊤ (∞), matching the mathematical definition."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.hittingTime",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): M - net (W t) is Matrix subtraction."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.lineDist",
+      "kind": "division_operator",
+      "justification": "Divides t ^ L by schatten 2 M; every compared theorem using lineDist assumes M ≠ 0 (or IsCompactSVD with r > 0), so schatten 2 M > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.lineDist",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): subtraction is on Matrix."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.loss",
+      "kind": "division_operator",
+      "justification": "Divides schatten 2 (M - net W) ^ 2 by the nonzero literal constant 2."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.loss",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): M - net W is Matrix subtraction."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.maximiser_products",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - L strictly inside the L < p branch, and inverts schatten 2 (net W) (rank r > 0 on maxCriticalSet), schatten 2 N (rank r > 0), t (under atTop), and schatten 2 (net (W t)) (under atTop where net (W t) is eventually nonzero)."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.maximiser_products",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - L is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modeClock",
+      "kind": "junk_value_api",
+      "justification": "Uses intervalIntegral; guarded in modes_complete_in_order by the explicit proved conjunct IntervalIntegrable (clockRate L p) volume 0 1 under 2 ≤ L and L < p."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modeFraction",
+      "kind": "division_operator",
+      "justification": "Divides by s i ^ (1 / (L : ℝ)); all compared theorems using modeFraction assume 2 ≤ L and IsCompactSVD M U s V, ensuring L ≠ 0 and s i > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_complete_in_order",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): both subtractions are on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts",
+      "kind": "division_operator",
+      "justification": "Uses t⁻¹ under Filter.atTop in Tendsto (fun t => t⁻¹ • diagLayers Q (v t)) atTop _; the atTop filter ignores t = 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - 1 under the explicit hypothesis hp : 1 < p, so p - 1 > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - 1 and L - (p : ℝ) are subtractions on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "kind": "division_operator",
+      "justification": "Divides by s ⟨1, hr⟩ (strictly positive from IsCompactSVD), ξ t (explicitly proved 0 < ξ t for all t ≥ 0), and √(1 + (κ * a) ^ 2) (at least 1)."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "kind": "junk_value_api",
+      "justification": "Uses Real.sqrt on 1 + (κ * a) ^ 2, which is strictly positive (≥ 1) for every real κ and a."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): a - 1 is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.orderExponent",
+      "kind": "division_operator",
+      "justification": "Divides by (L : ℝ) * (p - 1); modes_complete_in_order assumes 2 ≤ L and L < p, ensuring L * (p - 1) > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.orderExponent",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): 2 * L - p and p - 1 are subtractions on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.schatten",
+      "kind": "division_operator",
+      "justification": "Divides 1 by p.toReal inside the p ≠ ∞ branch; every theorem applies schatten only with 0 < p < ∞ (specifically 1 ≤ p or p / L > 0 with 2 ≤ L), so p.toReal > 0."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.schatten",
+      "kind": "junk_value_api",
+      "justification": "Uses ENNReal.toReal strictly inside the else branch of if p = ∞, so p ≠ ⊤ and ENNReal.toReal never returns the junk value 0 for ∞."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.schatten_time_optimal",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): speedLimit L p M - ε is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speedLimit",
+      "kind": "division_operator",
+      "justification": "Divides p by (L : ℝ≥0∞) and 1 by (L : ℝ); every theorem applying speedLimit assumes 2 ≤ L, so L ≠ 0 in both ENNReal and Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit",
+      "kind": "division_operator",
+      "justification": "Divides p by (L : ℝ≥0∞) under hL : 2 ≤ L and divides by literal 2 in the loss lower bound."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): speedLimit L p M - ε and schatten 2 M - (ε + t) ^ L are subtractions on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start",
+      "kind": "junk_value_api",
+      "justification": "Uses iInf (⨅) in ENNReal over UnitStart p Wbar; in ENNReal an empty infimum is ⊤ (∞) and UnitStart p 0 always holds for 1 < p, so the index set is nonempty."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.startRatio",
+      "kind": "division_operator",
+      "justification": "Divides in ENNReal by ENNReal.ofReal (speedLimit L p M); every theorem applying startRatio assumes 2 ≤ L, M ≠ 0, and 1 ≤ p, guaranteeing 0 < speedLimit L p M < ∞."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+      "kind": "division_operator",
+      "justification": "Divides by (p : ℝ) - 1 and (p : ℝ) (guarded by 1 < p) and inverts (∑ i, g i ^ (p / (p - 1))) ^ (1 / p) (strictly positive from 0 < k and ∀ i, 0 < g i)."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): (p : ℝ) - 1 is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+      "kind": "junk_value_api",
+      "justification": "Uses Real.sqrt on schatten 2 M ^ 2 - s ⟨r - 1, _⟩ ^ 2; under IsCompactSVD M U s V with 0 < r, schatten 2 M ^ 2 = ∑_i s_i ^ 2 ≥ s_{r-1} ^ 2, so the radicand is nonnegative."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+      "kind": "nat_truncating_sub",
+      "justification": "Kernel-confirmed Nat subtraction r - 1 in Fin index ⟨r - 1, Nat.sub_lt hr Nat.one_pos⟩; explicitly guarded by hr : 0 < r."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive (not kernel-confirmed as Nat subtraction): speedLimit L 1 M - ε is subtraction on Real."
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.velocity",
+      "kind": "junk_value_api",
+      "justification": "Uses Mathlib deriv entrywise; in Flow, EarlyFlow, and speed_limit it is always paired with IsPath W (absolute continuity on every [0, T]), which guarantees a.e. differentiability on [0, ∞)."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.FollowsLine",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Summary and Theorem B2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines uniform convergence of lineDist M W t to 0 over all t ≥ 0 and all trajectories W satisfying Flow p M W and W 0 = ε • Wbar as ε → 0+. The definition itself imposes no hypotheses on L, h, p, M, or Wbar; schatten_time_optimal, straight_line_on_basin, and straight_line_almost_every assume 2 ≤ L, M ≠ 0, and p = 2 * L."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.lineDist",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem B2 and Theorem B4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines schatten 2 (net (W t) - min 1 (t ^ L / schatten 2 M) • M) for arbitrary L, h, M, W, and t. The definition itself assumes nothing about M or t: if M = 0 then schatten 2 M = 0 and Lean's real division t ^ L / 0 evaluates to 0, while schatten_time_optimal, straight_line_on_basin, straight_line_almost_every, and exact_rate assume M ≠ 0 (or IsCompactSVD with 0 < r) and evaluate lineDist at 0 ≤ t."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.net",
+      "discipline": "stat-ml",
+      "canonical_reference": "Saxe, McClelland and Ganguli, Exact solutions to the nonlinear dynamics of learning in deep linear neural networks (ICLR 2014, arXiv:1312.6120), Section 2; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the left-to-right matrix product W_{L-1} ⋯ W_0 of a layer tuple W : Layers h by Fin.induction starting from the identity matrix 1 of size h 0 × h 0. The definition imposes no lower bound on L (for L = 0 it returns 1); compared theorems such as speed_limit, schatten_time_optimal, and certificate assume 2 ≤ L."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.Layers",
+      "discipline": "stat-ml",
+      "canonical_reference": "Saxe, McClelland and Ganguli, Exact solutions to the nonlinear dynamics of learning in deep linear neural networks (ICLR 2014, arXiv:1312.6120), Section 2; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Type abbreviation for the dependent Pi type (l : Fin L) → Fin (h l.succ) → Fin (h l.castSucc) → ℝ of L real weight matrices indexed from 0 with dimensions h (l + 1) × h l. The abbreviation imposes no lower bound on L or on the widths h k; theorems such as schatten_time_optimal and straight_line_on_basin assume 2 ≤ L and width lower bounds."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.schatten",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bhatia, Matrix Analysis (Springer, 1997), Chapter IV, Section IV.2, and Bernstein and Newhouse, Old Optimizer, New Norm: An Anthology (arXiv:2409.20325), Proposition 7; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Returns sval A 0 when p = ∞ and (∑ i : Fin n, sval A i ^ p.toReal) ^ (1 / p.toReal) otherwise. The definition carries no hypothesis on p : ℝ≥0∞, m, or n: when p = 0, Lean's real division 1 / 0 = 0 and rpow 0 return 1; theorems such as speed_limit, trace_norm_attains_speed_limit, and attained_at_exact_unit_speed assume 1 ≤ p or 1 < p (and speedLimit evaluates schatten at p / L with 2 ≤ L)."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.sval",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis (Cambridge University Press, 1985), Chapter 7, Section 7.3; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Returns the i-th singular value (Matrix.toEuclideanLin A).singularValues i of a real m × n matrix A, indexed from 0 in nonincreasing order and equal to 0 for i beyond the rank of A. The definition carries no hypotheses on m, n, A, or i."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.Flow",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bernstein and Newhouse, Old Optimizer, New Norm: An Anthology (arXiv:2409.20325), Proposition 7, and Moshtaghifar, Garrod, Schmidt and Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks (OPT 2026); stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States IsPath W together with ∀ᵐ t ∂(volume.restrict (Ici 0)), ∀ l, IsSteepest p (M - net (W t)) (W t) l (velocity W t l). The definition imposes no constraint on W t for t < 0, does not assume uniqueness, and carries no hypotheses on L, h, p, or M; theorems such as solutions_exist, certificate, and attained_at_exact_unit_speed assume 2 ≤ L and 1 ≤ p or 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.velocity",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis (McGraw-Hill, 1987), Chapter 7; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the entrywise time derivative fun l i j => deriv (fun τ => W τ l i j) t of a curve W : ℝ → Layers h at t : ℝ. The definition itself assumes no differentiability of W and inherits Mathlib's convention deriv = 0 where an entry is not differentiable; Flow, EarlyFlow, and speed_limit pair velocity with IsPath W."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsSteepest",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bernstein and Newhouse, Old Optimizer, New Norm: An Anthology (arXiv:2409.20325), Proposition 7; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Requires schatten p (Matrix.of X) ≤ 1 and layerPairing R W l Y ≤ layerPairing R W l X for every Y with schatten p (Matrix.of Y) ≤ 1. The definition carries no hypotheses on p, R, W, or l; theorems such as solutions_exist and attained_at_exact_unit_speed assume 2 ≤ L and 1 ≤ p or 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.layerPairing",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates frob R (net (Function.update W l X)), the Frobenius inner product of R with the network product when layer l of W is replaced by X. The definition carries no hypotheses on L, h, R, W, l, or X."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.frob",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bhatia, Matrix Analysis (Springer, 1997), Chapter IV, Section IV.2; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the Frobenius inner product (Aᵀ * B).trace of two real m × n matrices A and B. The definition carries no hypotheses on m, n, A, or B."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsPath",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis (McGraw-Hill, 1987), Chapter 7, and Aubin and Cellina, Differential Inclusions (Springer, 1984), Chapter 2; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States that for every real T ≥ 0, W : ℝ → Layers h satisfies AbsolutelyContinuousOnInterval W 0 T. The definition leaves W unconstrained on (-∞, 0) and imposes no hypotheses on L or h."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.UnitStart",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States ∀ l : Fin L, schatten p (Matrix.of (Wbar l)) ≤ 1 for a layer tuple Wbar : Layers h. The definition itself assumes nothing about L, h, or p; theorems such as speed_limit_attained_iff, speed_limit_attained_from_fixed_start, and trace_norm_attains_speed_limit assume 2 ≤ L and 1 ≤ p or 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem A).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the iterated lower limit liminf_{δ → 0+} liminf_{ε → 0+} ((⨅ Wbar (_ : UnitStart p Wbar), hittingTime p M ε δ Wbar) / ENNReal.ofReal (speedLimit L p M)) in ℝ≥0∞. The definition assumes nothing about L, h, p, or M: an empty infimum evaluates to ⊤ in ℝ≥0∞ and division by 0 in ℝ≥0∞ follows Lean's total convention (0 / 0 = 0 and a / 0 = ⊤ for a ≠ 0); schatten_time_optimal, speed_limit_attained_iff, and trace_norm_attains_speed_limit assume 2 ≤ L, M ≠ 0, and 1 ≤ p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.speedLimit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines schatten (p / (L : ℝ≥0∞)) M ^ (1 / (L : ℝ)) for L : ℕ, p : ℝ≥0∞, and M : Matrix (Fin m) (Fin n) ℝ. The definition imposes no hypotheses on L, p, or M: if L = 0 then 1 / (0 : ℝ) = 0 gives rpow 0 = 1 and p / 0 uses ℝ≥0∞ division by 0; speed_limit, schatten_time_optimal, speed_limit_attained_iff, and trace_norm_attains_speed_limit assume 2 ≤ L and 1 ≤ p or 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.hittingTime",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the ℝ≥0∞ infimum ⨅ over all W satisfying Flow p M W ∧ W 0 = ε • Wbar and all t : ℝ≥0 with schatten 2 (M - net (W t)) ≤ δ * schatten 2 M. The definition imposes no hypotheses on p, M, ε, δ, or Wbar and returns ⊤ when no trajectory meets the tolerance."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.HasUnitSpeed",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Background fact).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States ∀ᵐ t ∂(volume.restrict (Ici 0)), ∀ l, schatten p (Matrix.of (velocity W t l)) ≤ 1. The definition itself does not assume IsPath W or any bound on p; speed_limit, schatten_time_optimal, and trace_norm_attains_speed_limit assume IsPath W, 2 ≤ L, and 1 ≤ p or 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.loss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Saxe, McClelland and Ganguli, Exact solutions to the nonlinear dynamics of learning in deep linear neural networks (ICLR 2014, arXiv:1312.6120), Section 2; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines schatten 2 (M - net W) ^ 2 / 2 for a target matrix M and layer tuple W : Layers h. The definition carries no hypotheses on L, h, M, or W."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.startRatio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Supplement to Theorem A, A1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines liminf_{δ → 0+} liminf_{ε → 0+} (hittingTime p M ε δ Wbar / ENNReal.ofReal (speedLimit L p M)) in ℝ≥0∞ with Wbar held fixed outside both lower limits. The definition imposes no hypotheses on L, h, p, M, or Wbar (so ℝ≥0∞ division by 0 applies if speedLimit L p M ≤ 0); speed_limit_attained_from_fixed_start and trace_norm_attains_speed_limit assume 2 ≤ L, M ≠ 0, and 1 ≤ p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.EarlyFlow",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States IsPath W together with ∀ᵐ t ∂(volume.restrict (Ici 0)), ∀ l, IsSteepest p M (W t) l (velocity W t l). The definition imposes no constraint on W t for t < 0, does not assume uniqueness, and carries no hypotheses on L, h, p, or M; theorems such as solutions_exist, early_flow_is_limit, and early_alignment_monotone assume 2 ≤ L and 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.modeFraction",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem B4 and Theorem C4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines u i / s i ^ (1 / (L : ℝ)) for L : ℕ, s u : Fin r → ℝ, and i : Fin r. The definition itself imposes no hypotheses on L or s: if L = 0 then 1 / (0 : ℝ) = 0 gives denominator 1, and if s i = 0 with L ≥ 1 then Lean's real division u i / 0 evaluates to 0; aligned_solution, unique_before_completion, modes_complete_in_order, and modes_one_at_a_time assume 2 ≤ L and IsCompactSVD M U s V (hence 0 < s i)."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.diagLayers",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting and Theorem C4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Constructs the layer tuple fun l i j => (Q l.succ * Matrix.diagonal (w l) * (Q l.castSucc)ᵀ) i j from matrices Q and per-layer vectors w : Fin L → Fin k → ℝ. The definition imposes no orthonormality on Q and does not require w l to be independent of l; aligned_solution, exact_rate, and modes_diagonal_starts supply IsAlignedFrame U V Q and balanced or layer-dependent w."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsAlignedSolution",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting and Theorem C4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States Flow p M (fun t => diagLayers Q (fun _ => u t)) ∧ u 0 = ε • w for a curve u : ℝ → Fin r → ℝ. The definition itself carries no hypotheses on L, p, Q, ε, or w; aligned_solution, unique_before_completion, modes_complete_in_order, and modes_one_at_a_time assume 2 ≤ L, IsCompactSVD, IsAlignedFrame U V Q, finite 1 < p, ∀ i, 0 < w i, and 0 < ε."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsAlignedFrame",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting), generalizing the spectrally aligned initialization of Moshtaghifar, Garrod, Schmidt and Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks (OPT 2026).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States (∀ j, (Q j)ᵀ * Q j = 1) ∧ Q 0 = V ∧ Q (Fin.last L) = U for Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ. The definition imposes no lower bound on L (when L = 0, 0 = Fin.last 0 forces U = V) or on r; aligned_solution, exact_rate, unique_before_completion, modes_complete_in_order, modes_one_at_a_time, and modes_diagonal_starts assume 2 ≤ L and IsCompactSVD M U s V."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsCompactSVD",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis (Cambridge University Press, 1985), Chapter 7, Section 7.3; stated in this work in the Setting.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States Uᵀ * U = 1 ∧ Vᵀ * V = 1 ∧ Antitone s ∧ (∀ i, 0 < s i) ∧ M = U * Matrix.diagonal s * Vᵀ for U : Matrix (Fin m) (Fin r) ℝ, s : Fin r → ℝ, and V : Matrix (Fin n) (Fin r) ℝ. The definition allows r = 0 (which forces M = 0); theorems such as aligned_solution, straight_line_on_basin, and alignment_maximum assume 0 < r (or 1 < r or 2 ≤ r)."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.align",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines frob M (net W) / ∏ l, schatten p (Matrix.of (W l)) for arbitrary p, M, and W. The definition itself carries no nonzero-layer hypothesis: if any layer has schatten p equal to 0, Lean's real division returns 0; certificate, alignment_maximum, critical_set_stability, early_alignment_monotone, and straight_line_on_basin ensure nonzero denominators via explicit layer-nonvanishing, positivity, or criticalSet hypotheses."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.growthBound",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem B1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines ∏ l, (t - t₀ + schatten p (Matrix.of (W t₀ l))) for arbitrary L, h, p, W, t₀, and t. The definition carries no sign or nonvanishing hypotheses on t - t₀ or W t₀ l; certificate assumes 2 ≤ L, p = 2 * L, 0 ≤ t₀, t₀ ≤ t, and ∀ l, W t₀ l ≠ 0."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.LossFollowsLine",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem B2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines uniform convergence of |loss M (W t) - max 0 (schatten 2 M - t ^ L) ^ 2 / 2| to 0 over all t ≥ 0 and all trajectories W satisfying Flow p M W and W 0 = ε • Wbar as ε → 0+. The definition itself assumes nothing about L, h, p, M, or Wbar; straight_line_on_basin and straight_line_almost_every assume 2 ≤ L, M ≠ 0, and p = 2 * L."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.basin",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting and Theorem B2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the set of starts Wbar : Layers h such that every EarlyFlow p M trajectory W with W 0 = Wbar satisfies Tendsto (fun t => align p M (W t)) atTop (𝓝 (alignMax L p M)). The definition itself imposes no hypotheses on L, h, p : ℝ≥0, or M; straight_line_on_basin and straight_line_almost_every assume 2 ≤ L, M ≠ 0, and p = 2 * L."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.alignMax",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Setting and Theorem C2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines (∑ i ∈ Finset.range M.rank, sval M i ^ ((p : ℝ) / (p - L))) ^ (((p : ℝ) - L) / p) for L : ℕ, p : ℝ≥0, and M : Matrix (Fin m) (Fin n) ℝ. The definition itself imposes no hypotheses on L or p: if (p : ℝ) = L or p = 0, Lean's real division by 0 evaluates to 0; alignment_maximum, maximiser_products, straight_line_on_basin, and straight_line_almost_every assume 2 ≤ L and L < p (or p = 2 * L)."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.Approaches",
+      "discipline": "stat-ml",
+      "canonical_reference": "Khalil, Nonlinear Systems (Prentice Hall, 2002), Chapter 4, and Kelley, General Topology (Van Nostrand, 1955), Chapter 2; stated in this work in Theorem C1 and Theorem C2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States ∀ O : Set (Layers h), IsOpen O → S ⊆ O → ∀ᶠ t in atTop, γ t ∈ O. The definition itself imposes no compactness or nonemptiness hypothesis on S (it is false for every γ when S = ∅, and stronger than distance convergence for general noncompact S); early_alignment_monotone proves IsCompact (criticalSet p M) under 2 ≤ L and finite 1 < p, and critical_set_stability, maximiser_products, and early_full_rank_almost_every apply Approaches to criticalSet p M and maxCriticalSet p M."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.criticalSet",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the set of layer tuples V : Layers h such that every layer l admits some X with layerPairing M V l X ≠ 0 and satisfies IsSteepest p M V l (V l). The definition itself carries no hypotheses on L, h, p, or M; early_alignment_monotone, critical_set_description, critical_set_description_at_depth, alignment_maximum, and critical_set_stability assume 2 ≤ L and finite 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsSingularFrame",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States (∀ j, (Q j)ᵀ * Q j = 1) ∧ M * Q 0 = Q (Fin.last L) * Matrix.diagonal d ∧ Mᵀ * Q (Fin.last L) = Q 0 * Matrix.diagonal d. The definition itself carries no positivity or ordering hypotheses on d : Fin k → ℝ and no bound on L or k; critical_set_description and critical_set_description_at_depth assume 2 ≤ L and IsCompactSVD M U s V and pass positive singular values from s."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.maxCriticalSet",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C2).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the subset of criticalSet p M consisting of elements V whose align p M V is at least align p M V' for every V' ∈ criticalSet p M. The definition itself imposes no hypotheses on L, h, p, or M; alignment_maximum, critical_set_stability, maximiser_products, and early_full_rank_almost_every assume 2 ≤ L, 0 < r, IsCompactSVD, ∀ k, r ≤ h k, and finite 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection",
+      "discipline": "stat-ml",
+      "canonical_reference": "Khalil, Nonlinear Systems (Prentice Hall, 2002), Chapter 4, Definition 4.1 (adapted to early-flow directions); stated in this work in Theorem C2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Combines IsStableDirection p M S with existence of an open set O ⊇ S such that every EarlyFlow p M trajectory W with W 0 ∈ O satisfies Approaches (fun t => t⁻¹ • W t) S. The definition carries no hypotheses on L, h, p, M, or S, and Lean's convention 0⁻¹ = 0 at t = 0 does not affect Filter.atTop; critical_set_stability assumes 2 ≤ L, 0 < r, IsCompactSVD, ∀ k, r ≤ h k, and finite 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.IsStableDirection",
+      "discipline": "stat-ml",
+      "canonical_reference": "Khalil, Nonlinear Systems (Prentice Hall, 2002), Chapter 4, Definition 4.1 (adapted to early-flow directions); stated in this work in Theorem C2.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "States that every open O ⊇ S contains an open O' ⊇ S such that every EarlyFlow p M trajectory W with W 0 ∈ O' satisfies (1 + t)⁻¹ • W t ∈ O for all t ≥ 0. The definition carries no hypotheses on L, h, p, M, or S, and 1 + t ≥ 1 for all t ≥ 0; critical_set_stability and modes_diagonal_starts assume 2 ≤ L and finite 1 < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.orderExponent",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C4(i)), corresponding to the ordering threshold p = 2L of Moshtaghifar, Garrod, Schmidt and Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks (OPT 2026).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines (2 * (L : ℝ) - p) / ((L : ℝ) * (p - 1)) for L : ℕ and p : ℝ. The definition itself carries no hypotheses on L or p: if L = 0 or p = 1 then the denominator is 0 and Lean's real division returns 0; modes_complete_in_order assumes 2 ≤ L and L < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.modeClock",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C4(i)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines the interval integral ∫ x in (0 : ℝ)..c, clockRate L p x for L : ℕ and p c : ℝ. The definition itself imposes no hypotheses on L, p, or c, and Mathlib's intervalIntegral returns 0 if clockRate L p is not interval-integrable on [0, c]; modes_complete_in_order assumes 2 ≤ L and L < p and proves IntervalIntegrable (clockRate L p) volume 0 1."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.clockRate",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C4(i)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines (x ^ (L - 1) * (1 - x ^ L)) ^ (-(1 / (p - 1))) for L : ℕ and p x : ℝ. The definition itself assumes nothing about L, p, or x: L - 1 is truncated Nat subtraction (0 when L = 0), 1 / (p - 1) uses Lean's real division (0 when p = 1), and Real.rpow follows Lean's total convention at 0 and negative bases; modes_complete_in_order assumes 2 ≤ L and L < p."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.twoModeLayers",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C4(iv)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines fun l i j => (if l.castSucc = 0 ∨ l.succ = Fin.last L then 1 else β) * twoModeVector u u' v v' e ξ η l.succ i * twoModeVector u u' v v' e ξ η l.castSucc j. The definition carries no hypotheses on L, the vectors, or ξ, η, β; when L = 2 every l : Fin 2 triggers the then-branch 1 so β does not appear in any layer entry, whereas for L ≥ 3 interior layers carry the factor β. Theorem modes_rank_one_family assumes 2 ≤ L, 1 < r, IsCompactSVD, unit interior e k, and 0 < ξ₀, η₀, β₀."
+    },
+    {
+      "decl": "SchattenPDeepLinearCriticalExponents.twoModeVector",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (Theorem C4(iv)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines Function.update (Function.update e 0 (ξ • v + η • v')) (Fin.last L) (ξ • u + η • u') for L : ℕ, boundary vectors u, u', v, v', vector family e, and scalars ξ, η. The definition carries no hypotheses on L, e, ξ, or η: when L = 0, 0 = Fin.last 0 so the outer update overwrites the inner update at 0; modes_rank_one_family assumes 2 ≤ L (ensuring 0 ≠ Fin.last L), unit interior e k, and 0 < ξ₀, η₀."
+    }
+  ]
+}

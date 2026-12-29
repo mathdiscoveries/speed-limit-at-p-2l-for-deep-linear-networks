@@ -1,0 +1,335 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The exponent p = 2L at which Schatten-p descent on deep linear networks attains its speed limit"
+  description: "Train a product W_L...W_1 of L >= 2 real matrices to match a nonzero target M by steepest descent in continuous time, each layer moving with speed at most one in the Schatten-p norm (the l^p norm of the singular values). All widths are at least the rank of M, and the starts tend to zero. This Lean 4 package proves a time limit that no path of this speed can beat, for 1 < p <= infinity. For 1 < p < infinity, descent attains the limit from suitable starts exactly when p = 2L or all nonzero singular values of M are equal. At p = 2L the product follows the straight line to M from almost every start if L = 2 or M has rank one, and from a nonempty open set of starts in general. For L >= 3 and rank at least 2, the case of almost every start is not settled here. No cited result is assumed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/speed-limit-at-p-2l-for-deep-linear-networks"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.OC", "math.DS"]
+  msc2020: ["68T07", "15A18", "34A60"]
+
+sources:
+  - title: "The exponent p = 2L at which Schatten-p descent on deep linear networks attains its speed limit"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25744762"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25744762"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper and archive. 25 of the 28 compared theorems are its 25 numbered theorems and propositions. The other three, speed_limit_attained_from_fixed_start, trace_norm_attains_speed_limit and attained_at_exact_unit_speed, supplement its Theorem 2 (Theorem A in sources/target.md). The searches logged there did not find the characterization of the finite exponents p > 1 that attain the limit. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/speed-limit-at-p-2l-for-deep-linear-networks."
+  - title: "Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks"
+    authors:
+      - "Mohammad Moshtaghifar"
+      - "Connall Garrod"
+      - "Mark Schmidt"
+      - "Christos Thrampoulidis"
+    id: "https://opt-ml.org/papers/2026/paper126.pdf"
+    type: paper
+    location: "https://opt-ml.org/papers/2026/paper126.pdf"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "OPT 2026 workshop paper, the closest earlier work. For steepest flow from aligned balanced starts its Corollary 7 gives the order in which modes are learned, with the threshold p = 2L, and it shows that p = L is the threshold for emergence in bounded time. For finite p > L and aligned balanced solutions from eps w with all w_i > 0, modes_complete_in_order carries this order over to the flow with normalized layer speeds, as eps > 0 tends to zero: it gives a common clock for the modes of each solution, and limits of the completion times, which are in this order and are all equal at p = 2L. Attainment at p = 2L in speed_limit_attained_iff follows from its Proposition 6 and the inequality of Hoelder. The converse and the results for starts that are not aligned are not in that work."
+  - title: "Never Saddle for Reparameterized Steepest Descent as Mirror Flow"
+    authors:
+      - "Tom Jacobs"
+      - "Chao Zhou"
+      - "Rebekka Burkholz"
+    id: "https://arxiv.org/abs/2603.02064"
+    type: paper
+    location: "https://arxiv.org/abs/2603.02064"
+    relationship: background
+    author_endorsement: n/a
+    note: "Treats steepest flows of reparameterized models, among them deep diagonal ones with balanced starts, as mirror flows."
+  - title: "Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization"
+    authors:
+      - "Changmin Kang"
+      - "Jihun Yun"
+      - "Baekrok Shin"
+      - "Yeseul Cho"
+      - "Chulhee Yun"
+    id: "https://arxiv.org/abs/2602.06385"
+    type: paper
+    location: "https://arxiv.org/abs/2602.06385"
+    relationship: background
+    author_endorsement: n/a
+    note: "For the operator norm and two factors, describes simultaneous quadratic growth until each singular value reaches its target, so that smaller values are learned earlier. Its starts are small and need not be aligned with the target."
+  - title: "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters"
+    authors:
+      - "Sara Dragutinović"
+      - "Yedi Zhang"
+      - "Rajesh Ranganath"
+    id: "https://arxiv.org/abs/2603.00742"
+    type: paper
+    location: "https://arxiv.org/abs/2603.00742"
+    relationship: background
+    author_endorsement: n/a
+    note: "Under a joint diagonalizability assumption on the start, spectral gradient flow learns all principal components with the same speed."
+  - title: "How Muon's Spectral Design Benefits Generalization: A Study on Imbalanced Data"
+    authors:
+      - "Bhavya Vasudeva"
+      - "Puneesh Deora"
+      - "Yize Zhao"
+      - "Vatsal Sharan"
+      - "Christos Thrampoulidis"
+    id: "https://arxiv.org/abs/2510.22980"
+    type: paper
+    location: "https://arxiv.org/abs/2510.22980"
+    relationship: background
+    author_endorsement: n/a
+    note: "Treats deep linear networks, L >= 2, from starts that are aligned with the singular vectors of the target."
+  - title: "Optimizer Geometry Sets the Pace: Spectral Learning Dynamics in Matrix Factorization"
+    authors:
+      - "Mahalakshmi Sabanayagam"
+      - "Simon Lucey"
+    id: "https://arxiv.org/abs/2610.04249"
+    type: paper
+    location: "https://arxiv.org/abs/2610.04249"
+    relationship: background
+    author_endorsement: n/a
+    note: "Derives exact mode dynamics on a canonical invariant subspace, and does not claim that arbitrary trajectories become aligned with the target."
+  - title: "From Parallel to Sequential: Small-Batch Noise Restores Simplicity Bias of Muon"
+    authors:
+      - "Tom Jacobs"
+      - "Rebekka Burkholz"
+    id: "https://arxiv.org/abs/2610.16868"
+    type: paper
+    location: "https://arxiv.org/abs/2610.16868"
+    relationship: background
+    author_endorsement: n/a
+    note: "Derives effective continuous dynamics of noisy spectral descent for deep linear models."
+  - title: "Muon learns balanced solutions in matrix factorization without slow saddle-to-saddle dynamics"
+    authors:
+      - "Mark Rhee"
+      - "Jamie Simon"
+      - "Dhruva Karkada"
+    id: "https://arxiv.org/abs/2606.30509"
+    type: paper
+    location: "https://arxiv.org/abs/2606.30509"
+    relationship: background
+    author_endorsement: n/a
+    note: "Quantitative calculations, not presented as rigorous proofs, in which Muon learns the top singular vectors at the same rate and the smaller singular values saturate first."
+  - title: "The Loss Does Not See the Basis, but Adam Does"
+    authors:
+      - "Devender Singh"
+    id: "https://arxiv.org/abs/2608.05136"
+    type: paper
+    location: "https://arxiv.org/abs/2608.05136"
+    relationship: background
+    author_endorsement: n/a
+    note: "Shows that algorithms which use only the current gradient and respect rotational symmetry amount to left preconditioners that depend only on the gradient's Gram matrix."
+  - title: "The Spectral Dynamics and Noise Geometry of Muon"
+    authors:
+      - "Pierfrancesco Beneventano"
+      - "Mahmoud Abdelmoneum"
+      - "Tomaso Poggio"
+    id: "https://arxiv.org/abs/2606.08388"
+    type: paper
+    location: "https://arxiv.org/abs/2606.08388"
+    relationship: background
+    author_endorsement: n/a
+    note: "Derives exact singular-value dynamics for continuous-time Muon in an underdetermined regression model."
+  - title: "Finite Spectral Depth Controls Gaussian Entrance Rank and Avoidance of the First Gradient-Flow Saddle"
+    authors:
+      - "Yanlin Long"
+    id: "https://arxiv.org/abs/2611.05022"
+    type: paper
+    location: "https://arxiv.org/abs/2611.05022"
+    relationship: background
+    author_endorsement: n/a
+    note: "Shows that the number of Newton-Schulz steps in Muon can change the rank selected in the early stage of training."
+  - title: "Preconditioning Benefits of Spectral Orthogonalization in Muon"
+    authors:
+      - "Jianhao Ma"
+      - "Yu Huang"
+      - "Yuejie Chi"
+      - "Yuxin Chen"
+    id: "https://arxiv.org/abs/2601.13474"
+    type: paper
+    location: "https://arxiv.org/abs/2601.13474"
+    relationship: background
+    author_endorsement: n/a
+    note: "Muon dynamics decouple into independent scalar sequences in the spectral domain."
+  - title: "Old Optimizer, New Norm: An Anthology"
+    authors:
+      - "Jeremy Bernstein"
+      - "Laker Newhouse"
+    id: "https://arxiv.org/abs/2409.20325"
+    type: paper
+    location: "https://arxiv.org/abs/2409.20325"
+    relationship: background
+    author_endorsement: n/a
+    note: "Derives a polar update for Shampoo without accumulation as steepest descent in the spectral norm (Proposition 5). See Dong and Sawin for the explicit connection to Muon."
+  - title: "Flavors of Margin: Implicit Bias of Steepest Descent in Homogeneous Neural Networks"
+    authors:
+      - "Nikolaos Tsilivis"
+      - "Eitan Gronich"
+      - "Julia Kempe"
+      - "Gal Vardi"
+    id: "https://arxiv.org/abs/2410.22069"
+    type: paper
+    location: "https://arxiv.org/abs/2410.22069"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 3.4 assumes locally Lipschitz scores admitting a chain rule, positive homogeneity and a sum of exponential losses below one at some positive time (A1)-(A3). For steepest flow in any norm, limit directions are then proportional to KKT points of the margin problem. For one sample and the largest layer norm, the corresponding part of early_alignment_monotone says that for L >= 2 and 1 < p < infinity, along every solution of the early flow with <M,P(W(t_1))> > 0 at some time t_1 >= 0, every limit point of W(t)/t as t -> infinity belongs to K. That theorem is proved here by a direct argument."
+  - title: "Muon^p: Muon with Fractional Spectral Powers"
+    authors:
+      - "Yihe Dong"
+      - "Will Sawin"
+    id: "https://arxiv.org/abs/2606.13867"
+    type: paper
+    location: "https://arxiv.org/abs/2606.13867"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 2.1 gives a maximiser of <G,X> over a Schatten-norm ball for square matrices and exponents above 2. For nonzero real rectangular G and 1 < p < infinity, steepest_direction_unique proves the formula for the maximiser over the Schatten-p unit ball, and that it is the only one."
+  - title: "Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers"
+    authors:
+      - "Bubacarr Bah"
+      - "Holger Rauhut"
+      - "Ulrich Terstiege"
+      - "Michael Westdickenberg"
+    id: "https://arxiv.org/abs/1910.05505"
+    type: paper
+    location: "https://arxiv.org/abs/1910.05505"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 39 proves for gradient flow and two layers that almost every start leads to a global minimizer. For nonzero targets and widths at least the rank of the target, straight_line_almost_every covers two layers at any rank, and every depth L >= 2 at rank one. It concerns another flow, at p = 2L and in the limit of vanishing starts, and is proved by another argument."
+  - title: "When to use what Schatten-p norm in deep learning?"
+    authors:
+      - "Thomas Pethick"
+    id: "https://arxiv.org/abs/2606.15268"
+    type: paper
+    location: "https://arxiv.org/abs/2606.15268"
+    relationship: background
+    author_endorsement: n/a
+    note: "Discusses which Schatten norm to use in training. Abstract and introduction read."
+  - title: "Tensor norm and maximal singular vectors of non-negative tensors: a Perron-Frobenius theorem, a Collatz-Wielandt characterization and a generalized power method"
+    authors:
+      - "Antoine Gautier"
+      - "Matthias Hein"
+    id: "https://arxiv.org/abs/1503.01273"
+    type: paper
+    location: "https://arxiv.org/abs/1503.01273"
+    relationship: background
+    author_endorsement: n/a
+    note: "Studies singular vectors of nonnegative tensors for l^p norms. In the vector case the equations for the set K are of this kind."
+  - title: "Verifying and Strengthening Neural Tangent Kernel Theory"
+    authors:
+      - "Hao Zhu"
+    id: "https://arxiv.org/abs/2611.27487"
+    type: paper
+    location: "https://arxiv.org/abs/2611.27487"
+    relationship: background
+    author_endorsement: n/a
+    note: "Formalizes in Lean 4 the convergence of gradient flow for wide two-layer networks, with existence and uniqueness of the flow. It treats another kind of network and is not used here. Listed also under related_formalizations."
+  - title: "The Non-Linearity Perturbation Threshold: Width Scaling and Landscape Bifurcations in Deep Learning"
+    authors:
+      - "Michael Alexander"
+    id: "https://arxiv.org/abs/2604.01334"
+    type: paper
+    location: "https://arxiv.org/abs/2604.01334"
+    relationship: background
+    author_endorsement: n/a
+    note: "Reports that its algebraic theorems on loss landscapes are verified in Lean 4. It treats a different problem and is not used here. Listed also under related_formalizations."
+
+related_formalizations:
+  - id: "https://arxiv.org/abs/2611.27487"
+    relationship: independent
+    note: "Verifying and Strengthening Neural Tangent Kernel Theory (Hao Zhu) formalizes in Lean 4 the convergence of gradient flow for wide two-layer networks, with existence and uniqueness of the flow. The present package does not use it, and treats linear networks in other norms."
+  - id: "https://arxiv.org/abs/2604.01334"
+    relationship: independent
+    note: "The Non-Linearity Perturbation Threshold: Width Scaling and Landscape Bifurcations in Deep Learning (Michael Alexander) reports that its algebraic theorems on loss landscapes are verified in Lean 4. The present package does not use it, and treats a different problem."
+
+status:
+  scope: "All 28 theorems listed in comparator.json are proved in Solution.lean and the library in Lean 4 (v4.35.0, Mathlib v4.35.0) without a cited hypothesis: schatten_time_optimal, speed_limit, speed_limit_attained_iff, steepest_direction_unique, solutions_exist, early_flow_is_limit, aligned_solution, certificate, straight_line_on_basin, straight_line_almost_every, exact_rate, unique_before_completion, early_alignment_positive, early_negative_alignment_ends, early_alignment_monotone, critical_set_description, critical_set_description_at_depth, alignment_maximum, critical_set_stability, maximiser_products, early_full_rank_almost_every, modes_complete_in_order, modes_one_at_a_time, modes_diagonal_starts, modes_rank_one_family, speed_limit_attained_from_fixed_start, trace_norm_attains_speed_limit, attained_at_exact_unit_speed. SchattenPDeepLinearCriticalExponents/Verify.lean prints the axioms of each declaration explicitly listed in that file. The library and Solution.lean contain no sorry and no native_decide. Challenge.lean holds the 28 statements with placeholder proofs, for the comparison of Solution.lean with Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "The human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow and curated the repository without writing or refereeing proofs. AI systems carried out the mathematical discovery, wrote the proof and wrote the Lean 4 formalization. Mechanical proof checking is done by the Lean 4 kernel (lake build, the axiom report SchattenPDeepLinearCriticalExponents/Verify.lean and the tests in SchattenPDeepLinearCriticalExponents/Sanity.lean). The package is configured for the Palomar Comparator (comparator.json), but no Palomar Comparator replay has been run."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human maintainer built and operated the automated discovery and formalization pipeline. AI systems posed the question, proved the theorem and wrote the Lean 4 library."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. The human maintainer directed problem selection, workflow operation and release curation. AI systems carried out the mathematical discovery, the written proof and the Lean 4 formalization. The Lean 4 kernel performs the mechanical checking. The package is configured for the Palomar Comparator, but no Palomar Comparator replay has been run. No human mathematician has yet refereed the proof. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "Layers, singular values and modes are numbered from 0 in Lean. Curves of weights are functions of a real variable, and their values at negative times play no part. The flow is defined without naming the gradient: the pairing of the negative gradient of the loss in layer l with X is written as the pairing of the residual M - P(W) with the product in which layer l is replaced by X. For the early flow, M in place of the residual gives the pairing of the gradient of <M,P(W)> with X. The compared theorems take p as an extended nonnegative real where p = infinity is allowed, and as a nonnegative real where p is finite. The functions clockRate, modeClock and orderExponent take a real p. The ratio R(p,L,M) takes values in [0, infinity], with two lower limits and infima over starts, solutions and times. Suprema over time, as in the deviation from the straight line, are written with quantifiers. The alignment J_p is 0 by convention when a layer vanishes. Approach to a set means that the curve is eventually in every open set that contains it. Stability of a direction is stated for W(t)/(1+t), which starts at W(0) and has the same limits as W(t)/t."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SchattenPDeepLinearCriticalExponents"
+  theorems:
+    - name: "schatten_time_optimal"
+      informal: "Let L >= 2, let M be a nonzero real matrix, and let all widths be at least the rank of M. (1) For 1 < p < infinity and eps >= 0, a path of unit speed with ||W_l(0)||_p <= eps for every l reaches M no earlier than T_p^* - eps. (2) For 1 < p < infinity, R(p,L,M) = 1 if and only if p = 2L or all nonzero singular values of M are equal. (3) At p = 2L, if L = 2 or M has rank one, almost every start Wbar with ||Wbar_l||_p <= 1 for every l follows the straight line. (4) At p = 2L there is a nonempty open set of starts with ||Wbar_l||_p <= 1 for every l that follow the straight line. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. A path of unit speed is absolutely continuous on bounded intervals, and ||dW_l/dt||_p <= 1 for all l at almost every time t >= 0. T_p^* = ||M||_(p/L)^(1/L). R(p,L,M) is the lower limit as delta -> 0+ of the lower limit as eps -> 0+ of T/T_p^*, where T is the infimum of the times t >= 0 with ||M - P(W(t))||_F <= delta ||M||_F over all solutions W of the flow from eps Wbar and all Wbar with ||Wbar_l||_p <= 1 for every l. A start Wbar follows the straight line if the supremum over t >= 0 of ||P(W(t)) - min(1, t^L/||M||_F) M||_F tends to 0 as eps -> 0+, uniformly over all solutions of the flow from eps Wbar."
+    - name: "speed_limit"
+      informal: "Let L >= 2, 1 < p <= infinity, and let W be a path of unit speed with ||W_l(0)||_p <= eps for every l. Then ||P(W(t))||_(p/L) <= (eps + t)^L for all t >= 0, and P(W(T)) = M with T >= 0 forces T >= T_p^* - eps. If p = 2L, then F(W(t)) = ||M - P(W(t))||_F^2/2 is at least max(0, ||M||_F - (eps + t)^L)^2/2 for all t >= 0. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. A path of unit speed is absolutely continuous on bounded intervals, and ||dW_l/dt||_p <= 1 for all l at almost every time t >= 0. T_p^* = ||M||_(p/L)^(1/L)."
+    - name: "speed_limit_attained_iff"
+      informal: "Let L >= 2, let M be a nonzero real matrix, and let all widths be at least the rank of M. Then R(p,L,M) >= 1 for 1 < p <= infinity. For 1 < p < infinity, R(p,L,M) = 1 if and only if p = 2L or all nonzero singular values of M are equal; if neither holds, there is a real c > 1 independent of the hidden widths with R(p,L,M) >= c. For p = infinity, R(p,L,M) = 1. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. T_p^* = ||M||_(p/L)^(1/L). R(p,L,M) is the lower limit as delta -> 0+ of the lower limit as eps -> 0+ of T/T_p^*, where T is the infimum of the times t >= 0 with ||M - P(W(t))||_F <= delta ||M||_F over all solutions W of the flow from eps Wbar and all Wbar with ||Wbar_l||_p <= 1 for every l."
+    - name: "steepest_direction_unique"
+      informal: "Let 1 < p < infinity and G = A diag(g_1, ..., g_k) B^T, where k >= 1, the real matrices A and B have k orthonormal columns and all g_i are positive. A matrix X maximises <G,X> over ||X||_p <= 1 if and only if X = A diag(g_i^(1/(p-1))) B^T / (sum_i g_i^(p/(p-1)))^(1/p)."
+    - name: "solutions_exist"
+      informal: "Let L >= 2 and 1 < p <= infinity, and let M be any real matrix of the size of the product. From every start the flow and the early flow each have a solution on [0, infinity). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l."
+    - name: "early_flow_is_limit"
+      informal: "Let L >= 2 and 1 < p < infinity, let eps_n > 0 tend to 0, and let W_n be solutions of the flow from eps_n Wbar. A subsequence of the rescaled curves u -> W_n(eps_n u)/eps_n converges, uniformly on every interval [0,T], to a solution of the early flow from Wbar. Every locally uniform subsequential limit is such a solution. If that solution is unique on [0, infinity), the entire sequence converges to it locally uniformly. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l."
+    - name: "aligned_solution"
+      informal: "Let L >= 2, 1 < p < infinity, all w_i > 0, and let eps > 0 satisfy (eps w_i)^L < s_i for all i. There is an aligned balanced solution from eps w, and any two of them agree as long as the product has not reached M. Along each of them 0 < c_i <= 1 for all i and P = U diag(s_i c_i^L) V^T at all times t >= 0. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. Q_0, ..., Q_L have r orthonormal columns, Q_0 = V and Q_L = U. An aligned balanced solution from eps w, with all w_i > 0, is a solution of the flow of the form W_l = Q_l diag(u(t)) Q_(l-1)^T, with the same u(t) in all layers and u(0) = eps w. The fraction of mode i is c_i = u_i/s_i^(1/L), and mode i is complete when c_i = 1."
+    - name: "certificate"
+      informal: "Let L >= 2, p = 2L and M not zero, let W be any solution of the flow, and let t_0 >= 0 be a time at which every layer is nonzero. Put rho(t) = prod_l (t - t_0 + ||W_l(t_0)||_p). Then (<M,P> - ||P||_F^2/2)/rho + rho/2 is nondecreasing on [t_0, infinity), and for t >= t_0 with rho(t) <= ||M||_F, ||P(W(t)) - rho(t) M/||M||_F||_F^2 <= 2 rho(t)^2 (1 - J_(2L)(W(t_0))/||M||_F). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes."
+    - name: "straight_line_on_basin"
+      informal: "Let L >= 2 and p = 2L, and let all widths be at least r = rank M >= 1. The set B_(2L) is open and nonempty, and it contains every Wbar with J_(2L)(Wbar) > (||M||_F^2 - s_r^2)^(1/2). Every Wbar in B_(2L) follows the straight line, and its loss follows the line. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. B_(2L) is the set of starts from which J_(2L) tends to ||M||_F along every solution of the early flow for p = 2L. A start Wbar follows the straight line if the supremum over t >= 0 of ||P(W(t)) - min(1, t^L/||M||_F) M||_F tends to 0 as eps -> 0+, uniformly over all solutions of the flow from eps Wbar. Its loss follows the line if F(W(t)) - max(0, ||M||_F - t^L)^2/2 tends to 0 in the same sense."
+    - name: "straight_line_almost_every"
+      informal: "Let L >= 2 and p = 2L, let M be a nonzero real matrix, and let all widths be at least the rank of M. If M has rank one, or if L = 2, then almost every Wbar lies in B_(2L), and almost every Wbar follows the straight line, and its loss follows the line. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. B_(2L) is the set of starts from which J_(2L) tends to ||M||_F along every solution of the early flow for p = 2L. A start Wbar follows the straight line if the supremum over t >= 0 of ||P(W(t)) - min(1, t^L/||M||_F) M||_F tends to 0 as eps -> 0+, uniformly over all solutions of the flow from eps Wbar. Its loss follows the line if F(W(t)) - max(0, ||M||_F - t^L)^2/2 tends to 0 in the same sense."
+    - name: "exact_rate"
+      informal: "Let L >= 2, p = 2L, r = rank M >= 2, all w_i > 0 and Wbar_l = Q_l diag(w) Q_(l-1)^T. Let e be the distance ||P(W(t)) - min(1, t^L/||M||_F) M||_F for a solution W of the flow from eps Wbar. If w_i^L/s_i is not the same for all i, there are 0 < c < C and eps_0 > 0 such that for 0 < eps < eps_0 and every such solution, e <= C eps^(L/(2L-1)) at all times t >= 0 and e >= c eps^(L/(2L-1)) at some time t >= 0. If w_i^L/s_i is the same for all i, there are C > 0 and eps_0 > 0 such that for 0 < eps < eps_0 and every such solution, e <= C eps at all times t >= 0. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. Q_0, ..., Q_L have r orthonormal columns, Q_0 = V and Q_L = U."
+    - name: "unique_before_completion"
+      informal: "Let L >= 2, p = 2L, all w_i > 0, and let eps > 0 satisfy (eps w_i)^L < s_i for all i. Every solution of the flow, of any form, that starts at the weights eps Q_l diag(w) Q_(l-1)^T coincides with the aligned balanced solution from eps w on [0,T], for every T such that no mode is complete on [0,T). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. Q_0, ..., Q_L have r orthonormal columns, Q_0 = V and Q_L = U. An aligned balanced solution from eps w, with all w_i > 0, is a solution of the flow of the form W_l = Q_l diag(u(t)) Q_(l-1)^T, with the same u(t) in all layers and u(0) = eps w. The fraction of mode i is c_i = u_i/s_i^(1/L), and mode i is complete when c_i = 1."
+    - name: "early_alignment_positive"
+      informal: "Let L >= 2, 1 < p < infinity, let M be a nonzero real matrix, and let all widths be at least the rank of M. For almost every start, every solution of the early flow satisfies <M,P(W(t))> > 0 for all t from some finite time on. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l."
+    - name: "early_negative_alignment_ends"
+      informal: "Let L >= 2, r >= 1 and 1 < p < infinity. There is a constant C > 0 that depends only on r, p and L such that for all widths and every target M of rank r, every solution of the early flow with <M,P(W(0))> < 0 has <M,P(W(t))> = 0 at some time 0 <= t <= C (|<M,P(W(0))>|/s_r)^(1/L). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1."
+    - name: "early_alignment_monotone"
+      informal: "Let L >= 2 and 1 < p < infinity. The set K is compact. If a solution of the early flow has <M,P(W(t_1))> > 0 at a time t_1 >= 0, then <M,P(W(t))> > 0 for all t >= t_1, J_p(W(t)) is nondecreasing on [t_1, infinity), and W(t)/t approaches K as t -> infinity, which means that it is eventually in every open set that contains K. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1."
+    - name: "critical_set_description"
+      informal: "Let L >= 2, 1 < p < infinity, p not equal to L, and let all widths be at least r = rank M >= 1. The members of K are exactly the weights V_l = U_l Sigma U_(l-1)^T for which there is an index set I of size k, 1 <= k <= r, such that every U_l has k orthonormal columns, the columns of U_0 and U_L are matching right and left singular vectors of M for the singular values s_i, i in I, and Sigma is diagonal with the entries s_i^(1/(p-L))/(sum over j in I of s_j^(p/(p-L)))^(1/p). At such weights J_p = (sum over i in I of s_i^(p/(p-L)))^((p-L)/p). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1."
+    - name: "critical_set_description_at_depth"
+      informal: "Let p = L >= 2, and let all widths be at least r = rank M >= 1. The members of K are exactly the weights V_l = U_l Sigma U_(l-1)^T for which every U_l has k orthonormal columns, 1 <= k <= r, the columns of U_0 and U_L are matching right and left singular vectors of M for one and the same positive singular value s_i, and Sigma is a diagonal matrix with positive entries and ||Sigma||_p = 1. At such weights J_p = s_i. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1."
+    - name: "alignment_maximum"
+      informal: "Let L >= 2, 1 < p < infinity, and let all widths be at least r = rank M >= 1. The largest value of J_p over all weights with nonzero layers exists. It is s_1 if p <= L, and J_p^max if p > L. The maximising part of K is not empty, and it consists of the members of K at which J_p has this value. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. J_p^max = (sum_i s_i^(p/(p-L)))^((p-L)/p), over the nonzero singular values s_i of M. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1. The maximising part of K consists of the members of K at which J_p is largest among the members of K."
+    - name: "critical_set_stability"
+      informal: "Let L >= 2, 1 < p < infinity, and let all widths be at least r = rank M >= 1. The maximising part of K is asymptotically stable for the direction of the early flow: for every open set O that contains it there is an open set O' that contains it such that W(t)/(1+t) stays in O for all t >= 0 along every solution with W(0) in O', and W(t)/t approaches it along every solution with start in some fixed open set that contains it. Every other member V of K has, in each of its neighbourhoods, weights with nonzero layers and larger J_p, and no solution of the early flow from a start with J_p larger than at V converges in direction to V, that is, W(t)/t does not tend to V. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1. The maximising part of K consists of the members of K at which J_p is largest among the members of K."
+    - name: "maximiser_products"
+      informal: "Let L >= 2, 1 < p < infinity, and let all widths be at least r = rank M >= 1. For p > L put N = U diag(s_i^(L/(p-L))) V^T. Every member W of the maximising part of K has a product P(W) of rank r with P(W)/||P(W)||_F = N/||N||_F, and P(W(t))/||P(W(t))||_F tends to N/||N||_F along every solution of the early flow for which W(t)/t approaches the maximising part, equivalently along which J_p tends to its maximum. If p < L, or if p = L and s_i < s_1 for all i > 1, every member of the maximising part has a product of rank one, equal to u v^T for unit vectors with M v = s_1 u and M^T u = s_1 v. In these rank-one cases the layers are q_l q_(l-1)^T with unit vectors q_l, and J_p = s_1. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1. The maximising part of K consists of the members of K at which J_p is largest among the members of K."
+    - name: "early_full_rank_almost_every"
+      informal: "Let p > L >= 2 with p finite, let all widths be at least r = rank M >= 1, and let r = 1 or L = 2. Put N = U diag(s_i^(L/(p-L))) V^T, which has rank r. For almost every start, along every solution of the early flow, W(t)/t approaches the maximising part of K and P(W(t))/||P(W(t))||_F tends to N/||N||_F as t -> infinity. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. J_p(W) = <M,P(W)>/prod_l ||W_l||_p, and it is 0 by convention if a layer vanishes. K is the set of weights V such that for every layer l the gradient G_l of <M,P> at V is not zero and V_l maximises <G_l,X> over ||X||_p <= 1. The maximising part of K consists of the members of K at which J_p is largest among the members of K."
+    - name: "modes_complete_in_order"
+      informal: "Let p > L >= 2 with p finite, all w_i > 0, and consider aligned balanced solutions from eps w as eps -> 0+. Put K_p(c) = integral from 0 to c of (x^(L-1) (1-x^L))^(-1/(p-1)) dx and kappa = (2L-p)/(L(p-1)). Then K_p(1) is finite. For every eta > 0 there is eps_0 > 0 such that for 0 < eps < eps_0 every such solution has a strictly increasing function S on [0, infinity) with S(0) = 0 and |K_p(c_i(t)) - s_i^kappa S(t)| <= eta for every i and every time t >= 0 until mode i completes. There are numbers tau_i > 0 such that the time at which mode i completes tends to tau_i, uniformly over the solutions. If s_i = s_j, then tau_i = tau_j. If s_i > s_j, then tau_i < tau_j for p < 2L and tau_i > tau_j for p > 2L. For p = 2L all tau_i are equal. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. Q_0, ..., Q_L have r orthonormal columns, Q_0 = V and Q_L = U. An aligned balanced solution from eps w, with all w_i > 0, is a solution of the flow of the form W_l = Q_l diag(u(t)) Q_(l-1)^T, with the same u(t) in all layers and u(0) = eps w. The fraction of mode i is c_i = u_i/s_i^(1/L), and mode i is complete when c_i = 1."
+    - name: "modes_one_at_a_time"
+      informal: "Let L >= 2, 1 < p <= L, all w_i > 0, and consider aligned balanced solutions from eps w. If p < L, let j be the only index at which s_i^(-1/(p-1)) w_i^(-(L-p)/(p-1)) is smallest; if p = L, let j be the only index at which s_i is largest. For every theta in (0,1) and eta > 0 there is eps_0 > 0 such that for 0 < eps < eps_0 and every such solution, c_j takes the value theta at some time t >= 0, and |c_i| <= eta for all i other than j at every time t >= 0 at which c_j = theta. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1. Q_0, ..., Q_L have r orthonormal columns, Q_0 = V and Q_L = U. An aligned balanced solution from eps w, with all w_i > 0, is a solution of the flow of the form W_l = Q_l diag(u(t)) Q_(l-1)^T, with the same u(t) in all layers and u(0) = eps w. The fraction of mode i is c_i = u_i/s_i^(1/L), and mode i is complete when c_i = 1."
+    - name: "modes_diagonal_starts"
+      informal: "Let L >= 2, 1 < p < L, let Q_0, ..., Q_L have r orthonormal columns with Q_0 = V and Q_L = U, and let j be any mode. Weights Q_l diag(w_l) Q_(l-1)^T, with vectors w_l that may depend on the layer, are called diagonal. There is a nonempty open set of tuples (w_1, ..., w_L) with each layer norm strictly below one such that from the diagonal weights of each of them some solution of the early flow stays diagonal, and along every solution from them that stays diagonal, W(t)/t converges to the weights q_(l,j) q_(l-1,j)^T, where q_(l,j) is the j-th column of Q_l. If s_j < s_1, this direction is not stable in the space of all weights: it is not true that for every open set O that contains it there is an open set O' that contains it such that W(t)/(1+t) stays in O for all t >= 0 along every solution of the early flow with W(0) in O'. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1."
+    - name: "modes_rank_one_family"
+      informal: "Let L >= 2, 1 < p < infinity, r >= 2, s_1 > s_2, a = s_1/s_2, and let u_i and v_i be the columns of U and V. Let e_1, ..., e_(L-1) be unit vectors. For xi, eta, beta > 0 consider the weights W_1 = e_1 (xi v_2 + eta v_1)^T, W_L = (xi u_2 + eta u_1) e_(L-1)^T and W_l = beta e_l e_(l-1)^T for 1 < l < L. From every start of this form some solution of the early flow keeps the form with positive xi(t), eta(t), beta(t) for all t >= 0. On it eta = C xi^a with a constant C > 0 determined by the start, so eta/xi = C xi^(a-1), and P has rank one. For every kappa and every time t >= 0 with eta(t)/xi(t) <= kappa, C (xi(0) + t/(1 + (kappa a)^2)^(1/2))^(a-1) <= eta(t)/xi(t) <= C (xi(0) + t)^(a-1). If p > L, r >= 3 and all widths are at least r, some other solution of the early flow from the same start has a product of rank two for all t > 0. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The early flow is layerwise Schatten-p steepest ascent on <M,P(W)> in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the gradient of <M,P(W)> in layer l. M = U diag(s_1, ..., s_r) V^T is a compact singular value decomposition with s_1 >= ... >= s_r > 0 and r = rank M >= 1."
+    - name: "speed_limit_attained_from_fixed_start"
+      informal: "Let L >= 2, let M be a nonzero real matrix, and let all widths be at least the rank of M. Every start Wbar with ||Wbar_l||_p <= 1 for every l has R(p,L,M;Wbar) >= 1, for 1 <= p <= infinity. For 1 < p < infinity, the infimum of R(p,L,M;Wbar) over these starts is 1 if and only if p = 2L or all nonzero singular values of M are equal. If one of the two holds, one of these starts has R(p,L,M;Wbar) = 1. If neither holds, there is a real c > 1 with R(p,L,M;Wbar) >= c for all of these starts. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. T_p^* = ||M||_(p/L)^(1/L). R(p,L,M;Wbar) is the lower limit as delta -> 0+ of the lower limit as eps -> 0+ of T/T_p^*, where T is the infimum of the times t >= 0 with ||M - P(W(t))||_F <= delta ||M||_F over all solutions W of the flow from eps Wbar."
+    - name: "trace_norm_attains_speed_limit"
+      informal: "Let L >= 2, let M be a nonzero real matrix, and let all widths be at least the rank of M. Take p = 1. A path of unit speed with ||W_l(0)||_1 <= eps for every l and P(W(T)) = M, T >= 0, has T >= T_1^* - eps. Moreover R(1,L,M) = 1, and there is a start Wbar with ||Wbar_l||_1 <= 1 for every l and R(1,L,M;Wbar) = 1. Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. A path of unit speed is absolutely continuous on bounded intervals, and ||dW_l/dt||_p <= 1 for all l at almost every time t >= 0. T_p^* = ||M||_(p/L)^(1/L). R(p,L,M;Wbar) is the lower limit as delta -> 0+ of the lower limit as eps -> 0+ of T/T_p^*, where T is the infimum of the times t >= 0 with ||M - P(W(t))||_F <= delta ||M||_F over all solutions W of the flow from eps Wbar. R(p,L,M) is defined in the same way, with the infimum also over all Wbar with ||Wbar_l||_p <= 1 for every l."
+    - name: "attained_at_exact_unit_speed"
+      informal: "Let L >= 2, let M be a nonzero real matrix, and let all widths be at least the rank of M. Let 1 <= p <= infinity. Along every solution of the flow, at almost every time t >= 0, every layer with G_l nonzero has ||dW_l/dt||_p = 1. If p = 1, p = infinity, p = 2L, or all nonzero singular values of M are equal, there are a start Wbar with ||Wbar_l||_p <= 1 for every l and a number eps_0 > 0 such that for every eps in (0, eps_0) the time T_p^* - eps is positive and some solution W of the flow from eps Wbar has P(W(T_p^* - eps)) = M and ||dW_l/dt||_p = 1 for every l at almost every time t in [0, T_p^* - eps). Here L >= 2, and P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns; the numbers h_0, ..., h_L are the widths. The flow is layerwise Schatten-p steepest descent on F(W) = ||M - P(W)||_F^2/2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_p <= 1, where G_l is the negative gradient of F in layer l. T_p^* = ||M||_(p/L)^(1/L)."

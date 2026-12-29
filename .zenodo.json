@@ -1,0 +1,144 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The exponent p = 2L at which Schatten-p descent on deep linear networks attains its speed limit",
+  "description": "Train a product W_L...W_1 of L >= 2 real matrices to match a nonzero target M by steepest descent in continuous time, each layer moving with speed at most one in the Schatten-p norm (the l^p norm of the singular values). All widths are at least the rank of M, and the starts tend to zero. This Lean 4 package proves a time limit that no path of this speed can beat, for 1 < p <= infinity. For 1 < p < infinity, descent attains the limit from suitable starts exactly when p = 2L or all nonzero singular values of M are equal. At p = 2L the product follows the straight line to M from almost every start if L = 2 or M has rank one, and from a nonempty open set of starts in general. For L >= 3 and rank at least 2, the case of almost every start is not settled here. No cited result is assumed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/speed-limit-at-p-2l-for-deep-linear-networks",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "deep linear networks",
+    "steepest descent",
+    "Schatten norms",
+    "singular values",
+    "implicit bias",
+    "cs.LG",
+    "math.OC",
+    "math.DS",
+    "MSC 2020: 68T07",
+    "MSC 2020: 15A18",
+    "MSC 2020: 34A60",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25744762",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/speed-limit-at-p-2l-for-deep-linear-networks",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://opt-ml.org/papers/2026/paper126.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2603.02064",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2602.06385",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2603.00742",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2510.22980",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.04249",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.16868",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.30509",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.05136",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.08388",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.05022",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.13474",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2409.20325",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2410.22069",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.13867",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1910.05505",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.15268",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1503.01273",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.27487",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2604.01334",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

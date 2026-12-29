@@ -1,0 +1,397 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "a0aaf53686e0d1d1b8befb4d477e9ce428ed03ae78ab582e93c57ab239fb3cf0",
+    "lake-manifest.json": "d586f185dace34ca84a3a660cf002122c60086975f8d3a4831158e012ef43c36",
+    "lakefile.toml": "01937822625989576834179fa6ca63985a74fb4e26f2e693b7c37bfb4bddebcb",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "4683e1a1d584e7573d59ae33af6a8d08d6ff41027a6e47a0faa11a2b53db3c06",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.IsStableDirection",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.LossFollowsLine",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.align",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.alignMax",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.certificate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.clockRate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.clockRate",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_description",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_stability",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.early_alignment_monotone",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.early_flow_is_limit",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.exact_rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.hittingTime",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.lineDist",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.loss",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.maximiser_products",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.modeClock",
+        "details": [
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.modeFraction",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.orderExponent",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.schatten",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.schatten",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.speedLimit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.startRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SchattenPDeepLinearCriticalExponents.velocity",
+        "details": [
+          "deriv"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SchattenPDeepLinearCriticalExponents.aligned_solution": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q) (p : NNReal) (_ : 1 < p) (w : Fin r → ℝ) (_ : ∀ (i : Fin r), 0 < w i) (ε : ℝ) (_ : 0 < ε) (_ : ∀ (i : Fin r), (ε * w i) ^ L < s i), True",
+      "SchattenPDeepLinearCriticalExponents.alignment_maximum": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : 1 < p), True",
+      "SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k) (p : ENNReal) (_ : 1 ≤ p), True",
+      "SchattenPDeepLinearCriticalExponents.certificate": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (p : NNReal) (_ : p = 2 * ↑L) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (_ : SchattenPDeepLinearCriticalExponents.Flow (↑p) M W) (t₀ : ℝ) (_ : 0 ≤ t₀) (_ : ∀ (l : Fin L), W t₀ l ≠ 0), True",
+      "SchattenPDeepLinearCriticalExponents.critical_set_description": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : 1 < p) (_ : p ≠ ↑L), True",
+      "SchattenPDeepLinearCriticalExponents.critical_set_description_at_depth": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : p = ↑L), True",
+      "SchattenPDeepLinearCriticalExponents.critical_set_stability": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : 1 < p), True",
+      "SchattenPDeepLinearCriticalExponents.early_alignment_monotone": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : NNReal) (_ : 1 < p), True",
+      "SchattenPDeepLinearCriticalExponents.early_alignment_positive": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k) (p : NNReal) (_ : 1 < p), True",
+      "SchattenPDeepLinearCriticalExponents.early_flow_is_limit": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : NNReal) (_ : 1 < p) (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) (ε : ℕ → ℝ) (W : ℕ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (_ : ∀ (n : ℕ), 0 < ε n) (_ : Filter.Tendsto ε Filter.atTop (nhds 0)) (_ : ∀ (n : ℕ), SchattenPDeepLinearCriticalExponents.Flow (↑p) M (W n) ∧ W n 0 = ε n • Wbar), True",
+      "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : ↑L < p) (_ : r = 1 ∨ L = 2) (N : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : N = (U * Matrix.diagonal fun (i : Fin r) => s i ^ (↑L / (↑p - ↑L))) * V.transpose), True",
+      "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends": "∃ (L : ℕ) (_ : 2 ≤ L) (r : ℕ) (_ : 0 < r) (p : NNReal) (_ : 1 < p), True",
+      "SchattenPDeepLinearCriticalExponents.exact_rate": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 2 ≤ r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q) (p : NNReal) (_ : p = 2 * ↑L) (w : Fin r → ℝ) (_ : ∀ (i : Fin r), 0 < w i), True",
+      "SchattenPDeepLinearCriticalExponents.maximiser_products": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : 1 < p), True",
+      "SchattenPDeepLinearCriticalExponents.modes_complete_in_order": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q) (p : NNReal) (_ : ↑L < p) (w : Fin r → ℝ) (_ : ∀ (i : Fin r), 0 < w i), True",
+      "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q) (p : NNReal) (_ : 1 < p) (_ : p < ↑L) (j : Fin r), True",
+      "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q) (p : NNReal) (_ : 1 < p) (w : Fin r → ℝ) (_ : ∀ (i : Fin r), 0 < w i) (j : Fin r) (_ : (p < ↑L ∧ ∀ (i : Fin r), i ≠ j → s j ^ (-(1 / (↑p - 1))) * w j ^ (-((↑L - ↑p) / (↑p - 1))) < s i ^ (-(1 / (↑p - 1))) * w i ^ (-((↑L - ↑p) / (↑p - 1)))) ∨ p = ↑L ∧ ∀ (i : Fin r), i ≠ j → s i < s j) (θ : ℝ) (_ : θ ∈ Set.Ioo 0 1) (η : ℝ) (_ : η > 0), True",
+      "SchattenPDeepLinearCriticalExponents.modes_rank_one_family": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (hr : 1 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : s ⟨1, hr⟩ < s ⟨0, ⋯⟩) (p : NNReal) (_ : 1 < p) (e : (k : Fin (L + 1)) → Fin (h k) → ℝ) (_ : ∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → e k ⬝ᵥ e k = 1) (ξ₀ : ℝ) (η₀ : ℝ) (β₀ : ℝ) (_ : 0 < ξ₀) (_ : 0 < η₀) (_ : 0 < β₀) (form : ℝ → ℝ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (_ : form = SchattenPDeepLinearCriticalExponents.twoModeLayers (fun (i : Fin (h (Fin.last L))) => U i ⟨1, hr⟩) (fun (i : Fin (h (Fin.last L))) => U i ⟨0, ⋯⟩) (fun (i : Fin (h 0)) => V i ⟨1, hr⟩) (fun (i : Fin (h 0)) => V i ⟨0, ⋯⟩) e) (a : ℝ) (_ : a = s ⟨0, ⋯⟩ / s ⟨1, hr⟩), True",
+      "SchattenPDeepLinearCriticalExponents.schatten_time_optimal": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k), True",
+      "SchattenPDeepLinearCriticalExponents.solutions_exist": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : ENNReal) (_ : 1 < p) (W₀ : SchattenPDeepLinearCriticalExponents.Layers h), True",
+      "SchattenPDeepLinearCriticalExponents.speed_limit": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : ENNReal) (_ : 1 < p) (ε : ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (_ : SchattenPDeepLinearCriticalExponents.IsPath W) (_ : SchattenPDeepLinearCriticalExponents.HasUnitSpeed p W) (_ : ∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (W 0 l)) ≤ ε), True",
+      "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k), True",
+      "SchattenPDeepLinearCriticalExponents.speed_limit_attained_iff": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k), True",
+      "SchattenPDeepLinearCriticalExponents.steepest_direction_unique": "∃ (m : ℕ) (n : ℕ) (k : ℕ) (_ : 0 < k) (p : NNReal) (_ : 1 < p) (A : Matrix (Fin m) (Fin k) ℝ) (g : Fin k → ℝ) (B : Matrix (Fin n) (Fin k) ℝ) (_ : A.transpose * A = 1) (_ : B.transpose * B = 1) (_ : ∀ (i : Fin k), 0 < g i) (X : Matrix (Fin m) (Fin n) ℝ), True",
+      "SchattenPDeepLinearCriticalExponents.straight_line_almost_every": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k) (_ : M.rank = 1 ∨ L = 2) (p : NNReal) (_ : p = 2 * ↑L), True",
+      "SchattenPDeepLinearCriticalExponents.straight_line_on_basin": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (_ : ∀ (k : Fin (L + 1)), r ≤ h k) (p : NNReal) (_ : p = 2 * ↑L), True",
+      "SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (_ : M ≠ 0) (_ : ∀ (k : Fin (L + 1)), M.rank ≤ h k), True",
+      "SchattenPDeepLinearCriticalExponents.unique_before_completion": "∃ (L : ℕ) (_ : 2 ≤ L) (h : Fin (L + 1) → ℕ) (r : ℕ) (_ : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q) (p : NNReal) (_ : p = 2 * ↑L) (w : Fin r → ℝ) (_ : ∀ (i : Fin r), 0 < w i) (ε : ℝ) (_ : 0 < ε) (_ : ∀ (i : Fin r), (ε * w i) ^ L < s i) (u : ℝ → Fin r → ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (_ : SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u) (_ : SchattenPDeepLinearCriticalExponents.Flow (↑p) M W) (_ : W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) (T : ℝ) (_ : ∀ t ∈ Set.Ico 0 T, ∀ (i : Fin r), SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i < 1) (t : ℝ) (_ : t ∈ Set.Icc 0 T), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SchattenPDeepLinearCriticalExponents.aligned_solution": "329cab56015d31e188f13830bda807c2f4de28f14ff3c799c045c42264f86239",
+      "SchattenPDeepLinearCriticalExponents.alignment_maximum": "12e60a867c20525b52212b71a26307e49f25e40b194411d0fda656ce2ab45309",
+      "SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed": "07aa5d472f8a1be8b297ca7dfbaf940c924a95096760ffc5f10229128cabaf24",
+      "SchattenPDeepLinearCriticalExponents.certificate": "ddd8ef02004af952948928632db8bf85ab754286a098ec0bdc55c996c74a8646",
+      "SchattenPDeepLinearCriticalExponents.critical_set_description": "f11486e831d5a323c1aebf554a134be8b5fd5596f754b2a2de4250a73bdd65e9",
+      "SchattenPDeepLinearCriticalExponents.critical_set_description_at_depth": "513d9dc3c1f3488af0b29d6c4d1f66370b2cb6332e0e2b74986574c56ec25898",
+      "SchattenPDeepLinearCriticalExponents.critical_set_stability": "6b9bc03e62f5b676db96cf1954998811ae09076e8e3ecb8e81d994436346ae77",
+      "SchattenPDeepLinearCriticalExponents.early_alignment_monotone": "63e9bb50037222b801686b3fa3e4478a2fdec1b27d4f6aecff0f5b625ea47670",
+      "SchattenPDeepLinearCriticalExponents.early_alignment_positive": "1c0f9f5ad793d41c6ab12246b8542980335634b671b446d04cc6227f9b5e2d50",
+      "SchattenPDeepLinearCriticalExponents.early_flow_is_limit": "7188ffd786a8a0764aae1270f5981d195e9b8299f5ff1d6732ac7935340facd5",
+      "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every": "d58f385d69c7ee50cb79dd0092e90a9b4ef35cf4e1f73604388df9c0a6a023b2",
+      "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends": "2b7aa9cd4d9f9b5a77d1323aaad006ef1d54c9a5d8b92804ae68e8f496ba8d61",
+      "SchattenPDeepLinearCriticalExponents.exact_rate": "451e55fee633fe52d22396036da41b649046921e05ef1545c6438b831536e32e",
+      "SchattenPDeepLinearCriticalExponents.maximiser_products": "10a8d4a7167f86a63cc8c9d2b439aa112106462b07136e3beb0f57afd1ef1180",
+      "SchattenPDeepLinearCriticalExponents.modes_complete_in_order": "54f7a10b793c2f8ba4b363286b81a8715253b648f31561400e602b3e0ed4a35e",
+      "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts": "de1e6b8f771f5175ab0da9de2360e9f62b64ebac1d2ca32360894d561266acf3",
+      "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time": "821853a840bbbcbe0f6d0d2ab5c3831d0c973c5e056d10b453accb7cf227bda4",
+      "SchattenPDeepLinearCriticalExponents.modes_rank_one_family": "28fdbb6d8962d96cf44c72c78da234f7b5ab78345f55dc9148c2cf432f4128d4",
+      "SchattenPDeepLinearCriticalExponents.schatten_time_optimal": "cb7421fcd70fd367ef69a3a691d17e4cba61698dd45385b3715fffe633742dad",
+      "SchattenPDeepLinearCriticalExponents.solutions_exist": "a77207a299505a3a350d0350a2f0f9fbb1004b5b0b953cefdaf70f6097a7919e",
+      "SchattenPDeepLinearCriticalExponents.speed_limit": "e0b6fda08de89c062b8939ea0e27477fc9cb0a3b11e6fc834dda35a7ef096a59",
+      "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start": "2f57f986c67fbcd16ac9fafa70e688d63b12434e34909f0df59de32828148c63",
+      "SchattenPDeepLinearCriticalExponents.speed_limit_attained_iff": "8d7b6b841cba716f09f7c3d2c70154071d5c5e18f77af819c136cc0c26b728e1",
+      "SchattenPDeepLinearCriticalExponents.steepest_direction_unique": "99695743db4a09ff3186a4ac6749febf48d236528af9eac0384bc1bf9263e03f",
+      "SchattenPDeepLinearCriticalExponents.straight_line_almost_every": "aaf7231aa28846552c8d69769ca7d072b4b5177cb189eb78d39270b51dc128b5",
+      "SchattenPDeepLinearCriticalExponents.straight_line_on_basin": "2182c45bae7f77267b933a511832e78f105ded3fb86cfaaf64e0c6fa1ecea2c4",
+      "SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit": "06d8af86cb11da1bcb9035306a7429b0753a06ad665cf79ff52205554ddf9d4c",
+      "SchattenPDeepLinearCriticalExponents.unique_before_completion": "873fbb44051ef246e7f3f1c8813ee900825d6eaed95f3ccb44bfdebd5c19063e"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SchattenPDeepLinearCriticalExponents"
+}

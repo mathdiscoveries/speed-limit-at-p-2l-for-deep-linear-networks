@@ -1,0 +1,858 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.Approaches",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → Set (SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (γ : ℝ → SchattenPDeepLinearCriticalExponents.Layers h)\n    (S : Set (SchattenPDeepLinearCriticalExponents.Layers h)) =>\n  ∀ (O : Set (SchattenPDeepLinearCriticalExponents.Layers h)), IsOpen O → S ⊆ O → ∀ᶠ (t : ℝ) in Filter.atTop, γ t ∈ O"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.EarlyFlow",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) =>\n  SchattenPDeepLinearCriticalExponents.IsPath W ∧\n    ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n      ∀ (l : Fin L),\n        SchattenPDeepLinearCriticalExponents.IsSteepest p M (W t) l\n          (SchattenPDeepLinearCriticalExponents.velocity W t l)"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.Flow",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) =>\n  SchattenPDeepLinearCriticalExponents.IsPath W ∧\n    ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n      ∀ (l : Fin L),\n        SchattenPDeepLinearCriticalExponents.IsSteepest p (M - SchattenPDeepLinearCriticalExponents.net (W t)) (W t) l\n          (SchattenPDeepLinearCriticalExponents.velocity W t l)"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.FollowsLine",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SchattenPDeepLinearCriticalExponents.Layers h → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ η > 0,\n    ∃ ε₀ > 0,\n      ∀ ε ∈ Set.Ioo 0 ε₀,\n        ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n          SchattenPDeepLinearCriticalExponents.Flow p M W →\n            W 0 = ε • Wbar → ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.lineDist M W t ≤ η"
+    },
+    {
+      "equations": [
+        {
+          "name": "SchattenPDeepLinearCriticalExponents.HasUnitSpeed.eq_1",
+          "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.HasUnitSpeed p W = ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0), ∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (SchattenPDeepLinearCriticalExponents.velocity W t l)) ≤ 1"
+        }
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.HasUnitSpeed",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → ENNReal → (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n    ∀ (l : Fin L),\n      SchattenPDeepLinearCriticalExponents.schatten p\n          (Matrix.of (SchattenPDeepLinearCriticalExponents.velocity W t l)) ≤\n        1",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n    ∀ (l : Fin L),\n      SchattenPDeepLinearCriticalExponents.schatten p\n          ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n            (SchattenPDeepLinearCriticalExponents.velocity W t l)) ≤\n        1"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsAlignedFrame",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {r : ℕ} →\n      Matrix (Fin (h (Fin.last L))) (Fin r) ℝ →\n        Matrix (Fin (h 0)) (Fin r) ℝ → ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {r : ℕ} (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ)\n    (V : Matrix (Fin (h 0)) (Fin r) ℝ) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) =>\n  (∀ (j : Fin (L + 1)), (Q j).transpose * Q j = 1) ∧ Q 0 = V ∧ Q (Fin.last L) = U"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsAlignedSolution",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {r : ℕ} →\n      ENNReal →\n        Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ →\n          ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) → ℝ → (Fin r → ℝ) → (ℝ → Fin r → ℝ) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {r : ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) (ε : ℝ) (w : Fin r → ℝ) (u : ℝ → Fin r → ℝ) =>\n  (SchattenPDeepLinearCriticalExponents.Flow p M fun (t : ℝ) =>\n      SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t) ∧\n    u 0 = ε • w"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → Set (SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (S : Set (SchattenPDeepLinearCriticalExponents.Layers h)) =>\n  SchattenPDeepLinearCriticalExponents.IsStableDirection p M S ∧\n    ∃ (O : Set (SchattenPDeepLinearCriticalExponents.Layers h)),\n      IsOpen O ∧\n        S ⊆ O ∧\n          ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n            SchattenPDeepLinearCriticalExponents.EarlyFlow p M W →\n              W 0 ∈ O → SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) S"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsCompactSVD",
+      "type": "{m n r : ℕ} → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin r) ℝ → (Fin r → ℝ) → Matrix (Fin n) (Fin r) ℝ → Prop",
+      "value": "fun {m n r : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (U : Matrix (Fin m) (Fin r) ℝ) (s : Fin r → ℝ)\n    (V : Matrix (Fin n) (Fin r) ℝ) =>\n  U.transpose * U = 1 ∧\n    V.transpose * V = 1 ∧ Antitone s ∧ (∀ (i : Fin r), 0 < s i) ∧ M = U * Matrix.diagonal s * V.transpose"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsPath",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ (T : ℝ), 0 ≤ T → AbsolutelyContinuousOnInterval W 0 T"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsSingularFrame",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {k : ℕ} →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ →\n        (Fin k → ℝ) → ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {k : ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (d : Fin k → ℝ)\n    (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) =>\n  (∀ (j : Fin (L + 1)), (Q j).transpose * Q j = 1) ∧\n    M * Q 0 = Q (Fin.last L) * Matrix.diagonal d ∧ M.transpose * Q (Fin.last L) = Q 0 * Matrix.diagonal d"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsStableDirection",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → Set (SchattenPDeepLinearCriticalExponents.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (S : Set (SchattenPDeepLinearCriticalExponents.Layers h)) =>\n  ∀ (O : Set (SchattenPDeepLinearCriticalExponents.Layers h)),\n    IsOpen O →\n      S ⊆ O →\n        ∃ (O' : Set (SchattenPDeepLinearCriticalExponents.Layers h)),\n          IsOpen O' ∧\n            S ⊆ O' ∧\n              ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n                SchattenPDeepLinearCriticalExponents.EarlyFlow p M W → W 0 ∈ O' → ∀ (t : ℝ), 0 ≤ t → (1 + t)⁻¹ • W t ∈ O"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.IsSteepest",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ →\n        SchattenPDeepLinearCriticalExponents.Layers h → (l : Fin L) → (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (R : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SchattenPDeepLinearCriticalExponents.Layers h) (l : Fin L) (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ) =>\n  SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of X) ≤ 1 ∧\n    ∀ (Y : Fin (h l.succ) → Fin (h l.castSucc) → ℝ),\n      SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of Y) ≤ 1 →\n        SchattenPDeepLinearCriticalExponents.layerPairing R W l Y ≤\n          SchattenPDeepLinearCriticalExponents.layerPairing R W l X",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (R : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SchattenPDeepLinearCriticalExponents.Layers h) (l : Fin L) (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ) =>\n  SchattenPDeepLinearCriticalExponents.schatten p\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) X) ≤\n      1 ∧\n    ∀ (Y : Fin (h l.succ) → Fin (h l.castSucc) → ℝ),\n      SchattenPDeepLinearCriticalExponents.schatten p\n            ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n              Y) ≤\n          1 →\n        SchattenPDeepLinearCriticalExponents.layerPairing R W l Y ≤\n          SchattenPDeepLinearCriticalExponents.layerPairing R W l X"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.Layers",
+      "type": "{L : ℕ} → (Fin (L + 1) → ℕ) → Type",
+      "value": "fun {L : ℕ} (h : Fin (L + 1) → ℕ) => (l : Fin L) → Fin (h l.succ) → Fin (h l.castSucc) → ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.LossFollowsLine",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SchattenPDeepLinearCriticalExponents.Layers h → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ η > 0,\n    ∃ ε₀ > 0,\n      ∀ ε ∈ Set.Ioo 0 ε₀,\n        ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n          SchattenPDeepLinearCriticalExponents.Flow p M W →\n            W 0 = ε • Wbar →\n              ∀ (t : ℝ),\n                0 ≤ t →\n                  |SchattenPDeepLinearCriticalExponents.loss M (W t) -\n                        max 0 (SchattenPDeepLinearCriticalExponents.schatten 2 M - t ^ L) ^ 2 / 2| ≤\n                    η"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.UnitStart",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → ENNReal → SchattenPDeepLinearCriticalExponents.Layers h → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (Wbar l)) ≤ 1",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ∀ (l : Fin L),\n    SchattenPDeepLinearCriticalExponents.schatten p\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n          (Wbar l)) ≤\n      1"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.align",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SchattenPDeepLinearCriticalExponents.Layers h → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net W) /\n    ∏ l : Fin L, SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (W l))",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net W) /\n    ∏ l : Fin L,\n      SchattenPDeepLinearCriticalExponents.schatten p\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W l))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.alignMax",
+      "type": "ℕ → {m n : ℕ} → NNReal → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun (L : ℕ) {m n : ℕ} (p : NNReal) (M : Matrix (Fin m) (Fin n) ℝ) =>\n  (∑ i ∈ Finset.range M.rank, SchattenPDeepLinearCriticalExponents.sval M i ^ (↑p / (↑p - ↑L))) ^ ((↑p - ↑L) / ↑p)",
+      "value_typed": "fun (L : ℕ) {m n : ℕ} (p : NNReal) (M : Matrix (Fin m) (Fin n) ℝ) =>\n  (∑ i ∈ Finset.range M.rank, SchattenPDeepLinearCriticalExponents.sval M i ^ ((↑p : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) ^\n    (((↑p : ℝ) - (↑L : ℝ)) / (↑p : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → ENNReal",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) =>\n  Filter.liminf\n    (fun (δ : ℝ) =>\n      Filter.liminf\n        (fun (ε : ℝ) =>\n          (⨅ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h),\n              ⨅ (_ : SchattenPDeepLinearCriticalExponents.UnitStart p Wbar),\n                SchattenPDeepLinearCriticalExponents.hittingTime p M ε δ Wbar) /\n            ENNReal.ofReal (SchattenPDeepLinearCriticalExponents.speedLimit L p M))\n        (nhdsWithin 0 (Set.Ioi 0)))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.basin",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    NNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → Set (SchattenPDeepLinearCriticalExponents.Layers h)",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : NNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) =>\n  {Wbar : SchattenPDeepLinearCriticalExponents.Layers h |\n    ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n      SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W →\n        W 0 = Wbar →\n          Filter.Tendsto (fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.align (↑p) M (W t)) Filter.atTop\n            (nhds (SchattenPDeepLinearCriticalExponents.alignMax L p M))}",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : NNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) =>\n  {Wbar : SchattenPDeepLinearCriticalExponents.Layers h |\n    ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n      SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W →\n        W 0 = Wbar →\n          Filter.Tendsto (fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (W t)) Filter.atTop\n            (nhds (SchattenPDeepLinearCriticalExponents.alignMax L p M))}"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.clockRate",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (L : ℕ) (p x : ℝ) => (x ^ (L - 1) * (1 - x ^ L)) ^ (-(1 / (p - 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.criticalSet",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → Set (SchattenPDeepLinearCriticalExponents.Layers h)",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) =>\n  {V : SchattenPDeepLinearCriticalExponents.Layers h |\n    ∀ (l : Fin L),\n      (∃ (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ), SchattenPDeepLinearCriticalExponents.layerPairing M V l X ≠ 0) ∧\n        SchattenPDeepLinearCriticalExponents.IsSteepest p M V l (V l)}"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.diagLayers",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {k : ℕ} →\n      ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) →\n        (Fin L → Fin k → ℝ) → SchattenPDeepLinearCriticalExponents.Layers h",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {k : ℕ} (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) (w : Fin L → Fin k → ℝ)\n    (l : Fin L) (i : Fin (h l.succ)) (j : Fin (h l.castSucc)) =>\n  (Q l.succ * Matrix.diagonal (w l) * (Q l.castSucc).transpose) i j"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.frob",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ) => (A.transpose * B).trace"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.growthBound",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → ENNReal → (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → ℝ → ℝ → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (t₀ t : ℝ) =>\n  ∏ l : Fin L, (t - t₀ + SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (W t₀ l)))",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (t₀ t : ℝ) =>\n  ∏ l : Fin L,\n    (t - t₀ +\n      SchattenPDeepLinearCriticalExponents.schatten p\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n          (W t₀ l)))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.hittingTime",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → ℝ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h → ENNReal",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (ε δ : ℝ)\n    (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ⨅ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n    ⨅ (_ : SchattenPDeepLinearCriticalExponents.Flow p M W ∧ W 0 = ε • Wbar),\n      ⨅ (t : NNReal),\n        ⨅ (_ :\n          SchattenPDeepLinearCriticalExponents.schatten 2 (M - SchattenPDeepLinearCriticalExponents.net (W ↑t)) ≤\n            δ * SchattenPDeepLinearCriticalExponents.schatten 2 M),\n          ↑t",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (ε δ : ℝ)\n    (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  ⨅ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h),\n    ⨅ (_ : SchattenPDeepLinearCriticalExponents.Flow p M W ∧ W 0 = ε • Wbar),\n      ⨅ (t : NNReal),\n        ⨅ (_ :\n          SchattenPDeepLinearCriticalExponents.schatten 2 (M - SchattenPDeepLinearCriticalExponents.net (W (↑t : ℝ))) ≤\n            δ * SchattenPDeepLinearCriticalExponents.schatten 2 M),\n          (↑t : ENNReal)"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.layerPairing",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ →\n      SchattenPDeepLinearCriticalExponents.Layers h → (l : Fin L) → (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (R : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SchattenPDeepLinearCriticalExponents.Layers h) (l : Fin L) (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ) =>\n  SchattenPDeepLinearCriticalExponents.frob R (SchattenPDeepLinearCriticalExponents.net (Function.update W l X))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.lineDist",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → ℝ → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (t : ℝ) =>\n  SchattenPDeepLinearCriticalExponents.schatten 2\n    (SchattenPDeepLinearCriticalExponents.net (W t) -\n      min 1 (t ^ L / SchattenPDeepLinearCriticalExponents.schatten 2 M) • M)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SchattenPDeepLinearCriticalExponents.loss.eq_1",
+          "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (W : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.loss M W = SchattenPDeepLinearCriticalExponents.schatten 2 (M - SchattenPDeepLinearCriticalExponents.net W) ^ 2 / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.loss",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SchattenPDeepLinearCriticalExponents.Layers h → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  SchattenPDeepLinearCriticalExponents.schatten 2 (M - SchattenPDeepLinearCriticalExponents.net W) ^ 2 / 2"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.maxCriticalSet",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → Set (SchattenPDeepLinearCriticalExponents.Layers h)",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) =>\n  {V : SchattenPDeepLinearCriticalExponents.Layers h |\n    V ∈ SchattenPDeepLinearCriticalExponents.criticalSet p M ∧\n      ∀ V' ∈ SchattenPDeepLinearCriticalExponents.criticalSet p M,\n        SchattenPDeepLinearCriticalExponents.align p M V' ≤ SchattenPDeepLinearCriticalExponents.align p M V}"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.modeClock",
+      "type": "ℕ → ℝ → ℝ → ℝ",
+      "value": "fun (L : ℕ) (p c : ℝ) => ∫ (x : ℝ) in 0..c, SchattenPDeepLinearCriticalExponents.clockRate L p x"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.modeFraction",
+      "type": "{r : ℕ} → ℕ → (Fin r → ℝ) → (Fin r → ℝ) → Fin r → ℝ",
+      "value": "fun {r : ℕ} (L : ℕ) (s u : Fin r → ℝ) (i : Fin r) => u i / s i ^ (1 / ↑L)",
+      "value_typed": "fun {r : ℕ} (L : ℕ) (s u : Fin r → ℝ) (i : Fin r) => u i / s i ^ (1 / (↑L : ℝ))"
+    },
+    {
+      "equations": [
+        {
+          "name": "SchattenPDeepLinearCriticalExponents.net.eq_1",
+          "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (W : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.net W = Fin.induction 1 (fun (l : Fin L) (Q : Matrix (Fin (h l.castSucc)) (Fin (h 0)) ℝ) => (Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W l) * Q) (Fin.last L)"
+        }
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.net",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} → SchattenPDeepLinearCriticalExponents.Layers h → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  Fin.induction 1 (fun (l : Fin L) (Q : Matrix (Fin (h l.castSucc)) (Fin (h 0)) ℝ) => Matrix.of (W l) * Q) (Fin.last L)",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  Fin.induction 1\n    (fun (l : Fin L) (Q : Matrix (Fin (h l.castSucc)) (Fin (h 0)) ℝ) =>\n      (Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W l) *\n        Q)\n    (Fin.last L)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.orderExponent",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (L : ℕ) (p : ℝ) => (2 * ↑L - p) / (↑L * (p - 1))",
+      "value_typed": "fun (L : ℕ) (p : ℝ) => (2 * (↑L : ℝ) - p) / ((↑L : ℝ) * (p - 1))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.schatten",
+      "type": "{m n : ℕ} → ENNReal → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {m n : ℕ} (p : ENNReal) (A : Matrix (Fin m) (Fin n) ℝ) =>\n  if p = ⊤ then SchattenPDeepLinearCriticalExponents.sval A 0\n  else (∑ i : Fin n, SchattenPDeepLinearCriticalExponents.sval A ↑i ^ p.toReal) ^ (1 / p.toReal)",
+      "value_typed": "fun {m n : ℕ} (p : ENNReal) (A : Matrix (Fin m) (Fin n) ℝ) =>\n  if p = ⊤ then SchattenPDeepLinearCriticalExponents.sval A 0\n  else (∑ i : Fin n, SchattenPDeepLinearCriticalExponents.sval A (↑i : ℕ) ^ p.toReal) ^ (1 / p.toReal)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ENNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.speedLimit",
+      "type": "ℕ → {m n : ℕ} → ENNReal → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun (L : ℕ) {m n : ℕ} (p : ENNReal) (M : Matrix (Fin m) (Fin n) ℝ) =>\n  SchattenPDeepLinearCriticalExponents.schatten (p / ↑L) M ^ (1 / ↑L)",
+      "value_typed": "fun (L : ℕ) {m n : ℕ} (p : ENNReal) (M : Matrix (Fin m) (Fin n) ℝ) =>\n  SchattenPDeepLinearCriticalExponents.schatten (p / (↑L : ENNReal)) M ^ (1 / (↑L : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.startRatio",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SchattenPDeepLinearCriticalExponents.Layers h → ENNReal",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) =>\n  Filter.liminf\n    (fun (δ : ℝ) =>\n      Filter.liminf\n        (fun (ε : ℝ) =>\n          SchattenPDeepLinearCriticalExponents.hittingTime p M ε δ Wbar /\n            ENNReal.ofReal (SchattenPDeepLinearCriticalExponents.speedLimit L p M))\n        (nhdsWithin 0 (Set.Ioi 0)))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    },
+    {
+      "equations": [
+        {
+          "name": "SchattenPDeepLinearCriticalExponents.sval.eq_1",
+          "statement": "∀ {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ), SchattenPDeepLinearCriticalExponents.sval A i = (((Matrix.toEuclideanLin : Matrix (Fin m) (Fin n) ℝ → EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) A).singularValues : ℕ → ℝ) i"
+        }
+      ],
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.sval",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℕ → ℝ",
+      "value": "fun {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ) => (Matrix.toEuclideanLin A).singularValues i",
+      "value_typed": "fun {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ) =>\n  (((Matrix.toEuclideanLin : Matrix (Fin m) (Fin n) ℝ → EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n          A).singularValues :\n      ℕ → ℝ)\n    i"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.twoModeLayers",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (Fin (h (Fin.last L)) → ℝ) →\n      (Fin (h (Fin.last L)) → ℝ) →\n        (Fin (h 0) → ℝ) →\n          (Fin (h 0) → ℝ) →\n            ((k : Fin (L + 1)) → Fin (h k) → ℝ) → ℝ → ℝ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (u u' : Fin (h (Fin.last L)) → ℝ) (v v' : Fin (h 0) → ℝ)\n    (e : (k : Fin (L + 1)) → Fin (h k) → ℝ) (ξ η β : ℝ) (l : Fin L) (i : Fin (h l.succ)) (j : Fin (h l.castSucc)) =>\n  (if l.castSucc = 0 ∨ l.succ = Fin.last L then 1 else β) *\n      SchattenPDeepLinearCriticalExponents.twoModeVector u u' v v' e ξ η l.succ i *\n    SchattenPDeepLinearCriticalExponents.twoModeVector u u' v v' e ξ η l.castSucc j"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.twoModeVector",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (Fin (h (Fin.last L)) → ℝ) →\n      (Fin (h (Fin.last L)) → ℝ) →\n        (Fin (h 0) → ℝ) →\n          (Fin (h 0) → ℝ) → ((k : Fin (L + 1)) → Fin (h k) → ℝ) → ℝ → ℝ → (k : Fin (L + 1)) → Fin (h k) → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (u u' : Fin (h (Fin.last L)) → ℝ) (v v' : Fin (h 0) → ℝ)\n    (e : (k : Fin (L + 1)) → Fin (h k) → ℝ) (ξ η : ℝ) =>\n  Function.update (Function.update e 0 (ξ • v + η • v')) (Fin.last L) (ξ • u + η • u')"
+    },
+    {
+      "kind": "def",
+      "name": "SchattenPDeepLinearCriticalExponents.velocity",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (ℝ → SchattenPDeepLinearCriticalExponents.Layers h) → ℝ → SchattenPDeepLinearCriticalExponents.Layers h",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h) (t : ℝ) (l : Fin L)\n    (i : Fin (h l.succ)) (j : Fin (h l.castSucc)) =>\n  deriv (fun (τ : ℝ) => W τ l i j) t"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.IsStableDirection",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.LossFollowsLine",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.align",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.alignMax",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.attainmentRatio",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.certificate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.clockRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.clockRate",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_description",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.critical_set_stability",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_alignment_monotone",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_flow_is_limit",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.exact_rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.hittingTime",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.lineDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.loss",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.maximiser_products",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modeClock",
+      "details": [
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modeFraction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.orderExponent",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.schatten",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.schatten",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speedLimit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.startRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SchattenPDeepLinearCriticalExponents.velocity",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.aligned_solution",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), 1 < p → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ∀ (ε : ℝ), 0 < ε → (∀ (i : Fin r), (ε * w i) ^ L < s i) → (∃ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u) ∧ (∀ (u u' : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u → SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u' → ∀ (T : ℝ), (∀ t ∈ Set.Ico 0 T, SchattenPDeepLinearCriticalExponents.net (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t) ≠ M) → ∀ t ∈ Set.Icc 0 T, u t = u' t) ∧ ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u → ∀ (t : ℝ), 0 ≤ t → (∀ (i : Fin r), 0 < SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i ∧ SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i ≤ 1) ∧ SchattenPDeepLinearCriticalExponents.net (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t) = (U * Matrix.diagonal fun (i : Fin r) => s i * SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i ^ L) * V.transpose",
+      "statement_sha256": "329cab56015d31e188f13830bda807c2f4de28f14ff3c799c045c42264f86239",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), 1 < p → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ∀ (ε : ℝ), 0 < ε → (∀ (i : Fin r), (ε * w i) ^ L < s i) → (∃ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u) ∧ (∀ (u u' : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u → SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u' → ∀ (T : ℝ), (∀ t ∈ Set.Ico 0 T, SchattenPDeepLinearCriticalExponents.net (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t) ≠ M) → ∀ t ∈ Set.Icc 0 T, u t = u' t) ∧ ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u → ∀ (t : ℝ), 0 ≤ t → (∀ (i : Fin r), 0 < SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i ∧ SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i ≤ 1) ∧ SchattenPDeepLinearCriticalExponents.net (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t) = (U * Matrix.diagonal fun (i : Fin r) => s i * SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i ^ L) * V.transpose"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → (p ≤ ↑L → IsGreatest {a : ℝ | ∃ (W : SchattenPDeepLinearCriticalExponents.Layers h), (∀ (l : Fin L), W l ≠ 0) ∧ SchattenPDeepLinearCriticalExponents.align (↑p) M W = a} (s ⟨0, hr⟩) ∧ (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M).Nonempty ∧ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M = {W : SchattenPDeepLinearCriticalExponents.Layers h | W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M ∧ SchattenPDeepLinearCriticalExponents.align (↑p) M W = s ⟨0, hr⟩}) ∧ (↑L < p → IsGreatest {a : ℝ | ∃ (W : SchattenPDeepLinearCriticalExponents.Layers h), (∀ (l : Fin L), W l ≠ 0) ∧ SchattenPDeepLinearCriticalExponents.align (↑p) M W = a} (SchattenPDeepLinearCriticalExponents.alignMax L p M) ∧ SchattenPDeepLinearCriticalExponents.alignMax L p M = (∑ i : Fin r, s i ^ (↑p / (↑p - ↑L))) ^ ((↑p - ↑L) / ↑p) ∧ (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M).Nonempty ∧ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M = {W : SchattenPDeepLinearCriticalExponents.Layers h | W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M ∧ SchattenPDeepLinearCriticalExponents.align (↑p) M W = SchattenPDeepLinearCriticalExponents.alignMax L p M})",
+      "statement_sha256": "12e60a867c20525b52212b71a26307e49f25e40b194411d0fda656ce2ab45309",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → (p ≤ (↑L : NNReal) → IsGreatest {a : ℝ | ∃ (W : SchattenPDeepLinearCriticalExponents.Layers h), (∀ (l : Fin L), W l ≠ 0) ∧ SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M W = a} (s ⟨0, hr⟩) ∧ (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M).Nonempty ∧ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M = {W : SchattenPDeepLinearCriticalExponents.Layers h | W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M ∧ SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M W = s ⟨0, hr⟩}) ∧ ((↑L : NNReal) < p → IsGreatest {a : ℝ | ∃ (W : SchattenPDeepLinearCriticalExponents.Layers h), (∀ (l : Fin L), W l ≠ 0) ∧ SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M W = a} (SchattenPDeepLinearCriticalExponents.alignMax L p M) ∧ SchattenPDeepLinearCriticalExponents.alignMax L p M = (∑ i : Fin r, s i ^ ((↑p : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) ^ (((↑p : ℝ) - (↑L : ℝ)) / (↑p : ℝ)) ∧ (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M).Nonempty ∧ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M = {W : SchattenPDeepLinearCriticalExponents.Layers h | W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M ∧ SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M W = SchattenPDeepLinearCriticalExponents.alignMax L p M})"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ENNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → ∀ (p : ENNReal), 1 ≤ p → (∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow p M W → ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0), ∀ (l : Fin L), (∃ (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ), SchattenPDeepLinearCriticalExponents.layerPairing (M - SchattenPDeepLinearCriticalExponents.net (W t)) (W t) l X ≠ 0) → SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (SchattenPDeepLinearCriticalExponents.velocity W t l)) = 1) ∧ ((p = 1 ∨ p = ⊤ ∨ p = 2 * ↑L ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart p Wbar ∧ ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, 0 < SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε ∧ ∃ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow p M W ∧ W 0 = ε • Wbar ∧ SchattenPDeepLinearCriticalExponents.net (W (SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε)) = M ∧ ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ico 0 (SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε)), ∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (SchattenPDeepLinearCriticalExponents.velocity W t l)) = 1)",
+      "statement_sha256": "07aa5d472f8a1be8b297ca7dfbaf940c924a95096760ffc5f10229128cabaf24",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → ∀ (p : ENNReal), 1 ≤ p → (∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow p M W → ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0), ∀ (l : Fin L), (∃ (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ), SchattenPDeepLinearCriticalExponents.layerPairing (M - SchattenPDeepLinearCriticalExponents.net (W t)) (W t) l X ≠ 0) → SchattenPDeepLinearCriticalExponents.schatten p ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (SchattenPDeepLinearCriticalExponents.velocity W t l)) = 1) ∧ ((p = 1 ∨ p = ⊤ ∨ p = 2 * (↑L : ENNReal) ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart p Wbar ∧ ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, 0 < SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε ∧ ∃ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow p M W ∧ W 0 = ε • Wbar ∧ SchattenPDeepLinearCriticalExponents.net (W (SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε)) = M ∧ ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ico 0 (SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε)), ∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (SchattenPDeepLinearCriticalExponents.velocity W t l)) = 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.certificate",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → ∀ (p : NNReal), p = 2 * ↑L → ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow (↑p) M W → ∀ (t₀ : ℝ), 0 ≤ t₀ → (∀ (l : Fin L), W t₀ l ≠ 0) → MonotoneOn (fun (t : ℝ) => (SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t)) - SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t)) ^ 2 / 2) / SchattenPDeepLinearCriticalExponents.growthBound (↑p) W t₀ t + SchattenPDeepLinearCriticalExponents.growthBound (↑p) W t₀ t / 2) (Set.Ici t₀) ∧ ∀ (t : ℝ), t₀ ≤ t → SchattenPDeepLinearCriticalExponents.growthBound (↑p) W t₀ t ≤ SchattenPDeepLinearCriticalExponents.schatten 2 M → SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t) - (SchattenPDeepLinearCriticalExponents.growthBound (↑p) W t₀ t / SchattenPDeepLinearCriticalExponents.schatten 2 M) • M) ^ 2 ≤ 2 * SchattenPDeepLinearCriticalExponents.growthBound (↑p) W t₀ t ^ 2 * (1 - SchattenPDeepLinearCriticalExponents.align (↑p) M (W t₀) / SchattenPDeepLinearCriticalExponents.schatten 2 M)",
+      "statement_sha256": "ddd8ef02004af952948928632db8bf85ab754286a098ec0bdc55c996c74a8646",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → ∀ (p : NNReal), p = 2 * (↑L : NNReal) → ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow (↑p : ENNReal) M W → ∀ (t₀ : ℝ), 0 ≤ t₀ → (∀ (l : Fin L), W t₀ l ≠ 0) → MonotoneOn (fun (t : ℝ) => (SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t)) - SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t)) ^ 2 / 2) / SchattenPDeepLinearCriticalExponents.growthBound (↑p : ENNReal) W t₀ t + SchattenPDeepLinearCriticalExponents.growthBound (↑p : ENNReal) W t₀ t / 2) (Set.Ici t₀) ∧ ∀ (t : ℝ), t₀ ≤ t → SchattenPDeepLinearCriticalExponents.growthBound (↑p : ENNReal) W t₀ t ≤ SchattenPDeepLinearCriticalExponents.schatten 2 M → SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t) - (SchattenPDeepLinearCriticalExponents.growthBound (↑p : ENNReal) W t₀ t / SchattenPDeepLinearCriticalExponents.schatten 2 M) • M) ^ 2 ≤ 2 * SchattenPDeepLinearCriticalExponents.growthBound (↑p : ENNReal) W t₀ t ^ 2 * (1 - SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (W t₀) / SchattenPDeepLinearCriticalExponents.schatten 2 M)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.critical_set_description",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → p ≠ ↑L → (∀ (W : SchattenPDeepLinearCriticalExponents.Layers h), W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M ↔ ∃ (k : ℕ) (e : Fin k ↪ Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ), 1 ≤ k ∧ k ≤ r ∧ SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (i : Fin k) => s (e i)) Q ∧ W = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) (i : Fin k) => s (e i) ^ (1 / (↑p - ↑L)) / (∑ j : Fin k, s (e j) ^ (↑p / (↑p - ↑L))) ^ (1 / ↑p)) ∧ ∀ (k : ℕ) (e : Fin k ↪ Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ), 1 ≤ k → SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (i : Fin k) => s (e i)) Q → SchattenPDeepLinearCriticalExponents.align (↑p) M (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) (i : Fin k) => s (e i) ^ (1 / (↑p - ↑L)) / (∑ j : Fin k, s (e j) ^ (↑p / (↑p - ↑L))) ^ (1 / ↑p)) = (∑ i : Fin k, s (e i) ^ (↑p / (↑p - ↑L))) ^ ((↑p - ↑L) / ↑p)",
+      "statement_sha256": "f11486e831d5a323c1aebf554a134be8b5fd5596f754b2a2de4250a73bdd65e9",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → p ≠ (↑L : NNReal) → (∀ (W : SchattenPDeepLinearCriticalExponents.Layers h), W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M ↔ ∃ (k : ℕ) (e : Fin k ↪ Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ), 1 ≤ k ∧ k ≤ r ∧ SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (i : Fin k) => s ((e : Fin k → Fin r) i)) Q ∧ W = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) (i : Fin k) => s ((e : Fin k → Fin r) i) ^ (1 / ((↑p : ℝ) - (↑L : ℝ))) / (∑ j : Fin k, s ((e : Fin k → Fin r) j) ^ ((↑p : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) ^ (1 / (↑p : ℝ))) ∧ ∀ (k : ℕ) (e : Fin k ↪ Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ), 1 ≤ k → SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (i : Fin k) => s ((e : Fin k → Fin r) i)) Q → SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) (i : Fin k) => s ((e : Fin k → Fin r) i) ^ (1 / ((↑p : ℝ) - (↑L : ℝ))) / (∑ j : Fin k, s ((e : Fin k → Fin r) j) ^ ((↑p : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) ^ (1 / (↑p : ℝ))) = (∑ i : Fin k, s ((e : Fin k → Fin r) i) ^ ((↑p : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) ^ (((↑p : ℝ) - (↑L : ℝ)) / (↑p : ℝ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.critical_set_description_at_depth",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), p = ↑L → (∀ (W : SchattenPDeepLinearCriticalExponents.Layers h), W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M ↔ ∃ (k : ℕ) (i : Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) (σ : Fin k → ℝ), 1 ≤ k ∧ k ≤ r ∧ SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (x : Fin k) => s i) Q ∧ (∀ (j : Fin k), 0 < σ j) ∧ ∑ j : Fin k, σ j ^ ↑p = 1 ∧ W = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => σ) ∧ ∀ (k : ℕ) (i : Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) (σ : Fin k → ℝ), SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (x : Fin k) => s i) Q → (∀ (j : Fin k), 0 < σ j) → ∑ j : Fin k, σ j ^ ↑p = 1 → SchattenPDeepLinearCriticalExponents.align (↑p) M (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => σ) = s i",
+      "statement_sha256": "513d9dc3c1f3488af0b29d6c4d1f66370b2cb6332e0e2b74986574c56ec25898",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), p = (↑L : NNReal) → (∀ (W : SchattenPDeepLinearCriticalExponents.Layers h), W ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M ↔ ∃ (k : ℕ) (i : Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) (σ : Fin k → ℝ), 1 ≤ k ∧ k ≤ r ∧ SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (x : Fin k) => s i) Q ∧ (∀ (j : Fin k), 0 < σ j) ∧ ∑ j : Fin k, σ j ^ (↑p : ℝ) = 1 ∧ W = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => σ) ∧ ∀ (k : ℕ) (i : Fin r) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) (σ : Fin k → ℝ), SchattenPDeepLinearCriticalExponents.IsSingularFrame M (fun (x : Fin k) => s i) Q → (∀ (j : Fin k), 0 < σ j) → ∑ j : Fin k, σ j ^ (↑p : ℝ) = 1 → SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => σ) = s i"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.critical_set_stability",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection (↑p) M (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M) ∧ ∀ V₀ ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M, V₀ ∉ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M → (∀ O ∈ nhds V₀, ∃ V₁ ∈ O, (∀ (l : Fin L), V₁ l ≠ 0) ∧ SchattenPDeepLinearCriticalExponents.align (↑p) M V₀ < SchattenPDeepLinearCriticalExponents.align (↑p) M V₁) ∧ ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W → SchattenPDeepLinearCriticalExponents.align (↑p) M V₀ < SchattenPDeepLinearCriticalExponents.align (↑p) M (W 0) → ¬Filter.Tendsto (fun (t : ℝ) => t⁻¹ • W t) Filter.atTop (nhds V₀)",
+      "statement_sha256": "6b9bc03e62f5b676db96cf1954998811ae09076e8e3ecb8e81d994436346ae77",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → SchattenPDeepLinearCriticalExponents.IsAsymptoticallyStableDirection (↑p : ENNReal) M (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M) ∧ ∀ V₀ ∈ SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M, V₀ ∉ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M → (∀ O ∈ nhds V₀, ∃ V₁ ∈ O, (∀ (l : Fin L), V₁ l ≠ 0) ∧ SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M V₀ < SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M V₁) ∧ ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W → SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M V₀ < SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (W 0) → ¬Filter.Tendsto (fun (t : ℝ) => t⁻¹ • W t) Filter.atTop (nhds V₀)"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.early_alignment_monotone",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : NNReal), 1 < p → IsCompact (SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M) ∧ ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W → ∀ (t₁ : ℝ), 0 ≤ t₁ → 0 < SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t₁)) → (∀ (t : ℝ), t₁ ≤ t → 0 < SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t))) ∧ MonotoneOn (fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.align (↑p) M (W t)) (Set.Ici t₁) ∧ SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.criticalSet (↑p) M)",
+      "statement_sha256": "63e9bb50037222b801686b3fa3e4478a2fdec1b27d4f6aecff0f5b625ea47670",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : NNReal), 1 < p → IsCompact (SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M) ∧ ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W → ∀ (t₁ : ℝ), 0 ≤ t₁ → 0 < SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t₁)) → (∀ (t : ℝ), t₁ ≤ t → 0 < SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t))) ∧ MonotoneOn (fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (W t)) (Set.Ici t₁) ∧ SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.criticalSet (↑p : ENNReal) M)"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.early_alignment_positive",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → ∀ (p : NNReal), 1 < p → ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W → W 0 = Wbar → ∃ (T : ℝ), 0 ≤ T ∧ ∀ (t : ℝ), T ≤ t → 0 < SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t))",
+      "statement_sha256": "1c0f9f5ad793d41c6ab12246b8542980335634b671b446d04cc6227f9b5e2d50",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → ∀ (p : NNReal), 1 < p → ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W → W 0 = Wbar → ∃ (T : ℝ), 0 ≤ T ∧ ∀ (t : ℝ), T ≤ t → 0 < SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t))"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.early_flow_is_limit",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : NNReal), 1 < p → ∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) (ε : ℕ → ℝ) (W : ℕ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h), (∀ (n : ℕ), 0 < ε n) → Filter.Tendsto ε Filter.atTop (nhds 0) → (∀ (n : ℕ), SchattenPDeepLinearCriticalExponents.Flow (↑p) M (W n) ∧ W n 0 = ε n • Wbar) → (∃ (φ : ℕ → ℕ) (Y : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), StrictMono φ ∧ SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M Y ∧ Y 0 = Wbar ∧ ∀ (T : ℝ), TendstoUniformlyOn (fun (n : ℕ) (u : ℝ) => (ε (φ n))⁻¹ • W (φ n) (ε (φ n) * u)) Y Filter.atTop (Set.Icc 0 T)) ∧ (∀ (φ : ℕ → ℕ) (Y : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), StrictMono φ → (∀ (T : ℝ), TendstoUniformlyOn (fun (n : ℕ) (u : ℝ) => (ε (φ n))⁻¹ • W (φ n) (ε (φ n) * u)) Y Filter.atTop (Set.Icc 0 T)) → SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M Y ∧ Y 0 = Wbar) ∧ ∀ (Y : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M Y → Y 0 = Wbar → (∀ (Z : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M Z → Z 0 = Wbar → ∀ (t : ℝ), 0 ≤ t → Z t = Y t) → ∀ (T : ℝ), TendstoUniformlyOn (fun (n : ℕ) (u : ℝ) => (ε n)⁻¹ • W n (ε n * u)) Y Filter.atTop (Set.Icc 0 T)",
+      "statement_sha256": "7188ffd786a8a0764aae1270f5981d195e9b8299f5ff1d6732ac7935340facd5",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : NNReal), 1 < p → ∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h) (ε : ℕ → ℝ) (W : ℕ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h), (∀ (n : ℕ), 0 < ε n) → Filter.Tendsto ε Filter.atTop (nhds 0) → (∀ (n : ℕ), SchattenPDeepLinearCriticalExponents.Flow (↑p : ENNReal) M (W n) ∧ W n 0 = ε n • Wbar) → (∃ (φ : ℕ → ℕ) (Y : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), StrictMono φ ∧ SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M Y ∧ Y 0 = Wbar ∧ ∀ (T : ℝ), TendstoUniformlyOn (fun (n : ℕ) (u : ℝ) => (ε (φ n))⁻¹ • W (φ n) (ε (φ n) * u)) Y Filter.atTop (Set.Icc 0 T)) ∧ (∀ (φ : ℕ → ℕ) (Y : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), StrictMono φ → (∀ (T : ℝ), TendstoUniformlyOn (fun (n : ℕ) (u : ℝ) => (ε (φ n))⁻¹ • W (φ n) (ε (φ n) * u)) Y Filter.atTop (Set.Icc 0 T)) → SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M Y ∧ Y 0 = Wbar) ∧ ∀ (Y : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M Y → Y 0 = Wbar → (∀ (Z : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M Z → Z 0 = Wbar → ∀ (t : ℝ), 0 ≤ t → Z t = Y t) → ∀ (T : ℝ), TendstoUniformlyOn (fun (n : ℕ) (u : ℝ) => (ε n)⁻¹ • W n (ε n * u)) Y Filter.atTop (Set.Icc 0 T)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), ↑L < p → r = 1 ∨ L = 2 → ∀ (N : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), N = (U * Matrix.diagonal fun (i : Fin r) => s i ^ (↑L / (↑p - ↑L))) * V.transpose → N.rank = r ∧ ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W → W 0 = Wbar → SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M) ∧ Filter.Tendsto (fun (t : ℝ) => (SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t)))⁻¹ • SchattenPDeepLinearCriticalExponents.net (W t)) Filter.atTop (nhds ((SchattenPDeepLinearCriticalExponents.schatten 2 N)⁻¹ • N))",
+      "statement_sha256": "d58f385d69c7ee50cb79dd0092e90a9b4ef35cf4e1f73604388df9c0a6a023b2",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), (↑L : NNReal) < p → r = 1 ∨ L = 2 → ∀ (N : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), N = (U * Matrix.diagonal fun (i : Fin r) => s i ^ ((↑L : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) * V.transpose → N.rank = r ∧ ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W → W 0 = Wbar → SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M) ∧ Filter.Tendsto (fun (t : ℝ) => (SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t)))⁻¹ • SchattenPDeepLinearCriticalExponents.net (W t)) Filter.atTop (nhds ((SchattenPDeepLinearCriticalExponents.schatten 2 N)⁻¹ • N))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {r : ℕ} (hr : 0 < r) (p : NNReal), 1 < p → ∃ (C : ℝ), 0 < C ∧ ∀ (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W → SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W 0)) < 0 → ∃ (t : ℝ), 0 ≤ t ∧ t ≤ C * (|SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W 0))| / s ⟨r - 1, ⋯⟩) ^ (1 / ↑L) ∧ SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t)) = 0",
+      "statement_sha256": "2b7aa9cd4d9f9b5a77d1323aaad006ef1d54c9a5d8b92804ae68e8f496ba8d61",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {r : ℕ} (hr : 0 < r) (p : NNReal), 1 < p → ∃ (C : ℝ), 0 < C ∧ ∀ (h : Fin (L + 1) → ℕ) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W → SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W 0)) < 0 → ∃ (t : ℝ), 0 ≤ t ∧ t ≤ C * (|SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W 0))| / s ⟨r - 1, ⋯⟩) ^ (1 / (↑L : ℝ)) ∧ SchattenPDeepLinearCriticalExponents.frob M (SchattenPDeepLinearCriticalExponents.net (W t)) = 0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.exact_rate",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 2 ≤ r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), p = 2 * ↑L → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ((¬∀ (i j : Fin r), w i ^ L / s i = w j ^ L / s j) → ∃ (c : ℝ) (C : ℝ) (ε₀ : ℝ), 0 < c ∧ c < C ∧ 0 < ε₀ ∧ ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow (↑p) M W → (W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) → (∃ (t : ℝ), 0 ≤ t ∧ c * ε ^ (↑L / (2 * ↑L - 1)) ≤ SchattenPDeepLinearCriticalExponents.lineDist M W t) ∧ ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.lineDist M W t ≤ C * ε ^ (↑L / (2 * ↑L - 1))) ∧ ((∀ (i j : Fin r), w i ^ L / s i = w j ^ L / s j) → ∃ (C : ℝ) (ε₀ : ℝ), 0 < C ∧ 0 < ε₀ ∧ ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow (↑p) M W → (W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) → ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.lineDist M W t ≤ C * ε)",
+      "statement_sha256": "451e55fee633fe52d22396036da41b649046921e05ef1545c6438b831536e32e",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 2 ≤ r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), p = 2 * (↑L : NNReal) → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ((¬∀ (i j : Fin r), w i ^ L / s i = w j ^ L / s j) → ∃ (c : ℝ) (C : ℝ) (ε₀ : ℝ), 0 < c ∧ c < C ∧ 0 < ε₀ ∧ ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow (↑p : ENNReal) M W → (W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) → (∃ (t : ℝ), 0 ≤ t ∧ c * ε ^ ((↑L : ℝ) / (2 * (↑L : ℝ) - 1)) ≤ SchattenPDeepLinearCriticalExponents.lineDist M W t) ∧ ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.lineDist M W t ≤ C * ε ^ ((↑L : ℝ) / (2 * (↑L : ℝ) - 1))) ∧ ((∀ (i j : Fin r), w i ^ L / s i = w j ^ L / s j) → ∃ (C : ℝ) (ε₀ : ℝ), 0 < C ∧ 0 < ε₀ ∧ ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow (↑p : ENNReal) M W → (W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) → ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.lineDist M W t ≤ C * ε)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.maximiser_products",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → (↑L < p → ∀ (N : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), N = (U * Matrix.diagonal fun (i : Fin r) => s i ^ (↑L / (↑p - ↑L))) * V.transpose → (∀ W ∈ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M, (SchattenPDeepLinearCriticalExponents.net W).rank = r ∧ (SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net W))⁻¹ • SchattenPDeepLinearCriticalExponents.net W = (SchattenPDeepLinearCriticalExponents.schatten 2 N)⁻¹ • N) ∧ ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W → (SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M) ↔ Filter.Tendsto (fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.align (↑p) M (W t)) Filter.atTop (nhds (SchattenPDeepLinearCriticalExponents.alignMax L p M))) ∧ (SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M) → Filter.Tendsto (fun (t : ℝ) => (SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t)))⁻¹ • SchattenPDeepLinearCriticalExponents.net (W t)) Filter.atTop (nhds ((SchattenPDeepLinearCriticalExponents.schatten 2 N)⁻¹ • N)))) ∧ ((p < ↑L ∨ p = ↑L ∧ ∀ (i : Fin r), i ≠ ⟨0, hr⟩ → s i < s ⟨0, hr⟩) → ∀ W ∈ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p) M, (SchattenPDeepLinearCriticalExponents.net W).rank = 1 ∧ SchattenPDeepLinearCriticalExponents.align (↑p) M W = s ⟨0, hr⟩ ∧ (∃ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin 1) ℝ), (∀ (j : Fin (L + 1)), (Q j).transpose * Q j = 1) ∧ W = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) (x_1 : Fin 1) => 1) ∧ ∃ (u : Fin (h (Fin.last L)) → ℝ) (v : Fin (h 0) → ℝ), u ⬝ᵥ u = 1 ∧ v ⬝ᵥ v = 1 ∧ M.mulVec v = s ⟨0, hr⟩ • u ∧ M.transpose.mulVec u = s ⟨0, hr⟩ • v ∧ SchattenPDeepLinearCriticalExponents.net W = Matrix.vecMulVec u v)",
+      "statement_sha256": "10a8d4a7167f86a63cc8c9d2b439aa112106462b07136e3beb0f57afd1ef1180",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), 1 < p → ((↑L : NNReal) < p → ∀ (N : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), N = (U * Matrix.diagonal fun (i : Fin r) => s i ^ ((↑L : ℝ) / ((↑p : ℝ) - (↑L : ℝ)))) * V.transpose → (∀ W ∈ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M, (SchattenPDeepLinearCriticalExponents.net W).rank = r ∧ (SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net W))⁻¹ • SchattenPDeepLinearCriticalExponents.net W = (SchattenPDeepLinearCriticalExponents.schatten 2 N)⁻¹ • N) ∧ ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W → (SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M) ↔ Filter.Tendsto (fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M (W t)) Filter.atTop (nhds (SchattenPDeepLinearCriticalExponents.alignMax L p M))) ∧ (SchattenPDeepLinearCriticalExponents.Approaches (fun (t : ℝ) => t⁻¹ • W t) (SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M) → Filter.Tendsto (fun (t : ℝ) => (SchattenPDeepLinearCriticalExponents.schatten 2 (SchattenPDeepLinearCriticalExponents.net (W t)))⁻¹ • SchattenPDeepLinearCriticalExponents.net (W t)) Filter.atTop (nhds ((SchattenPDeepLinearCriticalExponents.schatten 2 N)⁻¹ • N)))) ∧ ((p < (↑L : NNReal) ∨ p = (↑L : NNReal) ∧ ∀ (i : Fin r), i ≠ ⟨0, hr⟩ → s i < s ⟨0, hr⟩) → ∀ W ∈ SchattenPDeepLinearCriticalExponents.maxCriticalSet (↑p : ENNReal) M, (SchattenPDeepLinearCriticalExponents.net W).rank = 1 ∧ SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M W = s ⟨0, hr⟩ ∧ (∃ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin 1) ℝ), (∀ (j : Fin (L + 1)), (Q j).transpose * Q j = 1) ∧ W = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) (x_1 : Fin 1) => 1) ∧ ∃ (u : Fin (h (Fin.last L)) → ℝ) (v : Fin (h 0) → ℝ), u ⬝ᵥ u = 1 ∧ v ⬝ᵥ v = 1 ∧ M.mulVec v = s ⟨0, hr⟩ • u ∧ M.transpose.mulVec u = s ⟨0, hr⟩ • v ∧ SchattenPDeepLinearCriticalExponents.net W = Matrix.vecMulVec u v)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.modes_complete_in_order",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), ↑L < p → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → IntervalIntegrable (SchattenPDeepLinearCriticalExponents.clockRate L ↑p) MeasureTheory.volume 0 1 ∧ (∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u → ∃ (S : ℝ → ℝ), S 0 = 0 ∧ StrictMonoOn S (Set.Ici 0) ∧ ∀ (i : Fin r) (t : ℝ), 0 ≤ t → (∀ t' ∈ Set.Ico 0 t, SchattenPDeepLinearCriticalExponents.modeFraction L s (u t') i < 1) → |SchattenPDeepLinearCriticalExponents.modeClock L (↑p) (SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i) - s i ^ SchattenPDeepLinearCriticalExponents.orderExponent L ↑p * S t| ≤ η) ∧ ∃ (τ : Fin r → ℝ), (∀ (i : Fin r), 0 < τ i) ∧ (∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u → ∀ (i : Fin r), ∃ (T : ℝ), 0 ≤ T ∧ |T - τ i| ≤ η ∧ SchattenPDeepLinearCriticalExponents.modeFraction L s (u T) i = 1 ∧ ∀ t ∈ Set.Ico 0 T, SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i < 1) ∧ (∀ (i j : Fin r), s i = s j → τ i = τ j) ∧ (p < 2 * ↑L → ∀ (i j : Fin r), s j < s i → τ i < τ j) ∧ (p = 2 * ↑L → ∀ (i j : Fin r), τ i = τ j) ∧ (2 * ↑L < p → ∀ (i j : Fin r), s j < s i → τ j < τ i)",
+      "statement_sha256": "54f7a10b793c2f8ba4b363286b81a8715253b648f31561400e602b3e0ed4a35e",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), (↑L : NNReal) < p → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → IntervalIntegrable (SchattenPDeepLinearCriticalExponents.clockRate L (↑p : ℝ)) MeasureTheory.volume 0 1 ∧ (∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u → ∃ (S : ℝ → ℝ), S 0 = 0 ∧ StrictMonoOn S (Set.Ici 0) ∧ ∀ (i : Fin r) (t : ℝ), 0 ≤ t → (∀ t' ∈ Set.Ico 0 t, SchattenPDeepLinearCriticalExponents.modeFraction L s (u t') i < 1) → |SchattenPDeepLinearCriticalExponents.modeClock L (↑p : ℝ) (SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i) - s i ^ SchattenPDeepLinearCriticalExponents.orderExponent L (↑p : ℝ) * S t| ≤ η) ∧ ∃ (τ : Fin r → ℝ), (∀ (i : Fin r), 0 < τ i) ∧ (∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u → ∀ (i : Fin r), ∃ (T : ℝ), 0 ≤ T ∧ |T - τ i| ≤ η ∧ SchattenPDeepLinearCriticalExponents.modeFraction L s (u T) i = 1 ∧ ∀ t ∈ Set.Ico 0 T, SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i < 1) ∧ (∀ (i j : Fin r), s i = s j → τ i = τ j) ∧ (p < 2 * (↑L : NNReal) → ∀ (i j : Fin r), s j < s i → τ i < τ j) ∧ (p = 2 * (↑L : NNReal) → ∀ (i j : Fin r), τ i = τ j) ∧ (2 * (↑L : NNReal) < p → ∀ (i j : Fin r), s j < s i → τ j < τ i)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), 1 < p → p < ↑L → ∀ (j : Fin r), (∃ (D : Set (Fin L → Fin r → ℝ)), IsOpen D ∧ D.Nonempty ∧ ∀ w ∈ D, (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten (↑p) (Matrix.of (SchattenPDeepLinearCriticalExponents.diagLayers Q w l)) < 1) ∧ (∃ (v : ℝ → Fin L → Fin r → ℝ), (SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.diagLayers Q (v t)) ∧ v 0 = w) ∧ ∀ (v : ℝ → Fin L → Fin r → ℝ), (SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.diagLayers Q (v t)) → v 0 = w → Filter.Tendsto (fun (t : ℝ) => t⁻¹ • SchattenPDeepLinearCriticalExponents.diagLayers Q (v t)) Filter.atTop (nhds (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => Pi.single j 1))) ∧ (s j < s ⟨0, hr⟩ → ¬SchattenPDeepLinearCriticalExponents.IsStableDirection (↑p) M {SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => Pi.single j 1})",
+      "statement_sha256": "de1e6b8f771f5175ab0da9de2360e9f62b64ebac1d2ca32360894d561266acf3",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), 1 < p → p < (↑L : NNReal) → ∀ (j : Fin r), (∃ (D : Set (Fin L → Fin r → ℝ)), IsOpen D ∧ D.Nonempty ∧ ∀ w ∈ D, (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten (↑p : ENNReal) ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (SchattenPDeepLinearCriticalExponents.diagLayers Q w l)) < 1) ∧ (∃ (v : ℝ → Fin L → Fin r → ℝ), (SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.diagLayers Q (v t)) ∧ v 0 = w) ∧ ∀ (v : ℝ → Fin L → Fin r → ℝ), (SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M fun (t : ℝ) => SchattenPDeepLinearCriticalExponents.diagLayers Q (v t)) → v 0 = w → Filter.Tendsto (fun (t : ℝ) => t⁻¹ • SchattenPDeepLinearCriticalExponents.diagLayers Q (v t)) Filter.atTop (nhds (SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => Pi.single j 1))) ∧ (s j < s ⟨0, hr⟩ → ¬SchattenPDeepLinearCriticalExponents.IsStableDirection (↑p : ENNReal) M {SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => Pi.single j 1})"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal",
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), 1 < p → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ∀ (j : Fin r), ((p < ↑L ∧ ∀ (i : Fin r), i ≠ j → s j ^ (-(1 / (↑p - 1))) * w j ^ (-((↑L - ↑p) / (↑p - 1))) < s i ^ (-(1 / (↑p - 1))) * w i ^ (-((↑L - ↑p) / (↑p - 1)))) ∨ p = ↑L ∧ ∀ (i : Fin r), i ≠ j → s i < s j) → ∀ θ ∈ Set.Ioo 0 1, ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u → (∃ (t : ℝ), 0 ≤ t ∧ SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) j = θ) ∧ ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) j = θ → ∀ (i : Fin r), i ≠ j → |SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i| ≤ η",
+      "statement_sha256": "821853a840bbbcbe0f6d0d2ab5c3831d0c973c5e056d10b453accb7cf227bda4",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), 1 < p → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ∀ (j : Fin r), ((p < (↑L : NNReal) ∧ ∀ (i : Fin r), i ≠ j → s j ^ (-(1 / ((↑p : ℝ) - 1))) * w j ^ (-(((↑L : ℝ) - (↑p : ℝ)) / ((↑p : ℝ) - 1))) < s i ^ (-(1 / ((↑p : ℝ) - 1))) * w i ^ (-(((↑L : ℝ) - (↑p : ℝ)) / ((↑p : ℝ) - 1)))) ∨ p = (↑L : NNReal) ∧ ∀ (i : Fin r), i ≠ j → s i < s j) → ∀ θ ∈ Set.Ioo 0 1, ∀ η > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (u : ℝ → Fin r → ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u → (∃ (t : ℝ), 0 ≤ t ∧ SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) j = θ) ∧ ∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) j = θ → ∀ (i : Fin r), i ≠ j → |SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i| ≤ η"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 1 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → s ⟨1, hr⟩ < s ⟨0, ⋯⟩ → ∀ (p : NNReal), 1 < p → ∀ (e : (k : Fin (L + 1)) → Fin (h k) → ℝ), (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → e k ⬝ᵥ e k = 1) → ∀ (ξ₀ η₀ β₀ : ℝ), 0 < ξ₀ → 0 < η₀ → 0 < β₀ → ∀ (form : ℝ → ℝ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h), form = SchattenPDeepLinearCriticalExponents.twoModeLayers (fun (i : Fin (h (Fin.last L))) => U i ⟨1, hr⟩) (fun (i : Fin (h (Fin.last L))) => U i ⟨0, ⋯⟩) (fun (i : Fin (h 0)) => V i ⟨1, hr⟩) (fun (i : Fin (h 0)) => V i ⟨0, ⋯⟩) e → ∀ (a : ℝ), a = s ⟨0, ⋯⟩ / s ⟨1, hr⟩ → (∃ (ξ : ℝ → ℝ) (η : ℝ → ℝ) (β : ℝ → ℝ) (C : ℝ), ξ 0 = ξ₀ ∧ η 0 = η₀ ∧ β 0 = β₀ ∧ 0 < C ∧ (SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M fun (t : ℝ) => form (ξ t) (η t) (β t)) ∧ ∀ (t : ℝ), 0 ≤ t → 0 < ξ t ∧ 0 < η t ∧ 0 < β t ∧ η t = C * ξ t ^ a ∧ η t / ξ t = C * ξ t ^ (a - 1) ∧ (∀ (κ : ℝ), η t / ξ t ≤ κ → C * (ξ₀ + t / √(1 + (κ * a) ^ 2)) ^ (a - 1) ≤ η t / ξ t ∧ η t / ξ t ≤ C * (ξ₀ + t) ^ (a - 1)) ∧ (SchattenPDeepLinearCriticalExponents.net (form (ξ t) (η t) (β t))).rank = 1) ∧ (↑L < p → 3 ≤ r → (∀ (k : Fin (L + 1)), r ≤ h k) → ∃ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p) M W ∧ W 0 = form ξ₀ η₀ β₀ ∧ ∀ (t : ℝ), 0 < t → (SchattenPDeepLinearCriticalExponents.net (W t)).rank = 2)",
+      "statement_sha256": "28fdbb6d8962d96cf44c72c78da234f7b5ab78345f55dc9148c2cf432f4128d4",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 1 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → s ⟨1, hr⟩ < s ⟨0, ⋯⟩ → ∀ (p : NNReal), 1 < p → ∀ (e : (k : Fin (L + 1)) → Fin (h k) → ℝ), (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → e k ⬝ᵥ e k = 1) → ∀ (ξ₀ η₀ β₀ : ℝ), 0 < ξ₀ → 0 < η₀ → 0 < β₀ → ∀ (form : ℝ → ℝ → ℝ → SchattenPDeepLinearCriticalExponents.Layers h), form = SchattenPDeepLinearCriticalExponents.twoModeLayers (fun (i : Fin (h (Fin.last L))) => U i ⟨1, hr⟩) (fun (i : Fin (h (Fin.last L))) => U i ⟨0, ⋯⟩) (fun (i : Fin (h 0)) => V i ⟨1, hr⟩) (fun (i : Fin (h 0)) => V i ⟨0, ⋯⟩) e → ∀ (a : ℝ), a = s ⟨0, ⋯⟩ / s ⟨1, hr⟩ → (∃ (ξ : ℝ → ℝ) (η : ℝ → ℝ) (β : ℝ → ℝ) (C : ℝ), ξ 0 = ξ₀ ∧ η 0 = η₀ ∧ β 0 = β₀ ∧ 0 < C ∧ (SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M fun (t : ℝ) => form (ξ t) (η t) (β t)) ∧ ∀ (t : ℝ), 0 ≤ t → 0 < ξ t ∧ 0 < η t ∧ 0 < β t ∧ η t = C * ξ t ^ a ∧ η t / ξ t = C * ξ t ^ (a - 1) ∧ (∀ (κ : ℝ), η t / ξ t ≤ κ → C * (ξ₀ + t / √(1 + (κ * a) ^ 2)) ^ (a - 1) ≤ η t / ξ t ∧ η t / ξ t ≤ C * (ξ₀ + t) ^ (a - 1)) ∧ (SchattenPDeepLinearCriticalExponents.net (form (ξ t) (η t) (β t))).rank = 1) ∧ ((↑L : NNReal) < p → 3 ≤ r → (∀ (k : Fin (L + 1)), r ≤ h k) → ∃ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow (↑p : ENNReal) M W ∧ W 0 = form ξ₀ η₀ β₀ ∧ ∀ (t : ℝ), 0 < t → (SchattenPDeepLinearCriticalExponents.net (W t)).rank = 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.schatten_time_optimal",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (p : NNReal), 1 < p → ∀ (ε : ℝ), 0 ≤ ε → ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsPath W → SchattenPDeepLinearCriticalExponents.HasUnitSpeed (↑p) W → (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten (↑p) (Matrix.of (W 0 l)) ≤ ε) → ∀ (T : ℝ), 0 ≤ T → SchattenPDeepLinearCriticalExponents.net (W T) = M → SchattenPDeepLinearCriticalExponents.speedLimit L (↑p) M - ε ≤ T) ∧ (∀ (p : NNReal), 1 < p → (SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p) M = 1 ↔ p = 2 * ↑L ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j)) ∧ (∀ (p : NNReal), p = 2 * ↑L → L = 2 ∨ M.rank = 1 → ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart (↑p) Wbar → SchattenPDeepLinearCriticalExponents.FollowsLine (↑p) M Wbar) ∧ ∀ (p : NNReal), p = 2 * ↑L → ∃ (O : Set (SchattenPDeepLinearCriticalExponents.Layers h)), IsOpen O ∧ O.Nonempty ∧ ∀ Wbar ∈ O, SchattenPDeepLinearCriticalExponents.UnitStart (↑p) Wbar ∧ SchattenPDeepLinearCriticalExponents.FollowsLine (↑p) M Wbar",
+      "statement_sha256": "cb7421fcd70fd367ef69a3a691d17e4cba61698dd45385b3715fffe633742dad",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (p : NNReal), 1 < p → ∀ (ε : ℝ), 0 ≤ ε → ∀ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsPath W → SchattenPDeepLinearCriticalExponents.HasUnitSpeed (↑p : ENNReal) W → (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten (↑p : ENNReal) ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W 0 l)) ≤ ε) → ∀ (T : ℝ), 0 ≤ T → SchattenPDeepLinearCriticalExponents.net (W T) = M → SchattenPDeepLinearCriticalExponents.speedLimit L (↑p : ENNReal) M - ε ≤ T) ∧ (∀ (p : NNReal), 1 < p → (SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p : ENNReal) M = 1 ↔ p = 2 * (↑L : NNReal) ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j)) ∧ (∀ (p : NNReal), p = 2 * (↑L : NNReal) → L = 2 ∨ M.rank = 1 → ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart (↑p : ENNReal) Wbar → SchattenPDeepLinearCriticalExponents.FollowsLine (↑p : ENNReal) M Wbar) ∧ ∀ (p : NNReal), p = 2 * (↑L : NNReal) → ∃ (O : Set (SchattenPDeepLinearCriticalExponents.Layers h)), IsOpen O ∧ O.Nonempty ∧ ∀ Wbar ∈ O, SchattenPDeepLinearCriticalExponents.UnitStart (↑p : ENNReal) Wbar ∧ SchattenPDeepLinearCriticalExponents.FollowsLine (↑p : ENNReal) M Wbar"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.solutions_exist",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : ENNReal), 1 < p → ∀ (W₀ : SchattenPDeepLinearCriticalExponents.Layers h), (∃ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.Flow p M W ∧ W 0 = W₀) ∧ ∃ (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.EarlyFlow p M W ∧ W 0 = W₀",
+      "statement_sha256": "a77207a299505a3a350d0350a2f0f9fbb1004b5b0b953cefdaf70f6097a7919e"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ENNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.speed_limit",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : ENNReal), 1 < p → ∀ (ε : ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsPath W → SchattenPDeepLinearCriticalExponents.HasUnitSpeed p W → (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p (Matrix.of (W 0 l)) ≤ ε) → (∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.schatten (p / ↑L) (SchattenPDeepLinearCriticalExponents.net (W t)) ≤ (ε + t) ^ L) ∧ (∀ (T : ℝ), 0 ≤ T → SchattenPDeepLinearCriticalExponents.net (W T) = M → SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε ≤ T) ∧ (p = 2 * ↑L → ∀ (t : ℝ), 0 ≤ t → max 0 (SchattenPDeepLinearCriticalExponents.schatten 2 M - (ε + t) ^ L) ^ 2 / 2 ≤ SchattenPDeepLinearCriticalExponents.loss M (W t))",
+      "statement_sha256": "e0b6fda08de89c062b8939ea0e27477fc9cb0a3b11e6fc834dda35a7ef096a59",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : ENNReal), 1 < p → ∀ (ε : ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsPath W → SchattenPDeepLinearCriticalExponents.HasUnitSpeed p W → (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten p ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W 0 l)) ≤ ε) → (∀ (t : ℝ), 0 ≤ t → SchattenPDeepLinearCriticalExponents.schatten (p / (↑L : ENNReal)) (SchattenPDeepLinearCriticalExponents.net (W t)) ≤ (ε + t) ^ L) ∧ (∀ (T : ℝ), 0 ≤ T → SchattenPDeepLinearCriticalExponents.net (W T) = M → SchattenPDeepLinearCriticalExponents.speedLimit L p M - ε ≤ T) ∧ (p = 2 * (↑L : ENNReal) → ∀ (t : ℝ), 0 ≤ t → max 0 (SchattenPDeepLinearCriticalExponents.schatten 2 M - (ε + t) ^ L) ^ 2 / 2 ≤ SchattenPDeepLinearCriticalExponents.loss M (W t))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (p : ENNReal), 1 ≤ p → ∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart p Wbar → 1 ≤ SchattenPDeepLinearCriticalExponents.startRatio p M Wbar) ∧ (∀ (p : NNReal), 1 < p → (⨅ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), ⨅ (_ : SchattenPDeepLinearCriticalExponents.UnitStart (↑p) Wbar), SchattenPDeepLinearCriticalExponents.startRatio (↑p) M Wbar = 1 ↔ p = 2 * ↑L ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j)) ∧ (∀ (p : NNReal), 1 < p → (p = 2 * ↑L ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart (↑p) Wbar ∧ SchattenPDeepLinearCriticalExponents.startRatio (↑p) M Wbar = 1) ∧ ∀ (p : NNReal), 1 < p → p ≠ 2 * ↑L → (∃ (i : ℕ) (j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M i ≠ SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (c : ℝ), 1 < c ∧ ∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart (↑p) Wbar → ENNReal.ofReal c ≤ SchattenPDeepLinearCriticalExponents.startRatio (↑p) M Wbar",
+      "statement_sha256": "2f57f986c67fbcd16ac9fafa70e688d63b12434e34909f0df59de32828148c63",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (p : ENNReal), 1 ≤ p → ∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart p Wbar → 1 ≤ SchattenPDeepLinearCriticalExponents.startRatio p M Wbar) ∧ (∀ (p : NNReal), 1 < p → (⨅ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), ⨅ (_ : SchattenPDeepLinearCriticalExponents.UnitStart (↑p : ENNReal) Wbar), SchattenPDeepLinearCriticalExponents.startRatio (↑p : ENNReal) M Wbar = 1 ↔ p = 2 * (↑L : NNReal) ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j)) ∧ (∀ (p : NNReal), 1 < p → (p = 2 * (↑L : NNReal) ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart (↑p : ENNReal) Wbar ∧ SchattenPDeepLinearCriticalExponents.startRatio (↑p : ENNReal) M Wbar = 1) ∧ ∀ (p : NNReal), 1 < p → p ≠ 2 * (↑L : NNReal) → (∃ (i : ℕ) (j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M i ≠ SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (c : ℝ), 1 < c ∧ ∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart (↑p : ENNReal) Wbar → ENNReal.ofReal c ≤ SchattenPDeepLinearCriticalExponents.startRatio (↑p : ENNReal) M Wbar"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.speed_limit_attained_iff",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (p : ENNReal), 1 < p → 1 ≤ SchattenPDeepLinearCriticalExponents.attainmentRatio p M) ∧ (∀ (p : NNReal), 1 < p → (SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p) M = 1 ↔ p = 2 * ↑L ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j)) ∧ (∀ (p : NNReal), 1 < p → p ≠ 2 * ↑L → (∃ (i : ℕ) (j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M i ≠ SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (c : ℝ), 1 < c ∧ ENNReal.ofReal c ≤ SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p) M ∧ ∀ (g : Fin (L + 1) → ℕ) (e₀ : g 0 = h 0) (eL : g (Fin.last L) = h (Fin.last L)), ENNReal.ofReal c ≤ SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p) (M.submatrix (Fin.cast eL) (Fin.cast e₀))) ∧ SchattenPDeepLinearCriticalExponents.attainmentRatio ⊤ M = 1",
+      "statement_sha256": "8d7b6b841cba716f09f7c3d2c70154071d5c5e18f77af819c136cc0c26b728e1",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (p : ENNReal), 1 < p → 1 ≤ SchattenPDeepLinearCriticalExponents.attainmentRatio p M) ∧ (∀ (p : NNReal), 1 < p → (SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p : ENNReal) M = 1 ↔ p = 2 * (↑L : NNReal) ∨ ∀ (i j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 → SchattenPDeepLinearCriticalExponents.sval M i = SchattenPDeepLinearCriticalExponents.sval M j)) ∧ (∀ (p : NNReal), 1 < p → p ≠ 2 * (↑L : NNReal) → (∃ (i : ℕ) (j : ℕ), SchattenPDeepLinearCriticalExponents.sval M i ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M j ≠ 0 ∧ SchattenPDeepLinearCriticalExponents.sval M i ≠ SchattenPDeepLinearCriticalExponents.sval M j) → ∃ (c : ℝ), 1 < c ∧ ENNReal.ofReal c ≤ SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p : ENNReal) M ∧ ∀ (g : Fin (L + 1) → ℕ) (e₀ : g 0 = h 0) (eL : g (Fin.last L) = h (Fin.last L)), ENNReal.ofReal c ≤ SchattenPDeepLinearCriticalExponents.attainmentRatio (↑p : ENNReal) (M.submatrix (Fin.cast eL) (Fin.cast e₀))) ∧ SchattenPDeepLinearCriticalExponents.attainmentRatio ⊤ M = 1"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+      "statement": "∀ {m n k : ℕ}, 0 < k → ∀ (p : NNReal), 1 < p → ∀ (A : Matrix (Fin m) (Fin k) ℝ) (g : Fin k → ℝ) (B : Matrix (Fin n) (Fin k) ℝ), A.transpose * A = 1 → B.transpose * B = 1 → (∀ (i : Fin k), 0 < g i) → ∀ (X : Matrix (Fin m) (Fin n) ℝ), (SchattenPDeepLinearCriticalExponents.schatten (↑p) X ≤ 1 ∧ ∀ (Y : Matrix (Fin m) (Fin n) ℝ), SchattenPDeepLinearCriticalExponents.schatten (↑p) Y ≤ 1 → SchattenPDeepLinearCriticalExponents.frob (A * Matrix.diagonal g * B.transpose) Y ≤ SchattenPDeepLinearCriticalExponents.frob (A * Matrix.diagonal g * B.transpose) X) ↔ X = ((∑ i : Fin k, g i ^ (↑p / (↑p - 1))) ^ (1 / ↑p))⁻¹ • ((A * Matrix.diagonal fun (i : Fin k) => g i ^ (1 / (↑p - 1))) * B.transpose)",
+      "statement_sha256": "99695743db4a09ff3186a4ac6749febf48d236528af9eac0384bc1bf9263e03f",
+      "statement_typed": "∀ {m n k : ℕ}, 0 < k → ∀ (p : NNReal), 1 < p → ∀ (A : Matrix (Fin m) (Fin k) ℝ) (g : Fin k → ℝ) (B : Matrix (Fin n) (Fin k) ℝ), A.transpose * A = 1 → B.transpose * B = 1 → (∀ (i : Fin k), 0 < g i) → ∀ (X : Matrix (Fin m) (Fin n) ℝ), (SchattenPDeepLinearCriticalExponents.schatten (↑p : ENNReal) X ≤ 1 ∧ ∀ (Y : Matrix (Fin m) (Fin n) ℝ), SchattenPDeepLinearCriticalExponents.schatten (↑p : ENNReal) Y ≤ 1 → SchattenPDeepLinearCriticalExponents.frob (A * Matrix.diagonal g * B.transpose) Y ≤ SchattenPDeepLinearCriticalExponents.frob (A * Matrix.diagonal g * B.transpose) X) ↔ X = ((∑ i : Fin k, g i ^ ((↑p : ℝ) / ((↑p : ℝ) - 1))) ^ (1 / (↑p : ℝ)))⁻¹ • ((A * Matrix.diagonal fun (i : Fin k) => g i ^ (1 / ((↑p : ℝ) - 1))) * B.transpose)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.straight_line_almost_every",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → M.rank = 1 ∨ L = 2 → ∀ (p : NNReal), p = 2 * ↑L → (∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), Wbar ∈ SchattenPDeepLinearCriticalExponents.basin p M) ∧ ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.FollowsLine (↑p) M Wbar ∧ SchattenPDeepLinearCriticalExponents.LossFollowsLine (↑p) M Wbar",
+      "statement_sha256": "aaf7231aa28846552c8d69769ca7d072b4b5177cb189eb78d39270b51dc128b5",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → M.rank = 1 ∨ L = 2 → ∀ (p : NNReal), p = 2 * (↑L : NNReal) → (∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), Wbar ∈ SchattenPDeepLinearCriticalExponents.basin p M) ∧ ∀ᵐ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.FollowsLine (↑p : ENNReal) M Wbar ∧ SchattenPDeepLinearCriticalExponents.LossFollowsLine (↑p : ENNReal) M Wbar"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), p = 2 * ↑L → IsOpen (SchattenPDeepLinearCriticalExponents.basin p M) ∧ (SchattenPDeepLinearCriticalExponents.basin p M).Nonempty ∧ (∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), √(SchattenPDeepLinearCriticalExponents.schatten 2 M ^ 2 - s ⟨r - 1, ⋯⟩ ^ 2) < SchattenPDeepLinearCriticalExponents.align (↑p) M Wbar → Wbar ∈ SchattenPDeepLinearCriticalExponents.basin p M) ∧ ∀ Wbar ∈ SchattenPDeepLinearCriticalExponents.basin p M, SchattenPDeepLinearCriticalExponents.FollowsLine (↑p) M Wbar ∧ SchattenPDeepLinearCriticalExponents.LossFollowsLine (↑p) M Wbar",
+      "statement_sha256": "2182c45bae7f77267b933a511832e78f105ded3fb86cfaaf64e0c6fa1ecea2c4",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ} (hr : 0 < r) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → (∀ (k : Fin (L + 1)), r ≤ h k) → ∀ (p : NNReal), p = 2 * (↑L : NNReal) → IsOpen (SchattenPDeepLinearCriticalExponents.basin p M) ∧ (SchattenPDeepLinearCriticalExponents.basin p M).Nonempty ∧ (∀ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), √(SchattenPDeepLinearCriticalExponents.schatten 2 M ^ 2 - s ⟨r - 1, ⋯⟩ ^ 2) < SchattenPDeepLinearCriticalExponents.align (↑p : ENNReal) M Wbar → Wbar ∈ SchattenPDeepLinearCriticalExponents.basin p M) ∧ ∀ Wbar ∈ SchattenPDeepLinearCriticalExponents.basin p M, SchattenPDeepLinearCriticalExponents.FollowsLine (↑p : ENNReal) M Wbar ∧ SchattenPDeepLinearCriticalExponents.LossFollowsLine (↑p : ENNReal) M Wbar"
+    },
+    {
+      "name": "SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (ε : ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsPath W → SchattenPDeepLinearCriticalExponents.HasUnitSpeed 1 W → (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten 1 (Matrix.of (W 0 l)) ≤ ε) → ∀ (T : ℝ), 0 ≤ T → SchattenPDeepLinearCriticalExponents.net (W T) = M → SchattenPDeepLinearCriticalExponents.speedLimit L 1 M - ε ≤ T) ∧ SchattenPDeepLinearCriticalExponents.attainmentRatio 1 M = 1 ∧ ∃ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart 1 Wbar ∧ SchattenPDeepLinearCriticalExponents.startRatio 1 M Wbar = 1",
+      "statement_sha256": "06d8af86cb11da1bcb9035306a7429b0753a06ad665cf79ff52205554ddf9d4c",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), M.rank ≤ h k) → (∀ (ε : ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsPath W → SchattenPDeepLinearCriticalExponents.HasUnitSpeed 1 W → (∀ (l : Fin L), SchattenPDeepLinearCriticalExponents.schatten 1 ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W 0 l)) ≤ ε) → ∀ (T : ℝ), 0 ≤ T → SchattenPDeepLinearCriticalExponents.net (W T) = M → SchattenPDeepLinearCriticalExponents.speedLimit L 1 M - ε ≤ T) ∧ SchattenPDeepLinearCriticalExponents.attainmentRatio 1 M = 1 ∧ ∃ (Wbar : SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.UnitStart 1 Wbar ∧ SchattenPDeepLinearCriticalExponents.startRatio 1 M Wbar = 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "name": "SchattenPDeepLinearCriticalExponents.unique_before_completion",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), p = 2 * ↑L → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ∀ (ε : ℝ), 0 < ε → (∀ (i : Fin r), (ε * w i) ^ L < s i) → ∀ (u : ℝ → Fin r → ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p) M Q ε w u → SchattenPDeepLinearCriticalExponents.Flow (↑p) M W → (W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) → ∀ (T : ℝ), (∀ t ∈ Set.Ico 0 T, ∀ (i : Fin r), SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i < 1) → ∀ t ∈ Set.Icc 0 T, W t = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t",
+      "statement_sha256": "873fbb44051ef246e7f3f1c8813ee900825d6eaed95f3ccb44bfdebd5c19063e",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 0 < r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SchattenPDeepLinearCriticalExponents.IsAlignedFrame U V Q → ∀ (p : NNReal), p = 2 * (↑L : NNReal) → ∀ (w : Fin r → ℝ), (∀ (i : Fin r), 0 < w i) → ∀ (ε : ℝ), 0 < ε → (∀ (i : Fin r), (ε * w i) ^ L < s i) → ∀ (u : ℝ → Fin r → ℝ) (W : ℝ → SchattenPDeepLinearCriticalExponents.Layers h), SchattenPDeepLinearCriticalExponents.IsAlignedSolution (↑p : ENNReal) M Q ε w u → SchattenPDeepLinearCriticalExponents.Flow (↑p : ENNReal) M W → (W 0 = ε • SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => w) → ∀ (T : ℝ), (∀ t ∈ Set.Ico 0 T, ∀ (i : Fin r), SchattenPDeepLinearCriticalExponents.modeFraction L s (u t) i < 1) → ∀ t ∈ Set.Icc 0 T, W t = SchattenPDeepLinearCriticalExponents.diagLayers Q fun (x : Fin L) => u t"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SchattenPDeepLinearCriticalExponents.schatten_time_optimal",
+    "SchattenPDeepLinearCriticalExponents.speed_limit",
+    "SchattenPDeepLinearCriticalExponents.speed_limit_attained_iff",
+    "SchattenPDeepLinearCriticalExponents.steepest_direction_unique",
+    "SchattenPDeepLinearCriticalExponents.solutions_exist",
+    "SchattenPDeepLinearCriticalExponents.early_flow_is_limit",
+    "SchattenPDeepLinearCriticalExponents.aligned_solution",
+    "SchattenPDeepLinearCriticalExponents.certificate",
+    "SchattenPDeepLinearCriticalExponents.straight_line_on_basin",
+    "SchattenPDeepLinearCriticalExponents.straight_line_almost_every",
+    "SchattenPDeepLinearCriticalExponents.exact_rate",
+    "SchattenPDeepLinearCriticalExponents.unique_before_completion",
+    "SchattenPDeepLinearCriticalExponents.early_alignment_positive",
+    "SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends",
+    "SchattenPDeepLinearCriticalExponents.early_alignment_monotone",
+    "SchattenPDeepLinearCriticalExponents.critical_set_description",
+    "SchattenPDeepLinearCriticalExponents.critical_set_description_at_depth",
+    "SchattenPDeepLinearCriticalExponents.alignment_maximum",
+    "SchattenPDeepLinearCriticalExponents.critical_set_stability",
+    "SchattenPDeepLinearCriticalExponents.maximiser_products",
+    "SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every",
+    "SchattenPDeepLinearCriticalExponents.modes_complete_in_order",
+    "SchattenPDeepLinearCriticalExponents.modes_one_at_a_time",
+    "SchattenPDeepLinearCriticalExponents.modes_diagonal_starts",
+    "SchattenPDeepLinearCriticalExponents.modes_rank_one_family",
+    "SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start",
+    "SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit",
+    "SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

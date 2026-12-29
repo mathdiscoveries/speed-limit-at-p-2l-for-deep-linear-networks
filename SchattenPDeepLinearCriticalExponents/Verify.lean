@@ -1,0 +1,1307 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import SchattenPDeepLinearCriticalExponents
+
+/-!
+# Axioms
+
+This file prints the axioms of each declaration explicitly listed below.
+-/
+
+/-! ## Compared theorems -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_time_optimal
+#print axioms SchattenPDeepLinearCriticalExponents.speed_limit
+#print axioms SchattenPDeepLinearCriticalExponents.speed_limit_attained_iff
+#print axioms SchattenPDeepLinearCriticalExponents.steepest_direction_unique
+#print axioms SchattenPDeepLinearCriticalExponents.solutions_exist
+#print axioms SchattenPDeepLinearCriticalExponents.early_flow_is_limit
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_solution
+#print axioms SchattenPDeepLinearCriticalExponents.certificate
+#print axioms SchattenPDeepLinearCriticalExponents.straight_line_on_basin
+#print axioms SchattenPDeepLinearCriticalExponents.straight_line_almost_every
+#print axioms SchattenPDeepLinearCriticalExponents.exact_rate
+#print axioms SchattenPDeepLinearCriticalExponents.unique_before_completion
+#print axioms SchattenPDeepLinearCriticalExponents.early_alignment_positive
+#print axioms SchattenPDeepLinearCriticalExponents.early_negative_alignment_ends
+#print axioms SchattenPDeepLinearCriticalExponents.early_alignment_monotone
+#print axioms SchattenPDeepLinearCriticalExponents.critical_set_description
+#print axioms SchattenPDeepLinearCriticalExponents.critical_set_description_at_depth
+#print axioms SchattenPDeepLinearCriticalExponents.alignment_maximum
+#print axioms SchattenPDeepLinearCriticalExponents.critical_set_stability
+#print axioms SchattenPDeepLinearCriticalExponents.maximiser_products
+#print axioms SchattenPDeepLinearCriticalExponents.early_full_rank_almost_every
+#print axioms SchattenPDeepLinearCriticalExponents.modes_complete_in_order
+#print axioms SchattenPDeepLinearCriticalExponents.modes_one_at_a_time
+#print axioms SchattenPDeepLinearCriticalExponents.modes_diagonal_starts
+#print axioms SchattenPDeepLinearCriticalExponents.modes_rank_one_family
+#print axioms SchattenPDeepLinearCriticalExponents.speed_limit_attained_from_fixed_start
+#print axioms SchattenPDeepLinearCriticalExponents.trace_norm_attains_speed_limit
+#print axioms SchattenPDeepLinearCriticalExponents.attained_at_exact_unit_speed
+
+/-! ## AffineIntegrable -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_npow
+#print axioms SchattenPDeepLinearCriticalExponents.npow_zero
+#print axioms SchattenPDeepLinearCriticalExponents.npow_ne_top
+#print axioms SchattenPDeepLinearCriticalExponents.npow_mul
+#print axioms SchattenPDeepLinearCriticalExponents.npow_eq
+#print axioms SchattenPDeepLinearCriticalExponents.lintegral_npow_shift
+#print axioms SchattenPDeepLinearCriticalExponents.lintegral_npow_fin
+#print axioms SchattenPDeepLinearCriticalExponents.haar_pi
+#print axioms SchattenPDeepLinearCriticalExponents.haar_layers
+#print axioms SchattenPDeepLinearCriticalExponents.lintegral_npow_layers
+
+/-! ## AlignMax -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.IsCompactSVD.sval_eq
+#print axioms SchattenPDeepLinearCriticalExponents.rank_dec
+#print axioms SchattenPDeepLinearCriticalExponents.IsCompactSVD.rank_eq
+#print axioms SchattenPDeepLinearCriticalExponents.IsCompactSVD.alignMax_eq
+#print axioms SchattenPDeepLinearCriticalExponents.exists_singular_frame
+#print axioms SchattenPDeepLinearCriticalExponents.sum_le_rpow_sum
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_shallow
+#print axioms SchattenPDeepLinearCriticalExponents.one_lt_div_nat
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_div_nat
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_deep
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_jmax
+#print axioms SchattenPDeepLinearCriticalExponents.jmax_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.align_le_jmax
+#print axioms SchattenPDeepLinearCriticalExponents.exists_critical_jmax
+#print axioms SchattenPDeepLinearCriticalExponents.maxCriticalSet_eq
+#print axioms SchattenPDeepLinearCriticalExponents.jmax_pos
+#print axioms SchattenPDeepLinearCriticalExponents.max_iff
+
+/-! ## Aligned -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frame_of_aligned
+#print axioms SchattenPDeepLinearCriticalExponents.dec_steepest
+#print axioms SchattenPDeepLinearCriticalExponents.diag_ascent
+#print axioms SchattenPDeepLinearCriticalExponents.exists_aligned
+
+/-! ## AlignedODE -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.ph_of_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.mul_ph_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.nrm_pos
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_dec_signed
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_ode
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_isAC
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.pow
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_defect
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_bounds
+
+/-! ## AlignedUnique -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.gam_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.ph_gam
+#print axioms SchattenPDeepLinearCriticalExponents.nrm_inv_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.nrm_inv_eq
+#print axioms SchattenPDeepLinearCriticalExponents.field_onesided
+#print axioms SchattenPDeepLinearCriticalExponents.gam_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_unique
+
+/-! ## AlignmentPositive -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_entryAffine
+#print axioms SchattenPDeepLinearCriticalExponents.ae_ne_zero
+#print axioms SchattenPDeepLinearCriticalExponents.exists_good_family
+#print axioms SchattenPDeepLinearCriticalExponents.exists_aligned_frame
+#print axioms SchattenPDeepLinearCriticalExponents.frob_frame_pos
+#print axioms SchattenPDeepLinearCriticalExponents.exists_exponent
+#print axioms SchattenPDeepLinearCriticalExponents.grad_ne_zero_of_frob
+#print axioms SchattenPDeepLinearCriticalExponents.rate_pos_iff
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.frob_sub
+#print axioms SchattenPDeepLinearCriticalExponents.double_zero
+
+/-! ## AlmostEvery -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.max_or_low
+#print axioms SchattenPDeepLinearCriticalExponents.early_max_two
+#print axioms SchattenPDeepLinearCriticalExponents.early_max_ae
+
+/-! ## Basin -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.two_L_facts
+#print axioms SchattenPDeepLinearCriticalExponents.alignMax_two
+#print axioms SchattenPDeepLinearCriticalExponents.jmax_two
+#print axioms SchattenPDeepLinearCriticalExponents.IsCompactSVD.sq_eq
+#print axioms SchattenPDeepLinearCriticalExponents.IsCompactSVD.ne_zero
+#print axioms SchattenPDeepLinearCriticalExponents.gap_two
+#print axioms SchattenPDeepLinearCriticalExponents.basin_time
+#print axioms SchattenPDeepLinearCriticalExponents.basin_uniform
+#print axioms SchattenPDeepLinearCriticalExponents.certificate_all
+#print axioms SchattenPDeepLinearCriticalExponents.min_div_mul
+#print axioms SchattenPDeepLinearCriticalExponents.clip_pow
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_two_sub_smul
+#print axioms SchattenPDeepLinearCriticalExponents.growthBound_bounds
+#print axioms SchattenPDeepLinearCriticalExponents.net_le_early
+#print axioms SchattenPDeepLinearCriticalExponents.followsLine_of_mem_basin
+#print axioms SchattenPDeepLinearCriticalExponents.FollowsLine.loss
+#print axioms SchattenPDeepLinearCriticalExponents.isOpen_basin
+
+/-! ## BlockChain -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.blk_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.perp_mul
+#print axioms SchattenPDeepLinearCriticalExponents.blk_mul
+#print axioms SchattenPDeepLinearCriticalExponents.lay_blockW
+#print axioms SchattenPDeepLinearCriticalExponents.pre_blk
+#print axioms SchattenPDeepLinearCriticalExponents.suf_blk
+#print axioms SchattenPDeepLinearCriticalExponents.carries_left
+#print axioms SchattenPDeepLinearCriticalExponents.carries_right
+#print axioms SchattenPDeepLinearCriticalExponents.grad_blk
+#print axioms SchattenPDeepLinearCriticalExponents.range_unit
+#print axioms SchattenPDeepLinearCriticalExponents.mul_single_col
+#print axioms SchattenPDeepLinearCriticalExponents.block_factor
+
+/-! ## BlockFlow -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.coef_blk
+#print axioms SchattenPDeepLinearCriticalExponents.dco_blockW
+#print axioms SchattenPDeepLinearCriticalExponents.frob_vec
+#print axioms SchattenPDeepLinearCriticalExponents.two_block_steepest
+#print axioms SchattenPDeepLinearCriticalExponents.block_direction
+#print axioms SchattenPDeepLinearCriticalExponents.exists_block_flow
+#print axioms SchattenPDeepLinearCriticalExponents.block_velocity
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_dco
+#print axioms SchattenPDeepLinearCriticalExponents.first_block_mono
+#print axioms SchattenPDeepLinearCriticalExponents.block_lower
+
+/-! ## BlockGrad -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.lay_conjL
+#print axioms SchattenPDeepLinearCriticalExponents.pre_conjL
+#print axioms SchattenPDeepLinearCriticalExponents.suf_conjL
+#print axioms SchattenPDeepLinearCriticalExponents.grad_conjL
+#print axioms SchattenPDeepLinearCriticalExponents.cop_eq
+#print axioms SchattenPDeepLinearCriticalExponents.cop_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.frame_cop
+#print axioms SchattenPDeepLinearCriticalExponents.cop_mul_self
+#print axioms SchattenPDeepLinearCriticalExponents.comm_of_conj
+#print axioms SchattenPDeepLinearCriticalExponents.pre_cop
+#print axioms SchattenPDeepLinearCriticalExponents.suf_cop
+#print axioms SchattenPDeepLinearCriticalExponents.grad_block
+
+/-! ## Certificate -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_self_eq_sq
+#print axioms SchattenPDeepLinearCriticalExponents.grad_ne_zero_lay
+#print axioms SchattenPDeepLinearCriticalExponents.le_dnorm_grad
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.mono_pot
+#print axioms SchattenPDeepLinearCriticalExponents.growthBound_pos
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.net_le_growthBound
+#print axioms SchattenPDeepLinearCriticalExponents.contDiff_growthBound
+#print axioms SchattenPDeepLinearCriticalExponents.hasDerivAt_growthBound
+
+/-! ## Chain -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.net_eq_pre
+#print axioms SchattenPDeepLinearCriticalExponents.pre_zero
+#print axioms SchattenPDeepLinearCriticalExponents.pre_succ
+#print axioms SchattenPDeepLinearCriticalExponents.suf_last
+#print axioms SchattenPDeepLinearCriticalExponents.suf_castSucc
+#print axioms SchattenPDeepLinearCriticalExponents.suf_mul_pre
+#print axioms SchattenPDeepLinearCriticalExponents.net_eq_suf
+#print axioms SchattenPDeepLinearCriticalExponents.pre_congr
+#print axioms SchattenPDeepLinearCriticalExponents.suf_congr
+#print axioms SchattenPDeepLinearCriticalExponents.net_update
+#print axioms SchattenPDeepLinearCriticalExponents.layerPairing_eq
+#print axioms SchattenPDeepLinearCriticalExponents.frob_grad_lay
+#print axioms SchattenPDeepLinearCriticalExponents.isSteepest_iff
+
+/-! ## Clock -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.amp_pos
+#print axioms SchattenPDeepLinearCriticalExponents.gam_frac
+#print axioms SchattenPDeepLinearCriticalExponents.speed_const
+#print axioms SchattenPDeepLinearCriticalExponents.IsAlignedSolution.isFrac
+#print axioms SchattenPDeepLinearCriticalExponents.base_pos
+#print axioms SchattenPDeepLinearCriticalExponents.clockRate_pos
+#print axioms SchattenPDeepLinearCriticalExponents.continuousOn_clockRate
+#print axioms SchattenPDeepLinearCriticalExponents.IsClock.contDiffOn
+#print axioms SchattenPDeepLinearCriticalExponents.IsClock.strictMonoOn
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.mem
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.ac_clock
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.clock_deriv
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.clock_rel
+#print axioms SchattenPDeepLinearCriticalExponents.nfrac_le
+#print axioms SchattenPDeepLinearCriticalExponents.nfrac_pos
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.clock_growth'
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.clock_growth
+
+/-! ## Compression -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.mass_trans
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.mass_lift
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.mass_pad
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.mass_right
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.mass_le
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.norms
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.ident_self
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.ident_props
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.exists_map
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.lay_compress
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.pre_compress
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.suf_compress
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.cast_target
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.grad_compress
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.select
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.candidate
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.smooth
+#print axioms SchattenPDeepLinearCriticalExponents.Compression.recover
+
+/-! ## Coupling -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_comm
+#print axioms SchattenPDeepLinearCriticalExponents.frob_add_left
+#print axioms SchattenPDeepLinearCriticalExponents.frob_add_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_smul_left
+#print axioms SchattenPDeepLinearCriticalExponents.frob_smul_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_neg_left
+#print axioms SchattenPDeepLinearCriticalExponents.frob_neg_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_sub_left
+#print axioms SchattenPDeepLinearCriticalExponents.frob_sub_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_zero_left
+#print axioms SchattenPDeepLinearCriticalExponents.frob_zero_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_self_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.frob_self_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.frob_sub_self
+#print axioms SchattenPDeepLinearCriticalExponents.frob_mul_left
+#print axioms SchattenPDeepLinearCriticalExponents.frob_mul_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.frob_dec
+#print axioms SchattenPDeepLinearCriticalExponents.frob_dec_same
+#print axioms SchattenPDeepLinearCriticalExponents.bessel
+#print axioms SchattenPDeepLinearCriticalExponents.overlap_row
+#print axioms SchattenPDeepLinearCriticalExponents.overlap_col
+#print axioms SchattenPDeepLinearCriticalExponents.wpos_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.wneg_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.wpos_add_wneg
+#print axioms SchattenPDeepLinearCriticalExponents.frob_dec_weights
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.rowDefect_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.colDefect_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.sum_row
+#print axioms SchattenPDeepLinearCriticalExponents.sum_col
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.frob_sub
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.weight_le_one
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.frob_sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.dec_smul
+#print axioms SchattenPDeepLinearCriticalExponents.dec_add
+
+/-! ## CriticalSet -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.dec_one_frame
+#print axioms SchattenPDeepLinearCriticalExponents.diag_mul_inv
+#print axioms SchattenPDeepLinearCriticalExponents.exists_next_frame
+#print axioms SchattenPDeepLinearCriticalExponents.eq_smul_sfun_sdir_dec
+#print axioms SchattenPDeepLinearCriticalExponents.eq_smul_sfun_sdir
+#print axioms SchattenPDeepLinearCriticalExponents.mid_succ
+#print axioms SchattenPDeepLinearCriticalExponents.mid_castSucc
+#print axioms SchattenPDeepLinearCriticalExponents.critical_grad
+#print axioms SchattenPDeepLinearCriticalExponents.critical_step
+#print axioms SchattenPDeepLinearCriticalExponents.critical_diag
+#print axioms SchattenPDeepLinearCriticalExponents.diag_critical
+#print axioms SchattenPDeepLinearCriticalExponents.frame_index
+#print axioms SchattenPDeepLinearCriticalExponents.critical_weights
+
+/-! ## Curves -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.on
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.continuousOn
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.mul
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.ae_differentiableAt
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.sub_ge
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.neg
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.IsPath.entry
+#print axioms SchattenPDeepLinearCriticalExponents.isPath_of_lipschitz
+
+/-! ## Cutoff -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.nF_eq
+#print axioms SchattenPDeepLinearCriticalExponents.nF_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.nF_sq
+#print axioms SchattenPDeepLinearCriticalExponents.nF_add
+#print axioms SchattenPDeepLinearCriticalExponents.nF_sub
+#print axioms SchattenPDeepLinearCriticalExponents.nF_smul
+#print axioms SchattenPDeepLinearCriticalExponents.nF_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.nF_sub_comm
+#print axioms SchattenPDeepLinearCriticalExponents.nF_zero
+#print axioms SchattenPDeepLinearCriticalExponents.nF_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.abs_entry_le_nF
+#print axioms SchattenPDeepLinearCriticalExponents.nF_mul
+#print axioms SchattenPDeepLinearCriticalExponents.nF_orth
+#print axioms SchattenPDeepLinearCriticalExponents.nF_mul_diag
+#print axioms SchattenPDeepLinearCriticalExponents.le_nF_diag_mul
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.refl_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.refl_mul_frame
+#print axioms SchattenPDeepLinearCriticalExponents.frame_mul_refl
+#print axioms SchattenPDeepLinearCriticalExponents.refl_mul_self
+#print axioms SchattenPDeepLinearCriticalExponents.conj_dec
+#print axioms SchattenPDeepLinearCriticalExponents.orth_mul
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_conj
+#print axioms SchattenPDeepLinearCriticalExponents.small_vectors
+
+/-! ## DiagEarly -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.bootstrap
+#print axioms SchattenPDeepLinearCriticalExponents.diag_ode
+#print axioms SchattenPDeepLinearCriticalExponents.exists_diag
+#print axioms SchattenPDeepLinearCriticalExponents.dominant_entry
+#print axioms SchattenPDeepLinearCriticalExponents.region_ratio
+
+/-! ## DiagPath -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sg_mul_self
+#print axioms SchattenPDeepLinearCriticalExponents.sg_mul_abs
+#print axioms SchattenPDeepLinearCriticalExponents.dec_signed
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_dec_abs
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_dec_abs
+#print axioms SchattenPDeepLinearCriticalExponents.hasDerivAt_diagLayers
+#print axioms SchattenPDeepLinearCriticalExponents.velocity_diagLayers
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_diagLayers'
+#print axioms SchattenPDeepLinearCriticalExponents.diagLin_apply
+#print axioms SchattenPDeepLinearCriticalExponents.isPath_diagLayers
+#print axioms SchattenPDeepLinearCriticalExponents.diag_entry
+#print axioms SchattenPDeepLinearCriticalExponents.diagLayers_injective
+#print axioms SchattenPDeepLinearCriticalExponents.frame_res
+#print axioms SchattenPDeepLinearCriticalExponents.grad_res_diag
+#print axioms SchattenPDeepLinearCriticalExponents.ray_flow
+#print axioms SchattenPDeepLinearCriticalExponents.top_flow
+
+/-! ## DiagRegion -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.continuousOn_Ici
+#print axioms SchattenPDeepLinearCriticalExponents.region_constants
+#print axioms SchattenPDeepLinearCriticalExponents.region_flow
+
+/-! ## DiagonalStarts -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.width_of_frame
+#print axioms SchattenPDeepLinearCriticalExponents.single_critical
+#print axioms SchattenPDeepLinearCriticalExponents.not_stable_of_nearby
+#print axioms SchattenPDeepLinearCriticalExponents.region_rate
+
+/-! ## Duality -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_dec
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_top_dec
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_eq_schatten_one
+#print axioms SchattenPDeepLinearCriticalExponents.sval_le_dnorm
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_zero
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_pos
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_smul
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_spec
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_dnorm_and
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_dnorm
+#print axioms SchattenPDeepLinearCriticalExponents.eq_sdir
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_mul
+#print axioms SchattenPDeepLinearCriticalExponents.exists_norming
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_le_iff
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_add_le
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_add_le
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_neg
+
+/-! ## EarlyMonotone -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.align_eq
+#print axioms SchattenPDeepLinearCriticalExponents.prod_schatten_pos
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.prod_le_growthBound
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.ratio_le
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.frob_pos
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.align_le
+#print axioms SchattenPDeepLinearCriticalExponents.top_div_nat
+#print axioms SchattenPDeepLinearCriticalExponents.frob_net_le
+#print axioms SchattenPDeepLinearCriticalExponents.align_le_bound
+#print axioms SchattenPDeepLinearCriticalExponents.mem_criticalSet_iff
+#print axioms SchattenPDeepLinearCriticalExponents.criticalSet_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.criticalSet_align
+#print axioms SchattenPDeepLinearCriticalExponents.isCompactSVD_svd
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_pos_of_ne
+#print axioms SchattenPDeepLinearCriticalExponents.isCompact_of_bdd
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_f
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_schatten_lay
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_dnorm_grad
+#print axioms SchattenPDeepLinearCriticalExponents.continuousAt_align
+#print axioms SchattenPDeepLinearCriticalExponents.isCompact_criticalSet
+#print axioms SchattenPDeepLinearCriticalExponents.critical_of_const
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.exists_align_limit
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.direction_limit
+#print axioms SchattenPDeepLinearCriticalExponents.approaches_of_seq
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.approaches
+#print axioms SchattenPDeepLinearCriticalExponents.Approaches.mono
+
+/-! ## EarlyNegative -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.amgm
+#print axioms SchattenPDeepLinearCriticalExponents.pot_zero
+#print axioms SchattenPDeepLinearCriticalExponents.res_zero
+#print axioms SchattenPDeepLinearCriticalExponents.rate_zero
+#print axioms SchattenPDeepLinearCriticalExponents.rate_zero_ge
+
+/-! ## EarlyUnique -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.curve_zero_of_integrable
+#print axioms SchattenPDeepLinearCriticalExponents.early_grad_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.early_velocity
+#print axioms SchattenPDeepLinearCriticalExponents.ofReal_rpow_le_npow
+#print axioms SchattenPDeepLinearCriticalExponents.intervalIntegrable_of_npow
+#print axioms SchattenPDeepLinearCriticalExponents.unique_of_integrable
+#print axioms SchattenPDeepLinearCriticalExponents.lintegral_half_top
+
+/-! ## Energy -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.flow_iff_gflow
+#print axioms SchattenPDeepLinearCriticalExponents.earlyFlow_iff_gflow
+#print axioms SchattenPDeepLinearCriticalExponents.abs_entry_le
+#print axioms SchattenPDeepLinearCriticalExponents.layBound_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.norm_le_of_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.norm_sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.lipschitzOnWith
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.isPath
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.continuousOn
+#print axioms SchattenPDeepLinearCriticalExponents.IsPath.ae_hasDerivAt
+#print axioms SchattenPDeepLinearCriticalExponents.ae_pos
+#print axioms SchattenPDeepLinearCriticalExponents.deriv_le_of_right
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.hasUnitSpeed
+#print axioms SchattenPDeepLinearCriticalExponents.speed_of_hasUnitSpeed
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.hasUnitSpeed
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.speed
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.ae_hasDerivAt_pot
+#print axioms SchattenPDeepLinearCriticalExponents.rate_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.continuousOn_rate
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.intervalIntegrable_rate
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.pot_sub
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.energy
+#print axioms SchattenPDeepLinearCriticalExponents.Energy.gflow
+
+/-! ## ExactRate -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sig_pow
+#print axioms SchattenPDeepLinearCriticalExponents.le_of_sq_le
+#print axioms SchattenPDeepLinearCriticalExponents.rho_bounds
+#print axioms SchattenPDeepLinearCriticalExponents.rho_pow
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_facts
+#print axioms SchattenPDeepLinearCriticalExponents.misalign_le
+#print axioms SchattenPDeepLinearCriticalExponents.line_shift
+#print axioms SchattenPDeepLinearCriticalExponents.growthBound_aligned
+
+/-! ## FixedStart -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.ratio_le_startRatio
+#print axioms SchattenPDeepLinearCriticalExponents.one_le_ratio_of_one_le
+#print axioms SchattenPDeepLinearCriticalExponents.startRatio_le
+#print axioms SchattenPDeepLinearCriticalExponents.ray_solution
+#print axioms SchattenPDeepLinearCriticalExponents.top_solution
+#print axioms SchattenPDeepLinearCriticalExponents.steepest_norm_eq_one
+#print axioms SchattenPDeepLinearCriticalExponents.exists_dual
+#print axioms SchattenPDeepLinearCriticalExponents.exact_speed_of_hit
+#print axioms SchattenPDeepLinearCriticalExponents.attaining_solution
+
+/-! ## Frames -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.ppre_zero
+#print axioms SchattenPDeepLinearCriticalExponents.psuf_last
+#print axioms SchattenPDeepLinearCriticalExponents.ppre_last
+#print axioms SchattenPDeepLinearCriticalExponents.ppre_mul_psuf
+#print axioms SchattenPDeepLinearCriticalExponents.ppre_succ
+#print axioms SchattenPDeepLinearCriticalExponents.psuf_castSucc
+#print axioms SchattenPDeepLinearCriticalExponents.ppre_mul_psuf_succ
+#print axioms SchattenPDeepLinearCriticalExponents.lay_diagLayers
+#print axioms SchattenPDeepLinearCriticalExponents.dec_mul_frame
+#print axioms SchattenPDeepLinearCriticalExponents.dec_mul_dec
+#print axioms SchattenPDeepLinearCriticalExponents.pre_diag_mul
+#print axioms SchattenPDeepLinearCriticalExponents.suf_diag_mul
+#print axioms SchattenPDeepLinearCriticalExponents.pre_diag
+#print axioms SchattenPDeepLinearCriticalExponents.net_diag
+#print axioms SchattenPDeepLinearCriticalExponents.grad_diag
+#print axioms SchattenPDeepLinearCriticalExponents.frob_dec_frame
+#print axioms SchattenPDeepLinearCriticalExponents.frob_net_diag
+#print axioms SchattenPDeepLinearCriticalExponents.frame_sub
+
+/-! ## Frobenius -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_eq_sum
+#print axioms SchattenPDeepLinearCriticalExponents.sval_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.sum_sval_sq
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_two
+#print axioms SchattenPDeepLinearCriticalExponents.sval_one
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_one
+
+/-! ## GapEstimates -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_one
+#print axioms SchattenPDeepLinearCriticalExponents.small_parts_le
+#print axioms SchattenPDeepLinearCriticalExponents.power_monotone
+#print axioms SchattenPDeepLinearCriticalExponents.norm_factor
+#print axioms SchattenPDeepLinearCriticalExponents.abs_part_le
+#print axioms SchattenPDeepLinearCriticalExponents.offdiag_sens
+#print axioms SchattenPDeepLinearCriticalExponents.coercive
+
+/-! ## GapProjector -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.cut_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.cut_le_one
+#print axioms SchattenPDeepLinearCriticalExponents.cut_low
+#print axioms SchattenPDeepLinearCriticalExponents.cut_high
+#print axioms SchattenPDeepLinearCriticalExponents.cut_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.bigPart_eq
+#print axioms SchattenPDeepLinearCriticalExponents.smallPart_eq
+#print axioms SchattenPDeepLinearCriticalExponents.Gapped.mono
+#print axioms SchattenPDeepLinearCriticalExponents.Gapped.cut
+#print axioms SchattenPDeepLinearCriticalExponents.Pp_sub
+#print axioms SchattenPDeepLinearCriticalExponents.Pp_add
+#print axioms SchattenPDeepLinearCriticalExponents.Pp_smul
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_congr
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.Lp_sfun
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_Rp
+#print axioms SchattenPDeepLinearCriticalExponents.Lp_big
+#print axioms SchattenPDeepLinearCriticalExponents.big_Rp
+#print axioms SchattenPDeepLinearCriticalExponents.Pp_small
+#print axioms SchattenPDeepLinearCriticalExponents.nF_sfun_le
+#print axioms SchattenPDeepLinearCriticalExponents.nF_one
+#print axioms SchattenPDeepLinearCriticalExponents.nF_cutH
+#print axioms SchattenPDeepLinearCriticalExponents.projB_pos
+#print axioms SchattenPDeepLinearCriticalExponents.nF_Lp
+#print axioms SchattenPDeepLinearCriticalExponents.nF_Rp
+#print axioms SchattenPDeepLinearCriticalExponents.projK_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.cutH_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.Lp_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.Rp_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.nF_Pp
+#print axioms SchattenPDeepLinearCriticalExponents.Pp_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.Pp_big_le
+
+/-! ## GapScalar -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.small_one
+#print axioms SchattenPDeepLinearCriticalExponents.small_monotone
+#print axioms SchattenPDeepLinearCriticalExponents.small_self
+#print axioms SchattenPDeepLinearCriticalExponents.small_scalar
+
+/-! ## GoodSolution -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.stp_pos
+#print axioms SchattenPDeepLinearCriticalExponents.stp_tendsto
+#print axioms SchattenPDeepLinearCriticalExponents.sweep_limit
+#print axioms SchattenPDeepLinearCriticalExponents.sweepCurve_apply
+#print axioms SchattenPDeepLinearCriticalExponents.measurable_sweepCurve
+#print axioms SchattenPDeepLinearCriticalExponents.sweepCurve_norm
+#print axioms SchattenPDeepLinearCriticalExponents.exists_good_solution
+#print axioms SchattenPDeepLinearCriticalExponents.pullback_null
+
+/-! ## GradientIneq -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sval_mul_zero_le
+#print axioms SchattenPDeepLinearCriticalExponents.sval_transpose_zero_le
+#print axioms SchattenPDeepLinearCriticalExponents.sval_orth_zero_le
+#print axioms SchattenPDeepLinearCriticalExponents.sq_norm_mulVec_le
+#print axioms SchattenPDeepLinearCriticalExponents.abs_trace_pow_le
+#print axioms SchattenPDeepLinearCriticalExponents.gradProd_succ
+#print axioms SchattenPDeepLinearCriticalExponents.gradProd_eq
+#print axioms SchattenPDeepLinearCriticalExponents.sval_gradProd_le
+#print axioms SchattenPDeepLinearCriticalExponents.gradient_inequality
+
+/-! ## Gronwall -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.ac_mono
+#print axioms SchattenPDeepLinearCriticalExponents.ac_anti
+#print axioms SchattenPDeepLinearCriticalExponents.ac_sub
+#print axioms SchattenPDeepLinearCriticalExponents.ac_comp
+#print axioms SchattenPDeepLinearCriticalExponents.ac_gronwall
+#print axioms SchattenPDeepLinearCriticalExponents.ae_Ioo_of_ae
+
+/-! ## Horn -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sq_norm_mulVec
+#print axioms SchattenPDeepLinearCriticalExponents.sval_mul_orth_le
+#print axioms SchattenPDeepLinearCriticalExponents.det_gram
+#print axioms SchattenPDeepLinearCriticalExponents.det_gram_mul_le
+#print axioms SchattenPDeepLinearCriticalExponents.horn
+
+/-! ## Lemma9 -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.contDiff_entry
+#print axioms SchattenPDeepLinearCriticalExponents.contDiff_pre
+#print axioms SchattenPDeepLinearCriticalExponents.contDiff_suf
+#print axioms SchattenPDeepLinearCriticalExponents.layF_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.nF_lay_le
+#print axioms SchattenPDeepLinearCriticalExponents.grad_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.curve_zero
+#print axioms SchattenPDeepLinearCriticalExponents.hasDerivAt_conj
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_conjL
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_conjL
+#print axioms SchattenPDeepLinearCriticalExponents.conjL_diagLayers
+#print axioms SchattenPDeepLinearCriticalExponents.lay_diag_cop
+#print axioms SchattenPDeepLinearCriticalExponents.target_blocks
+#print axioms SchattenPDeepLinearCriticalExponents.flow_velocity
+#print axioms SchattenPDeepLinearCriticalExponents.lemma9_local
+
+/-! ## Limits -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.NearSpeed.norm_sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.exists_limit
+#print axioms SchattenPDeepLinearCriticalExponents.energy_of_limit
+#print axioms SchattenPDeepLinearCriticalExponents.exists_limit_gflow
+
+/-! ## LowCritical -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.align_of_full
+#print axioms SchattenPDeepLinearCriticalExponents.align_eq_of_rank_one
+#print axioms SchattenPDeepLinearCriticalExponents.critical_low
+#print axioms SchattenPDeepLinearCriticalExponents.exists_lift
+
+/-! ## LowState -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.low_mul
+#print axioms SchattenPDeepLinearCriticalExponents.dec_ones
+#print axioms SchattenPDeepLinearCriticalExponents.LowState.facts
+#print axioms SchattenPDeepLinearCriticalExponents.LowState.exists_direction
+#print axioms SchattenPDeepLinearCriticalExponents.LowState.near_gapped
+#print axioms SchattenPDeepLinearCriticalExponents.LowState.commute
+#print axioms SchattenPDeepLinearCriticalExponents.LowState.proj_state
+
+/-! ## MatrixCurves -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.MD.mul
+#print axioms SchattenPDeepLinearCriticalExponents.MD.sub
+#print axioms SchattenPDeepLinearCriticalExponents.MD.mul_const
+#print axioms SchattenPDeepLinearCriticalExponents.MD.norm_le
+#print axioms SchattenPDeepLinearCriticalExponents.LipC.isAC
+#print axioms SchattenPDeepLinearCriticalExponents.ae_md
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_mul
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_sub
+#print axioms SchattenPDeepLinearCriticalExponents.outside_algebra
+#print axioms SchattenPDeepLinearCriticalExponents.outside_norm
+#print axioms SchattenPDeepLinearCriticalExponents.MD.Lp_le
+#print axioms SchattenPDeepLinearCriticalExponents.MD.Rp_le
+#print axioms SchattenPDeepLinearCriticalExponents.md_outside
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_smul
+#print axioms SchattenPDeepLinearCriticalExponents.scaled_lip
+
+/-! ## MaxStable -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.align_smul
+#print axioms SchattenPDeepLinearCriticalExponents.finite_values
+#print axioms SchattenPDeepLinearCriticalExponents.exists_gap
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.tendsto_jmax
+#print axioms SchattenPDeepLinearCriticalExponents.near_max
+#print axioms SchattenPDeepLinearCriticalExponents.isStable_max
+#print axioms SchattenPDeepLinearCriticalExponents.isAsymptoticallyStable_max
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_div_nat
+#print axioms SchattenPDeepLinearCriticalExponents.net_of_max
+#print axioms SchattenPDeepLinearCriticalExponents.Approaches.tendsto
+#print axioms SchattenPDeepLinearCriticalExponents.normalize_smul
+
+/-! ## Minor -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.det_rank_one_affine
+#print axioms SchattenPDeepLinearCriticalExponents.setEntry_ne
+#print axioms SchattenPDeepLinearCriticalExponents.lay_setEntry
+#print axioms SchattenPDeepLinearCriticalExponents.suf_setEntry
+#print axioms SchattenPDeepLinearCriticalExponents.pre_setEntry
+#print axioms SchattenPDeepLinearCriticalExponents.minor_entryAffine
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_minor
+#print axioms SchattenPDeepLinearCriticalExponents.minor_frame
+#print axioms SchattenPDeepLinearCriticalExponents.abs_det_eq
+#print axioms SchattenPDeepLinearCriticalExponents.sval_orth_le
+#print axioms SchattenPDeepLinearCriticalExponents.det_compress_le
+#print axioms SchattenPDeepLinearCriticalExponents.grad_factor
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_eq_rank
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_grad_le
+#print axioms SchattenPDeepLinearCriticalExponents.det_grad_frame
+#print axioms SchattenPDeepLinearCriticalExponents.minor_le_sval
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_grad_eq
+
+/-! ## ModeClock -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.integrable_clockRate
+#print axioms SchattenPDeepLinearCriticalExponents.modeClock_props
+#print axioms SchattenPDeepLinearCriticalExponents.exists_inverse
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.exists_completion
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.exists_clock
+
+/-! ## ModeOrder -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_nfrac
+#print axioms SchattenPDeepLinearCriticalExponents.completion_times
+
+/-! ## OneAtATime -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.clockRate_eq
+#print axioms SchattenPDeepLinearCriticalExponents.isClock_half
+#print axioms SchattenPDeepLinearCriticalExponents.clock_ge
+#print axioms SchattenPDeepLinearCriticalExponents.clock_le
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.continuousOn
+#print axioms SchattenPDeepLinearCriticalExponents.IsFrac.exists_eq
+#print axioms SchattenPDeepLinearCriticalExponents.one_at_a_time_core
+#print axioms SchattenPDeepLinearCriticalExponents.eventually_small
+#print axioms SchattenPDeepLinearCriticalExponents.frac_start
+#print axioms SchattenPDeepLinearCriticalExponents.exists_eps
+
+/-! ## PairCurve -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.outP_smul
+#print axioms SchattenPDeepLinearCriticalExponents.curveF_eq
+#print axioms SchattenPDeepLinearCriticalExponents.curveF_deriv
+#print axioms SchattenPDeepLinearCriticalExponents.scaled_diff
+#print axioms SchattenPDeepLinearCriticalExponents.mul_diag_smul
+#print axioms SchattenPDeepLinearCriticalExponents.Trapped.bound
+#print axioms SchattenPDeepLinearCriticalExponents.scaled_mul_lip
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_projectors
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_outP
+#print axioms SchattenPDeepLinearCriticalExponents.outP_deriv
+
+/-! ## Potential -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_frob
+#print axioms Continuous.frob
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_sval
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_sum_rpow
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_dnorm
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_lay
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_pre
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_suf
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_net
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_grad
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.const
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.add
+#print axioms SchattenPDeepLinearCriticalExponents.IsAC.sum
+#print axioms SchattenPDeepLinearCriticalExponents.dpre_succ
+#print axioms SchattenPDeepLinearCriticalExponents.suf_mul_dpre
+#print axioms SchattenPDeepLinearCriticalExponents.frob_sum_right
+#print axioms SchattenPDeepLinearCriticalExponents.frob_dpre
+#print axioms SchattenPDeepLinearCriticalExponents.hasDerivAt_pre
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_pre
+#print axioms SchattenPDeepLinearCriticalExponents.hasDerivAt_frob
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_frob
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_pot
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_res
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_grad_res
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_rate
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_dpot
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_rate_right
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_pot_right
+#print axioms SchattenPDeepLinearCriticalExponents.hasDerivAt_pot
+#print axioms SchattenPDeepLinearCriticalExponents.isAC_pot
+#print axioms SchattenPDeepLinearCriticalExponents.dpot_le_rate
+#print axioms SchattenPDeepLinearCriticalExponents.isSteepest_iff_dnorm
+#print axioms SchattenPDeepLinearCriticalExponents.forall_isSteepest_iff
+
+/-! ## PowerLocal -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.cut_bounds
+#print axioms SchattenPDeepLinearCriticalExponents.smallPart_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.smallPart_le
+#print axioms SchattenPDeepLinearCriticalExponents.smallPart_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.bigPart_lipschitz
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_split
+#print axioms SchattenPDeepLinearCriticalExponents.bigPart_zero
+#print axioms SchattenPDeepLinearCriticalExponents.smallPart_zero
+#print axioms SchattenPDeepLinearCriticalExponents.small_components
+#print axioms SchattenPDeepLinearCriticalExponents.half_defect
+#print axioms SchattenPDeepLinearCriticalExponents.conj_refl_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.half_defect_le
+#print axioms SchattenPDeepLinearCriticalExponents.conj_defect
+#print axioms SchattenPDeepLinearCriticalExponents.power_offdiag
+#print axioms SchattenPDeepLinearCriticalExponents.power_block
+
+/-! ## Products -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sum_rpow_le_of_prod_le
+#print axioms SchattenPDeepLinearCriticalExponents.sum_prod_rpow_le
+#print axioms SchattenPDeepLinearCriticalExponents.sval_one_le
+#print axioms SchattenPDeepLinearCriticalExponents.horn_net
+#print axioms SchattenPDeepLinearCriticalExponents.toReal_div_nat
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_net_le
+
+/-! ## RankOneFamily -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.second_solution
+
+/-! ## RankTwo -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_vecMulVec_right
+#print axioms SchattenPDeepLinearCriticalExponents.rank_two_blocks
+#print axioms SchattenPDeepLinearCriticalExponents.net_blk
+#print axioms SchattenPDeepLinearCriticalExponents.exists_rank_two
+
+/-! ## RateScalar -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.base_mono
+#print axioms SchattenPDeepLinearCriticalExponents.amp_rpow
+#print axioms SchattenPDeepLinearCriticalExponents.nfrac_two
+#print axioms SchattenPDeepLinearCriticalExponents.sig_pos
+#print axioms SchattenPDeepLinearCriticalExponents.sub_le_clock
+#print axioms SchattenPDeepLinearCriticalExponents.rate_scalar
+
+/-! ## Rescale -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.pre_smul
+#print axioms SchattenPDeepLinearCriticalExponents.suf_smul
+#print axioms SchattenPDeepLinearCriticalExponents.net_smul
+#print axioms SchattenPDeepLinearCriticalExponents.grad_smul
+#print axioms SchattenPDeepLinearCriticalExponents.grad_res_smul
+#print axioms SchattenPDeepLinearCriticalExponents.res_smul
+#print axioms SchattenPDeepLinearCriticalExponents.rate_smul
+#print axioms SchattenPDeepLinearCriticalExponents.pot_smul
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.rescale
+
+/-! ## SVD -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sum_castLE
+#print axioms SchattenPDeepLinearCriticalExponents.sval_antitone
+#print axioms SchattenPDeepLinearCriticalExponents.sval_of_le
+#print axioms SchattenPDeepLinearCriticalExponents.exists_gram_diag
+#print axioms SchattenPDeepLinearCriticalExponents.exists_svd
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.rigid
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.sum_eq
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.dec_eq
+#print axioms SchattenPDeepLinearCriticalExponents.dec_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.dec_mul_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.left_eq
+#print axioms SchattenPDeepLinearCriticalExponents.Coupled.right_eq
+#print axioms SchattenPDeepLinearCriticalExponents.sum_sval_dec
+#print axioms SchattenPDeepLinearCriticalExponents.le_of_count
+#print axioms SchattenPDeepLinearCriticalExponents.sval_dec
+
+/-! ## Sanity -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.schatten_time_optimal_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.speed_limit_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.speed_limit_attained_iff_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.speed_limit_attained_from_fixed_start_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.trace_norm_attains_speed_limit_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.attained_at_exact_unit_speed_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.steepest_direction_unique_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.solutions_exist_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.early_flow_is_limit_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.aligned_solution_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.certificate_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.straight_line_on_basin_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.straight_line_almost_every_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.exact_rate_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.unique_before_completion_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.early_alignment_positive_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.early_negative_alignment_ends_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.early_alignment_monotone_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.critical_set_description_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.critical_set_description_at_depth_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.alignment_maximum_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.critical_set_stability_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.maximiser_products_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.early_full_rank_almost_every_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modes_complete_in_order_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modes_one_at_a_time_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modes_diagonal_starts_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modes_rank_one_family_nonvacuous
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.frob_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.frob_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.sval_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.sval_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.schatten_two_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.schatten_top_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.schatten_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isCompactSVD_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isCompactSVD_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.layers_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.layers_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.net_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.net_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.loss_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.loss_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.layerPairing_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.layerPairing_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isSteepest_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isSteepest_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isPath_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isPath_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.velocity_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.velocity_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.hasUnitSpeed_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.hasUnitSpeed_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.flow_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.flow_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.earlyFlow_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.earlyFlow_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.unitStart_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.unitStart_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.speedLimit_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.speedLimit_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.hittingTime_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.hittingTime_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.attainmentRatio_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.attainmentRatio_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.startRatio_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.startRatio_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.lineDist_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.lineDist_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.followsLine_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.followsLine_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.lossFollowsLine_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.lossFollowsLine_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.align_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.align_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.alignMax_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.alignMax_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.basin_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.basin_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.growthBound_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.growthBound_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.criticalSet_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.criticalSet_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.maxCriticalSet_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.maxCriticalSet_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.approaches_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.approaches_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isStableDirection_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isStableDirection_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isAsymptoticallyStableDirection_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isAsymptoticallyStableDirection_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.diagLayers_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.diagLayers_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isAlignedFrame_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isAlignedFrame_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isSingularFrame_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isSingularFrame_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isAlignedSolution_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.isAlignedSolution_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modeFraction_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modeFraction_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.clockRate_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.clockRate_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modeClock_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.modeClock_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.orderExponent_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.orderExponent_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.twoModeVector_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.twoModeVector_fails
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.twoModeLayers_holds
+#print axioms SchattenPDeepLinearCriticalExponents.Sanity.twoModeLayers_fails
+
+/-! ## Scalar -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.pair_zero
+#print axioms SchattenPDeepLinearCriticalExponents.pair_one
+#print axioms SchattenPDeepLinearCriticalExponents.eq_pair
+#print axioms SchattenPDeepLinearCriticalExponents.pair_inj
+#print axioms SchattenPDeepLinearCriticalExponents.smul_pair
+#print axioms SchattenPDeepLinearCriticalExponents.net_apply
+#print axioms SchattenPDeepLinearCriticalExponents.net_pair
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_ones
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_layer
+#print axioms SchattenPDeepLinearCriticalExponents.frob_ones
+#print axioms SchattenPDeepLinearCriticalExponents.layerPairing_zero
+#print axioms SchattenPDeepLinearCriticalExponents.layerPairing_one
+#print axioms SchattenPDeepLinearCriticalExponents.scalar_isSteepest_iff
+#print axioms SchattenPDeepLinearCriticalExponents.steepest_eq_one
+#print axioms SchattenPDeepLinearCriticalExponents.steepest_one
+#print axioms SchattenPDeepLinearCriticalExponents.unitTarget_sub_net
+#print axioms SchattenPDeepLinearCriticalExponents.ae_pos_time
+#print axioms SchattenPDeepLinearCriticalExponents.velocity_pair
+#print axioms SchattenPDeepLinearCriticalExponents.isPath_pair
+#print axioms SchattenPDeepLinearCriticalExponents.earlyFlow_pair
+#print axioms SchattenPDeepLinearCriticalExponents.flow_pair
+#print axioms SchattenPDeepLinearCriticalExponents.residual_mul_deriv_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.speed_le
+#print axioms SchattenPDeepLinearCriticalExponents.pos_of_ne_zero
+#print axioms SchattenPDeepLinearCriticalExponents.earlyFlow_unique
+#print axioms SchattenPDeepLinearCriticalExponents.flow_product
+
+/-! ## ScalarExample -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.diagTarget_svd
+#print axioms SchattenPDeepLinearCriticalExponents.unitTarget_svd
+#print axioms SchattenPDeepLinearCriticalExponents.twos_frame
+#print axioms SchattenPDeepLinearCriticalExponents.ones_frame
+#print axioms SchattenPDeepLinearCriticalExponents.diagTarget_ne_zero
+#print axioms SchattenPDeepLinearCriticalExponents.diagTarget_rank_le
+#print axioms SchattenPDeepLinearCriticalExponents.diagLayers_ones
+#print axioms SchattenPDeepLinearCriticalExponents.dist_pair_lt
+#print axioms SchattenPDeepLinearCriticalExponents.unitTarget_apply
+#print axioms SchattenPDeepLinearCriticalExponents.residual_ones
+#print axioms SchattenPDeepLinearCriticalExponents.norm_unitTarget
+#print axioms SchattenPDeepLinearCriticalExponents.lineDist_ones
+#print axioms SchattenPDeepLinearCriticalExponents.loss_ones
+#print axioms SchattenPDeepLinearCriticalExponents.align_ones
+#print axioms SchattenPDeepLinearCriticalExponents.align_ones_le
+#print axioms SchattenPDeepLinearCriticalExponents.align_ones_pos
+#print axioms SchattenPDeepLinearCriticalExponents.alignMax_ones
+#print axioms SchattenPDeepLinearCriticalExponents.exists_time
+#print axioms SchattenPDeepLinearCriticalExponents.steepest_at_zero
+#print axioms SchattenPDeepLinearCriticalExponents.flow_zero
+#print axioms SchattenPDeepLinearCriticalExponents.earlyFlow_zero
+#print axioms SchattenPDeepLinearCriticalExponents.line_bound
+#print axioms SchattenPDeepLinearCriticalExponents.followsLine_ones
+#print axioms SchattenPDeepLinearCriticalExponents.lossFollowsLine_ones
+#print axioms SchattenPDeepLinearCriticalExponents.hittingTime_half
+#print axioms SchattenPDeepLinearCriticalExponents.speedLimit_entry
+#print axioms SchattenPDeepLinearCriticalExponents.hitting_bounds
+#print axioms SchattenPDeepLinearCriticalExponents.liminf_le_one
+#print axioms SchattenPDeepLinearCriticalExponents.attainmentRatio_ones
+#print axioms SchattenPDeepLinearCriticalExponents.direction_pair
+#print axioms SchattenPDeepLinearCriticalExponents.stable_ones
+#print axioms SchattenPDeepLinearCriticalExponents.approaches_ones
+#print axioms SchattenPDeepLinearCriticalExponents.not_stable_zero
+#print axioms SchattenPDeepLinearCriticalExponents.critical_ones
+#print axioms SchattenPDeepLinearCriticalExponents.zero_not_critical
+
+/-! ## Schatten -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_spec
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_le
+#print axioms SchattenPDeepLinearCriticalExponents.svdU_orth
+#print axioms SchattenPDeepLinearCriticalExponents.svdV_orth
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_pos
+#print axioms SchattenPDeepLinearCriticalExponents.svdK_zero
+#print axioms SchattenPDeepLinearCriticalExponents.svd_eq
+#print axioms SchattenPDeepLinearCriticalExponents.sfun_dec
+#print axioms SchattenPDeepLinearCriticalExponents.frob_svd
+#print axioms SchattenPDeepLinearCriticalExponents.sum_sval_svd
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_dec
+#print axioms SchattenPDeepLinearCriticalExponents.sval_zero_dec_le
+#print axioms SchattenPDeepLinearCriticalExponents.sum_rpow_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_rpow
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_top
+#print axioms SchattenPDeepLinearCriticalExponents.sval_le_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.sval_zero_matrix
+#print axioms SchattenPDeepLinearCriticalExponents.eq_zero_of_sval
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_zero
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_eq_zero
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_pos
+#print axioms SchattenPDeepLinearCriticalExponents.sval_smul
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_smul
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_neg
+#print axioms SchattenPDeepLinearCriticalExponents.one_lt_toReal
+#print axioms SchattenPDeepLinearCriticalExponents.conj_real
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_nonneg
+#print axioms SchattenPDeepLinearCriticalExponents.holder_identity
+#print axioms SchattenPDeepLinearCriticalExponents.holder_normalized
+
+/-! ## Scheme -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.orbit_succ
+#print axioms SchattenPDeepLinearCriticalExponents.stepCurve_zero
+#print axioms SchattenPDeepLinearCriticalExponents.orbit_sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.stepCurve_near
+#print axioms SchattenPDeepLinearCriticalExponents.measurable_stepCurve
+#print axioms SchattenPDeepLinearCriticalExponents.pot_step
+#print axioms SchattenPDeepLinearCriticalExponents.integral_stepCurve
+#print axioms SchattenPDeepLinearCriticalExponents.scheme_limit
+#print axioms SchattenPDeepLinearCriticalExponents.exists_gflow_mem
+#print axioms SchattenPDeepLinearCriticalExponents.exists_gflow
+
+/-! ## SdirLocal -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_nF
+#print axioms SchattenPDeepLinearCriticalExponents.nF_le_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.dnorm_le_nF
+#print axioms SchattenPDeepLinearCriticalExponents.abs_dnorm_sub_le
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_eq
+#print axioms SchattenPDeepLinearCriticalExponents.exists_quarter
+#print axioms SchattenPDeepLinearCriticalExponents.frame_conj_dec
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_local
+
+/-! ## Sensitivity -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.rpow_diff_le
+#print axioms SchattenPDeepLinearCriticalExponents.rpow_le_lin
+#print axioms SchattenPDeepLinearCriticalExponents.power_sens
+#print axioms SchattenPDeepLinearCriticalExponents.rpow_lip
+#print axioms SchattenPDeepLinearCriticalExponents.rpow_lip_above
+#print axioms SchattenPDeepLinearCriticalExponents.sval_le_nF
+#print axioms SchattenPDeepLinearCriticalExponents.nF_le_dnorm
+#print axioms SchattenPDeepLinearCriticalExponents.power_sens_gen
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_sens
+
+/-! ## ShadowNull -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.isCompact_lowPart
+#print axioms SchattenPDeepLinearCriticalExponents.isClosed_shadow
+#print axioms SchattenPDeepLinearCriticalExponents.shadow_null
+
+/-! ## SpeedLimit -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.toReal_nn
+#print axioms SchattenPDeepLinearCriticalExponents.coe_gt
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_dec
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.congr
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.schatten_le
+#print axioms SchattenPDeepLinearCriticalExponents.two_L_div
+
+/-! ## StaticPair -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_mul_diag
+#print axioms SchattenPDeepLinearCriticalExponents.le_nF_mul_diag
+#print axioms SchattenPDeepLinearCriticalExponents.le_frob_mul_diag
+#print axioms SchattenPDeepLinearCriticalExponents.pair_pairing
+#print axioms SchattenPDeepLinearCriticalExponents.pair_sizes
+#print axioms SchattenPDeepLinearCriticalExponents.pair_le
+#print axioms SchattenPDeepLinearCriticalExponents.improve_scalar
+#print axioms SchattenPDeepLinearCriticalExponents.pair_projection
+#print axioms SchattenPDeepLinearCriticalExponents.growth_scalar
+#print axioms SchattenPDeepLinearCriticalExponents.pair_outside
+#print axioms SchattenPDeepLinearCriticalExponents.pair_start
+#print axioms SchattenPDeepLinearCriticalExponents.static_pair
+
+/-! ## Summary -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.basin_smul
+
+/-! ## Sweep -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.isCompact_ball
+#print axioms SchattenPDeepLinearCriticalExponents.isClosed_steepest
+#print axioms SchattenPDeepLinearCriticalExponents.continuousOn_sdir
+#print axioms SchattenPDeepLinearCriticalExponents.measurable_sdir
+#print axioms SchattenPDeepLinearCriticalExponents.grad_update
+#print axioms SchattenPDeepLinearCriticalExponents.measurable_grad
+#print axioms SchattenPDeepLinearCriticalExponents.measurePreserving_shear
+#print axioms SchattenPDeepLinearCriticalExponents.measurePreserving_sweepTo
+#print axioms SchattenPDeepLinearCriticalExponents.sweepTo_apply
+#print axioms SchattenPDeepLinearCriticalExponents.sweep_eq
+#print axioms SchattenPDeepLinearCriticalExponents.measurePreserving_orbit
+#print axioms SchattenPDeepLinearCriticalExponents.sweepDir_le
+#print axioms SchattenPDeepLinearCriticalExponents.grad_close
+#print axioms SchattenPDeepLinearCriticalExponents.sweep_approx
+
+/-! ## TheoremA -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.speedLimit_pos
+#print axioms SchattenPDeepLinearCriticalExponents.div_nat_ne_zero
+#print axioms SchattenPDeepLinearCriticalExponents.speedLimit_pow
+#print axioms SchattenPDeepLinearCriticalExponents.le_ratio
+#print axioms SchattenPDeepLinearCriticalExponents.ratio_le
+#print axioms SchattenPDeepLinearCriticalExponents.near_of_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.one_le_ratio
+#print axioms SchattenPDeepLinearCriticalExponents.ratio_le_one_of
+#print axioms SchattenPDeepLinearCriticalExponents.ratio_top_le_one
+#print axioms SchattenPDeepLinearCriticalExponents.straight_of_tight
+#print axioms SchattenPDeepLinearCriticalExponents.gap_wide
+#print axioms SchattenPDeepLinearCriticalExponents.uniform_gap
+#print axioms SchattenPDeepLinearCriticalExponents.exists_gt_one
+
+/-! ## TraceFlow -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.frob_le_sval_zero
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_rateOne
+#print axioms SchattenPDeepLinearCriticalExponents.dpot_le_rateOne
+#print axioms SchattenPDeepLinearCriticalExponents.steepest_one_of_rate
+#print axioms SchattenPDeepLinearCriticalExponents.Speed.hasUnitSpeed_one
+#print axioms SchattenPDeepLinearCriticalExponents.flow_one_of_energy
+#print axioms SchattenPDeepLinearCriticalExponents.exists_limit_flow_one
+
+/-! ## TraceHit -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.one_le_sum_dir
+#print axioms SchattenPDeepLinearCriticalExponents.aligned_hits
+#print axioms SchattenPDeepLinearCriticalExponents.speedLimit_one
+#print axioms SchattenPDeepLinearCriticalExponents.trace_solution
+
+/-! ## TraceSpeed -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.one_lt_nearOne
+#print axioms SchattenPDeepLinearCriticalExponents.tendsto_nearOne
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_nn
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_one_eq
+#print axioms SchattenPDeepLinearCriticalExponents.tendsto_schatten_one
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_le_one
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_one_add_le
+#print axioms SchattenPDeepLinearCriticalExponents.speed_one_of_hasUnitSpeed
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_le_of_unitSpeed
+#print axioms SchattenPDeepLinearCriticalExponents.net_le_of_unitSpeed
+#print axioms SchattenPDeepLinearCriticalExponents.speedLimit_le_of_hit
+
+/-! ## TrappedPair -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.lowState_ne
+#print axioms SchattenPDeepLinearCriticalExponents.no_trapped_pair
+
+/-! ## TwoLayer -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_mul_frame
+#print axioms SchattenPDeepLinearCriticalExponents.sdir_transpose
+#print axioms SchattenPDeepLinearCriticalExponents.two_suf_one
+#print axioms SchattenPDeepLinearCriticalExponents.two_pre_one
+#print axioms SchattenPDeepLinearCriticalExponents.two_grad_zero
+#print axioms SchattenPDeepLinearCriticalExponents.two_grad_one
+#print axioms SchattenPDeepLinearCriticalExponents.redA_sub
+#print axioms SchattenPDeepLinearCriticalExponents.redB_sub
+#print axioms SchattenPDeepLinearCriticalExponents.redA_smul
+#print axioms SchattenPDeepLinearCriticalExponents.redB_smul
+#print axioms SchattenPDeepLinearCriticalExponents.redA_le
+#print axioms SchattenPDeepLinearCriticalExponents.redB_le
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.reduced
+
+/-! ## TwoModeChain -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.rankOne_steepest
+#print axioms SchattenPDeepLinearCriticalExponents.lay_chain
+#print axioms SchattenPDeepLinearCriticalExponents.pre_chain
+#print axioms SchattenPDeepLinearCriticalExponents.suf_chain
+#print axioms SchattenPDeepLinearCriticalExponents.net_chain
+#print axioms SchattenPDeepLinearCriticalExponents.grad_chain
+
+/-! ## TwoModeFlow -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.twoModeVector_zero
+#print axioms SchattenPDeepLinearCriticalExponents.twoModeVector_last
+#print axioms SchattenPDeepLinearCriticalExponents.twoModeVector_mid
+#print axioms SchattenPDeepLinearCriticalExponents.twoModeLayers_eq_chain
+#print axioms SchattenPDeepLinearCriticalExponents.twoModeLayers_linear
+#print axioms SchattenPDeepLinearCriticalExponents.col_dot
+#print axioms SchattenPDeepLinearCriticalExponents.svd_mulVec
+#print axioms SchattenPDeepLinearCriticalExponents.two_mode_flow
+
+/-! ## TwoModeScalar -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.exists_arc
+#print axioms SchattenPDeepLinearCriticalExponents.two_mode_scalar
+
+/-! ## UniqueAE -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.GFlow.shift
+#print axioms SchattenPDeepLinearCriticalExponents.minor_le_sq
+#print axioms SchattenPDeepLinearCriticalExponents.early_unique_ae
+
+/-! ## Unstable -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.dec_apply
+#print axioms SchattenPDeepLinearCriticalExponents.frob_dec_right
+#print axioms SchattenPDeepLinearCriticalExponents.schatten_lay_diag
+#print axioms SchattenPDeepLinearCriticalExponents.align_diag
+#print axioms SchattenPDeepLinearCriticalExponents.singular_diag
+#print axioms SchattenPDeepLinearCriticalExponents.lay_ne_zero_of_schatten
+#print axioms SchattenPDeepLinearCriticalExponents.ext1_castSucc
+#print axioms SchattenPDeepLinearCriticalExponents.ext1_last
+#print axioms SchattenPDeepLinearCriticalExponents.ext1_orth
+#print axioms SchattenPDeepLinearCriticalExponents.dec_ext1
+#print axioms SchattenPDeepLinearCriticalExponents.mul_ext1
+#print axioms SchattenPDeepLinearCriticalExponents.exists_unit_perp
+#print axioms SchattenPDeepLinearCriticalExponents.exists_top_pair
+#print axioms SchattenPDeepLinearCriticalExponents.perp_of_singular
+#print axioms SchattenPDeepLinearCriticalExponents.continuous_diagLayers
+#print axioms SchattenPDeepLinearCriticalExponents.nearby_deep
+#print axioms SchattenPDeepLinearCriticalExponents.nearby_shallow
+#print axioms SchattenPDeepLinearCriticalExponents.rot1_orth
+#print axioms SchattenPDeepLinearCriticalExponents.rot1_zero
+#print axioms SchattenPDeepLinearCriticalExponents.rot1_mul_diag
+#print axioms SchattenPDeepLinearCriticalExponents.nearby_rotate
+#print axioms SchattenPDeepLinearCriticalExponents.exists_nearby
+
+/-! ## Weyl -/
+
+#print axioms SchattenPDeepLinearCriticalExponents.weyl_aux
+#print axioms SchattenPDeepLinearCriticalExponents.weyl
