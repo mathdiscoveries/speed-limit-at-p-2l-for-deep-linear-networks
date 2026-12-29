@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "attained at p = 2L",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "missed at p = 3 and p = 8",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "ratioeight": {
+      "auxiliary": false,
+      "key": "ratioeight",
+      "note": "",
+      "ratio": null,
+      "raw": "1.0195136875851645",
+      "tex": "1.0195",
+      "word": null
+    },
+    "ratiothree": {
+      "auxiliary": false,
+      "key": "ratiothree",
+      "note": "",
+      "ratio": null,
+      "raw": "1.0592091364957783",
+      "tex": "1.0592",
+      "word": null
+    }
+  }
+}
