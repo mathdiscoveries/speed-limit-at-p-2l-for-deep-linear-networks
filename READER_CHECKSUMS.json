@@ -14,7 +14,7 @@
       "path": "README.md",
       "source_sha256": "730c789305b93720a14833fb8904e81c7fdfb4e8f80c402094237d93662ee2b0",
       "source_lines": 117,
-      "reader_sha256": "8702bc2549f9f07a76444df20d8c54e77d25dd3b54ef878bb962b7a8b2e3b4e0",
+      "reader_sha256": "05ba3b0c8bed5f516118b82030c826a10242a55c0135ba02c0d41bfb9edda473",
       "reader_lines": 119,
       "summary": "reader checksum note added"
     },
@@ -203,15 +203,15 @@
     },
     {
       "path": "SchattenPDeepLinearCriticalExponents/fidelity.json",
-      "source_sha256": "a7dcf26969e2ae00c02b233b270d0bd2ab21046fd7cf32e7283bc6cf96ebeea6",
+      "source_sha256": "5a597a8ebd53fe9ca1db8a6b9c69f101b506aa39d39341229af5fb5dff822bd4",
       "source_lines": 1052,
-      "reader_sha256": "5eb48d391706f84d9b0aceb850f05a1ccb7d4ed05b33540541eb19d8c9235b26",
+      "reader_sha256": "44fdf8644cde2dc8fe3ff9201d71a6ff92109b0ba7740c03caad42d36fa318e9",
       "reader_lines": 1034,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "SchattenPDeepLinearCriticalExponents/receipt.json",
-      "source_sha256": "9b263169497258043d4a155ea32789188b86d74f0d57196138488752382b848f",
+      "source_sha256": "dda49549a19299645e4841e8e7b5f8670137252f208c112d4793941bc5772b3d",
       "source_lines": 9746,
       "reader_sha256": "14dacaf9edeb0b63d693dd705e7a3b01c031d913f9d648d91b8d3940c40a5a11",
       "reader_lines": 8982,

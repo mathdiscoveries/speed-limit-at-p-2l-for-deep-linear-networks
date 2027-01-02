@@ -77,7 +77,7 @@ The rate is claimed only for these starts. Moreover, for `p=2L` and `eps>0` smal
 
 ## Not proved here
 
-For `L>=3` and `r>=2` it is **not** proved that `B_{2L}` (or `B_p`, `L<p<infty`) has full measure. By C1 the only possible obstruction is a positive-measure set of starts whose early direction approaches partial-rank elements of `K` (`|I|<r`). Numerical runs for `L=3` in which random starts reach `J_p^max` are evidence only and do not settle this. The rate `eps^{L/(2L-1)}` for starts that are not aligned balanced is not claimed either.
+For `L>=3` and `r>=2` it is **not** proved that `B_{2L}` (or `B_p`, `L<p<infty`) has full measure. By C1 the only possible obstruction is a positive-measure set of starts whose early direction approaches partial-rank elements of `K` (`|I|<r`). In numerical runs of the early flow for `L=3`, `J_p/J_p^max` exceeded `0.99` for every sampled random start at the final time `t=1.015^600-1` (`log(1+t)` about `8.93`); equality at a finite time was not tested. These runs are evidence only and do not settle this. The rate `eps^{L/(2L-1)}` for starts that are not aligned balanced is not claimed either.
 
 ## Prior work
 
